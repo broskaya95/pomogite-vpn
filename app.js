@@ -16,9 +16,9 @@ loadArtwork();
 function stopTrain(){
   if(trainFrame)cancelAnimationFrame(trainFrame);
   trainFrame=0;trainStart=0;
-  trainSprite.style.left="11%";trainSprite.style.top="84%";
+  trainSprite.style.left="17%";trainSprite.style.top="90%";
   trainSprite.style.transform="translate(-50%,-50%)";
-  trainSprite.style.zIndex="2";
+  trainSprite.style.zIndex="6";
 }
 function startTrain(){
   stopTrain();
@@ -33,7 +33,7 @@ function animateTrain(now){
   // Ellipse radii are calculated from the SVG's original viewBox, so the train
   // follows exactly the same oval as the two visible rail layers at any width.
   const rx=rail.width*190/420,ry=rail.height*43/110;
-  const angle=Math.PI+((now-trainStart)/19000)*Math.PI*2;
+  const angle=2.3+((now-trainStart)/19000)*Math.PI*2;
   const cx=rail.left-stage.left+rail.width/2,cy=rail.top-stage.top+rail.height/2;
   const x=cx+Math.cos(angle)*rx,y=cy+Math.sin(angle)*ry;
   const dx=-Math.sin(angle)*rx,dy=Math.cos(angle)*ry;
