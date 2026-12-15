@@ -2,7 +2,7 @@ const toast = document.getElementById("toast");
 const ctaWrap = document.getElementById("ctaWrap");
 const connectBtn = document.getElementById("connectBtn");
 const globe = document.getElementById("globe");
-const trainSvg = document.getElementById("trainSvg");
+const trainSvg = document.getElementById("trainSvg");\nconst trainMotion = document.getElementById("trainMotion");
 let toastTimer;
 let festiveMode = false;
 
