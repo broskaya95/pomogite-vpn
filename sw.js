@@ -1,4 +1,4 @@
-const CACHE_NAME="pomogite-vpn-winter-globe-6";
+const CACHE_NAME="pomogite-vpn-winter-globe-7";
 const APP_SHELL=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./assets/icon.svg","./assets/hero-realistic/globe.webp","./assets/hero-realistic/train.webp"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)));self.skipWaiting()});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))));self.clients.claim()});
