@@ -1,9 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs><radialGradient id="bg"><stop stop-color="#273f7a"/><stop offset="1" stop-color="#070d20"/></radialGradient><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#dff8ff" stop-opacity=".85"/><stop offset=".45" stop-color="#75bfff" stop-opacity=".22"/><stop offset="1" stop-color="#d58cff" stop-opacity=".55"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#25112c"/><stop offset=".52" stop-color="#0b0a14"/><stop offset="1" stop-color="#05070d"/></linearGradient>
+ <radialGradient id="glass"><stop stop-color="#a855f7" stop-opacity=".18"/><stop offset=".72" stop-color="#7dd3fc" stop-opacity=".08"/><stop offset="1" stop-color="#ff3dae" stop-opacity=".17"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
 <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-<circle cx="256" cy="218" r="155" fill="url(#glass)" stroke="#d8f6ff" stroke-width="12" filter="url(#glow)"/>
-<path d="M256 100v236M154 159l204 118M154 277l204-118M219 135l37 37 37-37M219 301l37-37 37 37M177 199l52 0 0-52M335 199h-52v-52M177 237h52v52M335 237h-52v52" fill="none" stroke="#e9fbff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
-<path d="M105 330q150 42 302 0l-14 55q-136 42-274 0z" fill="#b9e9ff" stroke="#f4fdff" stroke-width="8"/>
-<rect x="138" y="385" width="236" height="48" rx="20" fill="#243d75" stroke="#a9e6ff" stroke-width="7"/>
-<circle cx="126" cy="104" r="10" fill="#ff9bd5"/><circle cx="387" cy="112" r="9" fill="#ffe5a0"/><circle cx="406" cy="320" r="8" fill="#8ee4ff"/>
+<circle cx="256" cy="228" r="160" fill="url(#glass)" stroke="#d8c8f4" stroke-opacity=".7" stroke-width="8"/>
+<circle cx="256" cy="228" r="148" fill="none" stroke="#7dd3fc" stroke-opacity=".23" stroke-width="2"/>
+<path d="M256 100V356M128 228H384M165.5 137.5L346.5 318.5M346.5 137.5L165.5 318.5" fill="none" stroke="#f8eaff" stroke-width="13" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M256 100l-23 32m23-32 23 32m-23 224-23-32m23 32 23-32M128 228l32-23m-32 23 32 23m224-23-32-23m32 23-32 23M165.5 137.5l4 39m-4-39 39 4m138 138-39-4m39 4-4-39m-39-142-4 39m4-39-39 4m-138 138 39-4m-39 4 4-39" fill="none" stroke="#ff8bdd" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+<path d="M118 394Q256 430 394 394l-17 49q-121 37-242 0z" fill="#17101f" stroke="#c4b5fd" stroke-opacity=".66" stroke-width="7"/>
+<path d="M146 442h220" stroke="#ff3dae" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+<circle cx="111" cy="113" r="8" fill="#ff3dae"/><circle cx="402" cy="123" r="7" fill="#7dd3fc"/><circle cx="397" cy="353" r="6" fill="#c4b5fd"/>
 </svg>
