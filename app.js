@@ -3,72 +3,8 @@ const ctaWrap = document.getElementById("ctaWrap");
 const connectBtn = document.getElementById("connectBtn");
 const globe = document.getElementById("globe");
 const globeRender = document.getElementById("globeRender");
-
-async function loadGlobeArtwork() {
-  if (!globeRender) return;
-  try {
-    const parts = await Promise.all(
-      Array.from({ length: 6 }, (_, index) =>
-        fetch(`./assets/globe-data/part-${String(index + 1).padStart(2, "0")}.b64`)
-          .then(response => {
-            if (!response.ok) throw new Error(`Globe artwork part ${index + 1} failed: ${response.status}`);
-            return response.text();
-          })
-      )
-    );
-    globeRender.src = `data:image/webp;base64,${parts.join("")}`;
-  } catch (error) {
-    console.error("Could not load globe artwork:", error);
-  }
-}
-loadGlobeArtwork();
-
-// A layered winter blizzard: near flakes, distant crystals and gust-driven drift.
-(function createWinterStorm(){
-  const layer=document.getElementById("pageSnow");
-  if(!layer || layer.childElementCount) return;
-  const count=82;
-  for(let n=0;n<count;n++){
-    const flake=document.createElement("i");
-    const near=n%5===0, crystal=n%3===0;
-    const size=near?5+Math.random()*9:2+Math.random()*5;
-    const duration=near?7+Math.random()*8:10+Math.random()*14;
-    flake.className=near?"snow-near":(crystal?"snow-crystal":"snow-distant");
-    flake.textContent="";
-    flake.style.setProperty("--flake-char",crystal?'"❄"':(near?'"✧"':'"·"'));
-    flake.style.setProperty("--x",Math.random()*100+"%");
-    flake.style.setProperty("--drift",(Math.random()*300-150)+"px");
-    flake.style.setProperty("--size",size+"px");
-    flake.style.setProperty("--duration",duration+"s");
-    flake.style.setProperty("--delay",(-Math.random()*duration)+"s");
-    flake.style.setProperty("--opacity",(0.35+Math.random()*0.6).toFixed(2));
-    flake.style.setProperty("--blur",near?"0px":(Math.random()*1.1).toFixed(1)+"px");
-    layer.appendChild(flake);
-  }
-})();
-
-const trainSvg = document.getElementById("trainSvg");
-const trainMotion = document.getElementById("trainMotion");
-
-async function loadTrainArtwork() {
-  const sprite=document.getElementById("trainSprite");
-  if(!sprite) return;
-  try {
-    const parts=await Promise.all(
-      Array.from({length:4},(_,index)=>
-        fetch(`./assets/train-data/part-0${index+1}.b64`).then(response=>{
-          if(!response.ok) throw new Error(`Train artwork part ${index+1} failed: ${response.status}`);
-          return response.text();
-        })
-      )
-    );
-    sprite.setAttribute("href",`data:image/webp;base64,${parts.join("")}`);
-  } catch(error) {
-    console.error("Could not load train artwork:",error);
-  }
-}
-loadTrainArtwork();
-
+const trainSprite = document.getElementById("trainSprite");
+const statusText = document.getElementById("statusText");
 let toastTimer;
 let festiveMode = false;
 
@@ -76,39 +12,136 @@ function notify(message) {
   toast.textContent = message;
   toast.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 4200);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 3800);
 }
 
-// The button controls the festive animation only. It never pretends that a VPN tunnel is connected.
+async function loadChunkedImage(folder, count, mime = "image/webp") {
+  const chunks = await Promise.all(
+    Array.from({ length: count }, (_, index) =>
+      fetch(`./assets/${folder}/part-${String(index + 1).padStart(2, "0")}.b64`)
+        .then(response => {
+          if (!response.ok) throw new Error(`Asset ${folder}/part-${index + 1} failed: ${response.status}`);
+          return response.text();
+        })
+    )
+  );
+  return `data:${mime};base64,${chunks.join("")}`;
+}
+
+async function loadArtwork() {
+  try {
+    const src = await loadChunkedImage("globe-data", 6);
+    globeRender.src = src;
+  } catch (error) {
+    console.error("Globe artwork could not be loaded:", error);
+  }
+  try {
+    const src = await loadChunkedImage("train-data", 4);
+    trainSprite.src = src;
+  } catch (error) {
+    console.error("Train artwork could not be loaded:", error);
+  }
+}
+loadArtwork();
+
+// A natural snowfall made from depth-layered particles, not emoji glyphs.
+(function startWinterCanvas() {
+  const canvas = document.getElementById("winterCanvas");
+  const ctx = canvas?.getContext("2d", { alpha: true });
+  if (!canvas || !ctx) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let width = 0, height = 0, frame = 0, wind = 0;
+  let flakes = [];
+  const random = (min, max) => min + Math.random() * (max - min);
+  function seedFlakes() {
+    const count = Math.max(70, Math.min(150, Math.round(width * height / 8500)));
+    flakes = Array.from({ length: count }, () => ({
+      x: random(0, width), y: random(0, height),
+      r: random(.45, 2.5), speed: random(.35, 1.65),
+      drift: random(-.42, .42), phase: random(0, Math.PI * 2),
+      alpha: random(.24, .82), blur: random(0, 1.4),
+      near: Math.random() > .83
+    }));
+  }
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.8);
+    width = window.innerWidth; height = window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seedFlakes();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    wind = Math.sin(frame * .0017) * .75 + Math.sin(frame * .00063) * .35;
+    for (const f of flakes) {
+      f.phase += .012;
+      f.x += f.drift + wind * (f.near ? 1.05 : .56) + Math.sin(f.phase) * .16;
+      f.y += f.speed * (f.near ? 1.35 : .82);
+      if (f.y > height + 8) { f.y = -8; f.x = random(0, width); }
+      if (f.x < -10) f.x = width + 10;
+      if (f.x > width + 10) f.x = -10;
+      ctx.save();
+      ctx.globalAlpha = f.alpha;
+      if (f.near) {
+        ctx.shadowColor = "rgba(220,240,255,.9)";
+        ctx.shadowBlur = 9;
+      }
+      ctx.fillStyle = f.near ? "rgba(245,249,255,.92)" : "rgba(221,238,255,.78)";
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+      if (f.blur > .7) {
+        ctx.globalAlpha = f.alpha * .18;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+    // A few tiny six-armed ice crystals add detail without oversized snowflake icons.
+    for (let i = 0; i < 7; i++) {
+      const x = ((i * 197 + frame * (0.13 + i * .006)) % (width + 60)) - 30;
+      const y = ((i * 163 + frame * (.20 + i * .009)) % (height + 90)) - 45;
+      ctx.save();
+      ctx.translate(x, y); ctx.rotate(frame * .001 + i);
+      ctx.strokeStyle = "rgba(225,244,255,.45)";
+      ctx.lineWidth = .75; ctx.lineCap = "round";
+      ctx.shadowColor = "#bfe9ff"; ctx.shadowBlur = 5;
+      for (let arm = 0; arm < 6; arm++) {
+        ctx.rotate(Math.PI / 3);
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(3.2, 0);
+        ctx.moveTo(1.9, 0); ctx.lineTo(2.8, -.9);
+        ctx.moveTo(1.9, 0); ctx.lineTo(2.8, .9); ctx.stroke();
+      }
+      ctx.restore();
+    }
+    frame++;
+    if (!reduceMotion) requestAnimationFrame(draw);
+  }
+  window.addEventListener("resize", resize, { passive: true });
+  resize(); draw();
+})();
+
+// Button launches the winter animation only; it does not pretend a VPN tunnel is connected.
 connectBtn.addEventListener("click", () => {
   festiveMode = !festiveMode;
   ctaWrap.classList.toggle("train-active", festiveMode);
   globe.classList.toggle("is-awake", festiveMode);
-
-  if (festiveMode && trainMotion && typeof trainMotion.beginElement === "function") {
-    trainMotion.beginElement();
-  } else if (festiveMode && typeof trainSvg.setCurrentTime === "function") {
-    trainSvg.setCurrentTime(0);
-  }
-  connectBtn.setAttribute("aria-label", "Подключиться");
-
-  if (!festiveMode) {
-    notify("Праздничная анимация остановлена. VPN подключим после настройки WireGuard.");
-  }
+  connectBtn.setAttribute("aria-pressed", String(festiveMode));
+  if (statusText) statusText.textContent = festiveMode ? "ЗИМНИЙ ЭКСПРЕСС В ПУТИ" : "ГОТОВ К ПОДКЛЮЧЕНИЮ";
+  if (!festiveMode) notify("Новогодняя анимация остановлена. Настоящее VPN-подключение добавим после настройки WireGuard.");
 });
 
 document.getElementById("profileBtn").addEventListener("click", () => notify("Личный кабинет появится в следующем обновлении."));
 document.getElementById("navProfile").addEventListener("click", event => {
-  event.preventDefault();
-  notify("Личный кабинет появится в следующем обновлении.");
+  event.preventDefault(); notify("Личный кабинет появится в следующем обновлении.");
 });
 document.getElementById("serversLink").addEventListener("click", event => {
-  event.preventDefault();
-  notify("Пока доступен один выбранный сервер: Germany · Frankfurt.");
+  event.preventDefault(); notify("Пока доступен один выбранный сервер: Germany · Frankfurt.");
 });
 document.getElementById("helpLink").addEventListener("click", event => {
-  event.preventDefault();
-  notify("Для запуска нужен WireGuard-профиль. Не отправляй никому свой приватный ключ.");
+  event.preventDefault(); notify("Для запуска нужен WireGuard-профиль. Не отправляй никому свой приватный ключ.");
 });
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
@@ -116,8 +149,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     try {
       const registration = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
       registration.update().catch(error => console.warn("Service worker update check failed:", error));
-    } catch (error) {
-      console.error("Service worker registration failed:", error);
-    }
+    } catch (error) { console.error("Service worker registration failed:", error); }
   });
 }
