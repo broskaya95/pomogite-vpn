@@ -2,6 +2,26 @@ const toast = document.getElementById("toast");
 const ctaWrap = document.getElementById("ctaWrap");
 const connectBtn = document.getElementById("connectBtn");
 const globe = document.getElementById("globe");
+const globeRender = document.getElementById("globeRender");
+
+async function loadGlobeArtwork() {
+  if (!globeRender) return;
+  try {
+    const parts = await Promise.all(
+      Array.from({ length: 6 }, (_, index) =>
+        fetch(`./assets/globe-data/part-${String(index + 1).padStart(2, "0")}.b64`)
+          .then(response => {
+            if (!response.ok) throw new Error(`Globe artwork part ${index + 1} failed: ${response.status}`);
+            return response.text();
+          })
+      )
+    );
+    globeRender.src = `data:image/webp;base64,${parts.join("")}`;
+  } catch (error) {
+    console.error("Could not load globe artwork:", error);
+  }
+}
+loadGlobeArtwork();
 const trainSvg = document.getElementById("trainSvg");
 const trainMotion = document.getElementById("trainMotion");
 let toastTimer;
