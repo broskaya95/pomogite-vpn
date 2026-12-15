@@ -13,37 +13,40 @@ function notify(message){toast.textContent=message;toast.classList.add("show");c
 async function loadAsset(folder,count){const chunks=await Promise.all(Array.from({length:count},(_,index)=>fetch(`./assets/${folder}/part-${String(index+1).padStart(2,"0")}.b64`,{cache:"force-cache"}).then(response=>{if(!response.ok)throw new Error(`Не удалось загрузить ${folder}, часть ${index+1}`);return response.text()})));return `data:image/webp;base64,${chunks.join("")}`}
 async function loadArtwork(){try{globeRender.src=await loadAsset("globe-data",6)}catch(error){console.error(error);notify("Не удалось загрузить снежный шар.")}try{trainSprite.src=await loadAsset("train-data",4)}catch(error){console.error(error);notify("Не удалось загрузить поезд.")}}
 loadArtwork();
+function paintTrainAt(angle){
+  const stage=heroScene.getBoundingClientRect();
+  const rail=document.querySelector(".rail-back").getBoundingClientRect();
+  const rx=rail.width*190/420;
+  const ry=rail.height*43/110;
+  const cx=rail.left-stage.left+rail.width/2;
+  const cy=rail.top-stage.top+rail.height/2;
+  const x=cx+Math.cos(angle)*rx;
+  const y=cy+Math.sin(angle)*ry;
+  const dx=-Math.sin(angle)*rx;
+  const dy=Math.cos(angle)*ry;
+  const rotation=Math.atan2(dy,dx)*180/Math.PI;
+  const depth=(Math.sin(angle)+1)/2;
+  const scale=.80+depth*.20;
+  trainSprite.style.left=`${x}px`;
+  trainSprite.style.top=`${y}px`;
+  trainSprite.style.zIndex=depth>.5?"6":"1";
+  trainSprite.style.transform=`translate(-50%,-50%) rotate(${rotation}deg) scale(${scale})`;
+}
 function stopTrain(){
   if(trainFrame)cancelAnimationFrame(trainFrame);
   trainFrame=0;trainStart=0;
-  trainSprite.style.left="17%";trainSprite.style.top="90%";
-  trainSprite.style.transform="translate(-50%,-50%)";
-  trainSprite.style.zIndex="6";
+  paintTrainAt(2.3);
 }
 function startTrain(){
   stopTrain();
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  // This is an explicit product animation requested by the user.
   trainFrame=requestAnimationFrame(animateTrain);
 }
 function animateTrain(now){
   if(!demoActive){stopTrain();return}
   if(!trainStart)trainStart=now;
-  const stage=heroScene.getBoundingClientRect();
-  const rail=document.querySelector(".rail-back").getBoundingClientRect();
-  // Ellipse radii are calculated from the SVG's original viewBox, so the train
-  // follows exactly the same oval as the two visible rail layers at any width.
-  const rx=rail.width*190/420,ry=rail.height*43/110;
-  const angle=2.3+((now-trainStart)/19000)*Math.PI*2;
-  const cx=rail.left-stage.left+rail.width/2,cy=rail.top-stage.top+rail.height/2;
-  const x=cx+Math.cos(angle)*rx,y=cy+Math.sin(angle)*ry;
-  const dx=-Math.sin(angle)*rx,dy=Math.cos(angle)*ry;
-  const rotation=Math.atan2(dy,dx)*180/Math.PI;
-  const depth=(Math.sin(angle)+1)/2;
-  const scale=.72+depth*.28;
-  trainSprite.style.left=`${x}px`;
-  trainSprite.style.top=`${y}px`;
-  trainSprite.style.zIndex=depth>.52?"6":"1";
-  trainSprite.style.transform=`translate(-50%,-50%) rotate(${rotation}deg) scale(${scale})`;
+  const angle=2.3+((now-trainStart)/14500)*Math.PI*2;
+  paintTrainAt(angle);
   trainFrame=requestAnimationFrame(animateTrain);
 }
 function setDemoMode(active){demoActive=active;heroScene.classList.toggle("is-active",active);statusPill.classList.toggle("demo",active);connectBtn.classList.toggle("is-on",active);headerPowerBtn.classList.toggle("is-on",active);connectBtn.setAttribute("aria-pressed",String(active));headerPowerBtn.setAttribute("aria-label",active?"Отключить праздничный режим":"Включить праздничный режим");connectLabel.textContent=active?"ОТКЛЮЧИТЬСЯ":"ПОДКЛЮЧИТЬСЯ";statusText.textContent=active?"ЗИМНИЙ ЭКСПРЕСС В ПУТИ":"ГОТОВ К ПОДКЛЮЧЕНИЮ";if(active)startTrain();else stopTrain()}
