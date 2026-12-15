@@ -54,16 +54,17 @@ if(next==="connecting"){
  $("#sessionCaption").textContent="No active session";
 }
 }
-let trainFrame=0,trainEpoch=0,trainLastFrame=0,trainGeometry={cx:0,cy:0,rx:0,ry:0},trainLayer=12;
+let trainFrame=0,trainEpoch=0,trainLastFrame=0,trainGeometry={cx:0,cy:0,rx:0,ry:0,wheelOffset:0},trainLayer=12;
 function measureTrain(){
- const stage=$("#globeStage"),base=$("#pedestalWrap");
- if(!stage||!base)return;
- const s=stage.getBoundingClientRect(),p=base.getBoundingClientRect();
+ const stage=$("#globeStage"),base=$("#pedestalWrap"),train=$("#trainWrap");
+ if(!stage||!base||!train)return;
+ const s=stage.getBoundingClientRect(),p=base.getBoundingClientRect(),t=train.getBoundingClientRect();
  trainGeometry={
   cx:p.left-s.left+p.width*.5,
   cy:p.top-s.top+p.height*.67,
   rx:p.width*.46,
-  ry:p.height*.31
+  ry:p.height*.31,
+  wheelOffset:t.height*.22
  };
 }
 function placeTrain(angle){
@@ -74,8 +75,7 @@ function placeTrain(angle){
  const rotation=Math.atan2(dy,dx)*180/Math.PI;
  const tangentLength=Math.hypot(dx,dy)||1;
  const normalX=-dy/tangentLength,normalY=dx/tangentLength;
- const wheelOffset=train.getBoundingClientRect().height*.22;
- const x=pathX-normalX*wheelOffset,y=pathY-normalY*wheelOffset;
+ const x=pathX-normalX*g.wheelOffset,y=pathY-normalY*g.wheelOffset;
  const scale=.86+.12*((sn+1)/2);
  const layer=sn>0?12:2;
  train.style.left=x+"px";
