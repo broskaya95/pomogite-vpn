@@ -1,1 +1,24 @@
-{"name":"POMOGITE VPN — Network Control","short_name":"POMOGITE VPN","description":"Private network control. Secure, clear, under your control.","lang":"en","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#080d12","theme_color":"#080d12","categories":["utilities","security"],"icons":[{"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "POMOGITE VPN — Winter Express",
+  "short_name": "POMOGITE VPN",
+  "description": "Your private winter network.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "categories": [
+    "utilities",
+    "security"
+  ],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
