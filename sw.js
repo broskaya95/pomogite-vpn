@@ -1,4 +1,4 @@
-const CACHE_NAME = "pomogite-vpn-v4";
+const CACHE_NAME = "pomogite-vpn-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -20,15 +20,19 @@ self.addEventListener("activate", event => {
   self.clients.claim();
 });
 
+// Network-first for app files so a published redesign is not hidden behind stale cached HTML/CSS.
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
-  event.respondWith(
-    caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    try {
+      const response = await fetch(event.request);
       if (response.ok && new URL(event.request.url).origin === self.location.origin) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+        await cache.put(event.request, response.clone());
       }
       return response;
-    }))
-  );
+    } catch (error) {
+      return (await cache.match(event.request)) || Response.error();
+    }
+  })());
 });
