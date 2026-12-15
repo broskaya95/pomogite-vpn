@@ -1,7 +1,6 @@
 const toast = document.getElementById("toast");
 const ctaWrap = document.getElementById("ctaWrap");
 const connectBtn = document.getElementById("connectBtn");
-const connectLabel = document.getElementById("connectLabel");
 const trainSvg = document.getElementById("trainSvg");
 let toastTimer;
 let trainIsRunning = false;
@@ -16,23 +15,18 @@ function notify(message) {
 connectBtn.addEventListener("click", () => {
   trainIsRunning = !trainIsRunning;
   ctaWrap.classList.toggle("train-active", trainIsRunning);
+  if (typeof trainSvg.setCurrentTime === "function" && trainIsRunning) trainSvg.setCurrentTime(0);
 
   if (trainIsRunning) {
-    // Restart the SVG motion at the start of the track on every launch.
-    if (typeof trainSvg.setCurrentTime === "function") trainSvg.setCurrentTime(0);
-    connectLabel.textContent = "ПОЕЗД В ПУТИ";
-    connectBtn.setAttribute("aria-label", "Остановить новогодний экспресс");
-    notify("Новогодний экспресс отправился! Это праздничная анимация — настоящее VPN-подключение появится после настройки WireGuard.");
+    connectBtn.setAttribute("aria-label", "Остановить новогодний поезд");
+    notify("Новогодний поезд отправился! Это праздничная анимация. Настоящее VPN-подключение подключим после настройки сервера.");
   } else {
-    connectLabel.textContent = "ВКЛЮЧИТЬ VPN";
-    connectBtn.setAttribute("aria-label", "Запустить новогодний экспресс");
-    notify("Экспресс остановлен. VPN пока не подключён — нужен личный WireGuard-профиль.");
+    connectBtn.setAttribute("aria-label", "Подключиться");
+    notify("Новогодний поезд остановлен. VPN пока не подключён — нужен WireGuard-сервер и профиль.");
   }
 });
 
-document.getElementById("profileBtn").addEventListener("click", () => {
-  notify("Личный кабинет появится в следующем обновлении.");
-});
+document.getElementById("profileBtn").addEventListener("click", () => notify("Личный кабинет появится в следующем обновлении."));
 document.getElementById("navProfile").addEventListener("click", event => {
   event.preventDefault();
   notify("Личный кабинет появится в следующем обновлении.");
