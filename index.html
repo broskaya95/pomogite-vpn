@@ -27,15 +27,82 @@
 <i style="--x:1%;--y:18px;--c:#ff67c7;--d:0s"></i><i style="--x:10.8%;--y:31px;--c:#a78bfa;--d:-0.23s"></i><i style="--x:20.6%;--y:57px;--c:#7dd3fc;--d:-0.46s"></i><i style="--x:30.400000000000002%;--y:65px;--c:#ff83d8;--d:-0.6900000000000001s"></i><i style="--x:40.2%;--y:28px;--c:#f6d69a;--d:-0.92s"></i><i style="--x:50%;--y:22px;--c:#ff67c7;--d:-1.1500000000000001s"></i><i style="--x:59.800000000000004%;--y:46px;--c:#a78bfa;--d:-1.3800000000000001s"></i><i style="--x:69.60000000000001%;--y:64px;--c:#7dd3fc;--d:-1.61s"></i><i style="--x:79.4%;--y:57px;--c:#ff83d8;--d:-1.84s"></i><i style="--x:89.2%;--y:29px;--c:#f6d69a;--d:-2.0700000000000003s"></i><i style="--x:99%;--y:18px;--c:#ff67c7;--d:-2.3000000000000003s"></i></div>
 <div class="dashboard-layout"><section class="connection-stage">
 <div class="connection-state"><i id="stateIndicator"></i><b id="connectionStatusText">DISCONNECTED</b><small id="connectionHint">SIMULATED CONNECTION</small></div>
-<div class="globe-scene" id="globeScene"><div class="globe-halo"></div><div class="snow-globe" id="snowGlobe">
+<div class="globe-scene" id="globeScene"><div class="globe-halo"></div><div class="snow-globe" id="snowGlobe" aria-label="A glass snow globe with a miniature Christmas village">
 <div class="globe-interior">
-<div class="globe-moon"></div><div class="mountains"></div>
-<div class="cabin"><div class="roof"></div><div class="chimney"></div><div class="smoke"></div><div class="window w1"></div><div class="window w2"></div><div class="door"></div></div>
-<div class="pine pine-left"><i></i><i></i><i></i></div><div class="pine pine-right"><i></i><i></i><i></i></div><div class="snow-ground"></div>
-<canvas id="globeSnow" class="globe-snow"></canvas><div class="glass-shine"></div><div class="glass-rim"></div>
+<svg class="globe-art" viewBox="0 0 600 600" role="img" aria-label="Snowy village, decorated Christmas tree and glowing winter sky">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#11152d"/><stop offset=".48" stop-color="#393052"/><stop offset="1" stop-color="#9aa5c0"/></linearGradient>
+ <radialGradient id="aurora"><stop stop-color="#f6b9ff" stop-opacity=".42"/><stop offset="1" stop-color="#9b7aff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="snow" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#aebbd2"/></linearGradient>
+ <linearGradient id="wood" x2="1" y2="1"><stop stop-color="#8c5263"/><stop offset="1" stop-color="#29283d"/></linearGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a9b9d1"/></linearGradient>
+ <filter id="warmGlow"><feGaussianBlur stdDeviation="9"/></filter>
+ <clipPath id="globeClip"><circle cx="300" cy="300" r="298"/></clipPath>
+</defs>
+<g clip-path="url(#globeClip)">
+ <rect width="600" height="600" fill="url(#sky)"/>
+ <ellipse cx="300" cy="165" rx="310" ry="185" fill="url(#aurora)"/>
+ <path d="M-20 330 90 205 160 290 258 155 360 295 455 190 630 335V600H-20Z" fill="#6f7898" opacity=".58"/>
+ <path d="m-20 337 110-132 70 85 98-135 102 140 95-105 175 145" fill="none" stroke="#edf4ff" stroke-width="13" opacity=".76"/>
+ <path d="M-20 390Q105 335 205 385T420 372T630 385V620H-20Z" fill="#dbe5f4"/>
+ <path d="M-20 445Q110 390 230 440T470 423T630 440V620H-20Z" fill="url(#snow)"/>
+ <g opacity=".8" fill="#f8f6ff"><circle cx="105" cy="105" r="3"/><circle cx="190" cy="80" r="2"/><circle cx="430" cy="105" r="3"/><circle cx="510" cy="175" r="2"/><circle cx="365" cy="72" r="2"/></g>
+ <!-- distant firs -->
+ <g fill="#183d43" stroke="#c9e6ef" stroke-opacity=".6" stroke-width="3">
+  <path d="m70 390 40-110 40 110z m8-48 32-88 32 88z" transform="translate(0 0)"/>
+  <path d="m455 385 47-128 47 128z m8-55 39-100 39 100z"/>
+ </g>
+ <!-- cabin -->
+ <ellipse cx="330" cy="430" rx="104" ry="25" fill="#65758d" opacity=".4"/>
+ <path d="M239 330 337 252 437 330V425H239Z" fill="url(#wood)" stroke="#d9c6db" stroke-opacity=".65" stroke-width="4"/>
+ <path d="m220 329 116-103 119 103-15 13-104-82-101 82z" fill="url(#roof)" stroke="#f8faff" stroke-width="4"/>
+ <path d="M394 265v-57h24v77" fill="#58445a" stroke="#ddd9eb" stroke-width="4"/>
+ <path d="M407 202c-22-25 16-28 1-55 32 23 5 38 22 49" fill="none" stroke="#e9e9f4" stroke-width="9" stroke-linecap="round" opacity=".45"/>
+ <rect x="263" y="350" width="38" height="46" rx="4" fill="#ffcc7c"/><rect x="370" y="350" width="38" height="46" rx="4" fill="#ffcc7c"/>
+ <path d="M282 350v46m-19-23h38m88-23v46m-19-23h38" stroke="#6b4c58" stroke-width="5"/>
+ <rect x="318" y="365" width="30" height="60" rx="3" fill="#342b3b" stroke="#bca9b9" stroke-width="3"/>
+ <ellipse cx="284" cy="370" rx="55" ry="42" fill="#ffbd72" opacity=".16" filter="url(#warmGlow)"/>
+ <!-- decorated Christmas tree -->
+ <path d="M150 425 205 235 260 425Z" fill="#174c48" stroke="#b9e8dd" stroke-opacity=".5" stroke-width="4"/>
+ <path d="m165 366 40-105 43 105z m-12 44 52-125 52 125z" fill="#21665a" stroke="#c8e8e1" stroke-opacity=".55" stroke-width="3"/>
+ <path d="M205 425v30" stroke="#65483f" stroke-width="15"/>
+ <path d="M205 225l-9-17 9-16 9 16z" fill="#ffe5a0" filter="url(#warmGlow)"/><path d="M205 225l-9-17 9-16 9 16z" fill="#ffe9ad"/>
+ <g fill="#ff75c7" stroke="#ffe2f5" stroke-width="2"><circle cx="183" cy="316" r="8"/><circle cx="224" cy="355" r="7"/><circle cx="195" cy="391" r="8"/></g>
+ <g fill="#ffd78d"><circle cx="211" cy="284" r="5"/><circle cx="169" cy="373" r="5"/><circle cx="240" cy="397" r="5"/></g>
+ <!-- gifts -->
+ <g stroke="#fff0f8" stroke-width="3"><rect x="110" y="440" width="55" height="40" rx="5" fill="#b83276"/><path d="M137 440v40m-27-20h55" /><rect x="167" y="451" width="42" height="32" rx="4" fill="#7850a5"/><path d="M188 451v32m-21-16h42"/></g>
+ <path d="M-10 490Q130 450 250 485T610 480V620H-10Z" fill="#f5f7ff"/>
+</g>
+</svg>
+<canvas id="globeSnow" class="globe-snow"></canvas>
+<div class="glass-shine"></div><div class="glass-rim"></div>
 <div class="center-snowflake" id="centerSnowflake">❄</div>
 </div></div>
-<div class="globe-base"><div class="base-frost"></div><div class="base-top"></div><div class="base-body"><span class="base-emblem">✧ &nbsp; F R O S T L I N E &nbsp; ✧</span><button class="connect-button" id="connectButton" aria-pressed="false"><span id="connectIcon">⏻</span><b id="connectButtonLabel">CONNECT</b><span>↗</span></button><small id="baseCaption">YOUR PRIVATE ROUTE STARTS HERE</small></div><div class="base-foot"></div></div></div>
+<svg class="train-railway" id="trainRailway" viewBox="0 0 600 600" aria-hidden="true">
+ <defs><linearGradient id="railMetal" x2="0" y2="1"><stop stop-color="#fff0d4"/><stop offset=".45" stop-color="#9b8a9e"/><stop offset="1" stop-color="#302a3b"/></linearGradient><linearGradient id="trainRed" x2="0" y2="1"><stop stop-color="#ff6a8c"/><stop offset="1" stop-color="#711c45"/></linearGradient></defs>
+ <path class="rail-shadow" d="M42 468C42 382 558 382 558 468C558 554 42 554 42 468Z"/>
+ <path class="rail-line" d="M42 468C42 382 558 382 558 468C558 554 42 554 42 468Z"/>
+ <path class="rail-line rail-inner" d="M54 468C54 396 546 396 546 468C546 540 54 540 54 468Z"/>
+ <path class="rail-sleepers" d="M42 468C42 382 558 382 558 468C558 554 42 554 42 468Z"/>
+ <path id="trainRoute" d="M42 468C42 382 558 382 558 468C558 554 42 554 42 468Z" fill="none" stroke="none"/>
+ <g class="train-moving">
+  <animateMotion dur="22s" repeatCount="indefinite" rotate="auto"><mpath href="#trainRoute"/></animateMotion>
+  <g transform="translate(-65 -20)">
+   <path d="M8 33h31l8-10h48l12 10h13v13H8z" fill="url(#trainRed)" stroke="#f4d5a5" stroke-width="2"/>
+   <rect x="42" y="9" width="42" height="27" rx="5" fill="#262333" stroke="#e8c78d" stroke-width="3"/>
+   <rect x="51" y="15" width="12" height="11" fill="#ffd58d"/><rect x="67" y="15" width="11" height="11" fill="#ffd58d"/>
+   <path d="M57 9V-2h15l5 11" fill="#292333" stroke="#d8b77c" stroke-width="3"/>
+   <path d="M60 -3q-12-13 2-20q-7 12 10 14" fill="none" stroke="#eef4ff" stroke-width="5" opacity=".6"/>
+   <rect x="84" y="1" width="10" height="9" rx="2" fill="#20202c" stroke="#e9c78e" stroke-width="2"/>
+   <circle cx="22" cy="47" r="9" fill="#24202d" stroke="#e8c58b" stroke-width="3"/><circle cx="88" cy="47" r="9" fill="#24202d" stroke="#e8c58b" stroke-width="3"/>
+   <circle cx="22" cy="47" r="3" fill="#ffb5d8"/><circle cx="88" cy="47" r="3" fill="#ffb5d8"/>
+   <path d="M112 34h35v12h-35z" fill="#8f254f" stroke="#e9c78e" stroke-width="2"/><rect x="118" y="18" width="25" height="16" rx="3" fill="#302b3b" stroke="#d9bd8c" stroke-width="2"/><rect x="122" y="21" width="8" height="8" fill="#ffda9a"/><rect x="133" y="21" width="7" height="8" fill="#ffda9a"/>
+   <circle cx="120" cy="47" r="7" fill="#24202d" stroke="#e8c58b" stroke-width="2"/><circle cx="143" cy="47" r="7" fill="#24202d" stroke="#e8c58b" stroke-width="2"/>
+   <path d="M18 29h-10l5-12h5z" fill="#ffd27e"/><circle cx="12" cy="23" r="8" fill="#ffd27e" opacity=".45"/>
+  </g>
+ </g>
+</svg>
+<div class="globe-base"><div class="base-frost"></div><div class="base-top"></div><div class="base-body"><span class="base-emblem">✧ &nbsp; P O M O G I T E   V P N &nbsp; ✧</span><button class="connect-button" id="connectButton" aria-pressed="false"><span id="connectIcon">⏻</span><b id="connectButtonLabel">CONNECT</b><span>↗</span></button><small id="baseCaption">YOUR PRIVATE ROUTE STARTS HERE</small></div><div class="base-foot"></div></div></div>
 <p class="connection-caption" id="heroCaption">Your winter route is waiting.</p><p class="demo-disclaimer">INTERFACE PREVIEW · NO VPN TUNNEL IS ACTIVE</p>
 </section>
 <aside class="dashboard-side">
