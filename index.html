@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#081329" />
+  <meta name="description" content="POMOGITE VPN — личный защищённый доступ в интернет." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>POMOGITE VPN</title>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">✳</div>
+      <div><div class="brand">POMOGITE <span>VPN</span></div><div class="tagline">YOUR PRIVATE WINTER NETWORK</div></div>
+      <button class="icon-btn" id="profileBtn" aria-label="Профиль">☻</button>
+    </header>
+
+    <section class="hero">
+      <div class="status-pill"><i class="status-dot"></i><span id="statusText">ГОТОВ К ПОДКЛЮЧЕНИЮ</span></div>
+      <button class="globe-button" id="connectBtn" aria-label="Подключить VPN">
+        <span class="globe-halo"></span>
+        <span class="globe">
+          <span class="globe-flake">❄</span><span class="snow snow-one">✦</span><span class="snow snow-two">❄</span><span class="snow snow-three">✧</span>
+          <span class="mini-pines">♠ ♠</span><span class="cabin">⌂</span><span class="snowbank"></span>
+        </span>
+        <span class="globe-base"></span>
+        <span class="connect-label" id="connectLabel">НАЖМИ, ЧТОБЫ НАЧАТЬ</span>
+      </button>
+      <p class="hint" id="hintText">Твой маленький безопасный мир в сети ✨</p>
+    </section>
+
+    <section class="server-card">
+      <div class="flag">🇩🇪</div>
+      <div class="server-copy"><small>ТЕКУЩАЯ ЛОКАЦИЯ</small><strong>Germany · Frankfurt</strong><span>Private server · WireGuard</span></div>
+      <div class="availability"><i></i>SELECTED</div>
+    </section>
+
+    <section class="features">
+      <article><span>◈</span><b>Private</b><small>Твой личный сервер</small></article>
+      <article><span>⚡</span><b>Fast</b><small>Без лишних узлов</small></article>
+      <article><span>❄</span><b>Secure</b><small>WireGuard tunnel</small></article>
+    </section>
+
+    <section class="setup-card">
+      <div class="setup-icon">ⓘ</div>
+      <div><strong>ПЕРВЫЙ ЗАПУСК</strong><p>Чтобы включить VPN, понадобится личный WireGuard-профиль. Кнопка на сайте пока показывает инструкцию — сам веб-сайт не может включить системный VPN на iPhone или Windows.</p></div>
+    </section>
+
+    <nav class="bottom-nav">
+      <a class="active" href="#home"><span>⌂</span>Главная</a>
+      <a href="#servers" id="serversLink"><span>◎</span>Серверы</a>
+      <a href="#help" id="helpLink"><span>✧</span>Помощь</a>
+      <a href="#profile" id="navProfile"><span>☻</span>Профиль</a>
+    </nav>
+    <footer>MADE WITH ❄ · POMOGITE VPN · PERSONAL NETWORK</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
