@@ -1,9 +1,10 @@
 const toast = document.getElementById("toast");
 const ctaWrap = document.getElementById("ctaWrap");
 const connectBtn = document.getElementById("connectBtn");
+const globe = document.getElementById("globe");
 const trainSvg = document.getElementById("trainSvg");
 let toastTimer;
-let trainIsRunning = false;
+let festiveMode = false;
 
 function notify(message) {
   toast.textContent = message;
@@ -12,17 +13,19 @@ function notify(message) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 4200);
 }
 
+// The button controls the festive animation only. It never pretends that a VPN tunnel is connected.
 connectBtn.addEventListener("click", () => {
-  trainIsRunning = !trainIsRunning;
-  ctaWrap.classList.toggle("train-active", trainIsRunning);
-  if (typeof trainSvg.setCurrentTime === "function" && trainIsRunning) trainSvg.setCurrentTime(0);
+  festiveMode = !festiveMode;
+  ctaWrap.classList.toggle("train-active", festiveMode);
+  globe.classList.toggle("is-awake", festiveMode);
 
-  if (trainIsRunning) {
-    connectBtn.setAttribute("aria-label", "Остановить новогодний поезд");
-    notify("Новогодний поезд отправился! Это праздничная анимация. Настоящее VPN-подключение подключим после настройки сервера.");
-  } else {
-    connectBtn.setAttribute("aria-label", "Подключиться");
-    notify("Новогодний поезд остановлен. VPN пока не подключён — нужен WireGuard-сервер и профиль.");
+  if (festiveMode && typeof trainSvg.setCurrentTime === "function") {
+    trainSvg.setCurrentTime(0);
+  }
+  connectBtn.setAttribute("aria-label", "Подключиться");
+
+  if (!festiveMode) {
+    notify("Праздничная анимация остановлена. VPN подключим после настройки WireGuard.");
   }
 });
 
@@ -41,7 +44,12 @@ document.getElementById("helpLink").addEventListener("click", event => {
 });
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(error => console.error("Service worker registration failed:", error));
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+      registration.update().catch(error => console.warn("Service worker update check failed:", error));
+    } catch (error) {
+      console.error("Service worker registration failed:", error);
+    }
   });
 }
