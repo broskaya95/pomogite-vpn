@@ -1,12 +1,12 @@
 # POMOGITE VPN
 
-A polished cyber-winter VPN interface built as a responsive Progressive Web App, with an animated glass snow globe, miniature railway, winter atmosphere and modular preview screens.
+A rebuilt cyber-winter VPN interface built as a responsive Progressive Web App, with full-screen animated snowfall, premium LED garlands, a CSS-rendered glass snow globe and a miniature winter village. The previous train and railway concept has been removed.
 
 ## Product status
 
 The repository contains a complete frontend preview with a shared dark visual system and the following screens:
 
-- Dashboard — animated snow globe, pedestal connection control, snowfall, LED garland and miniature train.
+- Dashboard — animated snow globe, pedestal connection control, global and in-globe snowfall, reactive LED garland and miniature winter village.
 - Servers — searchable sample locations, region filters, sorting and favorites.
 - Statistics — clearly marked illustrative IP, speed, traffic, duration, ping and packet-loss values.
 - Ping test — simulated route comparison; no live probes are sent.
@@ -48,11 +48,11 @@ This is a static PWA. For Cloudflare Pages:
 - Build output directory: \`/\` (repository root).
 - Deploy the \`main\` branch.
 
-The service worker caches the application shell and the local snow-globe/train artwork for offline interface use.
+The service worker caches the application shell for offline interface use. The snow globe scene is rendered directly by HTML/CSS and no longer depends on the previous chunked artwork assets.
 
 ## Current redesign update
 
-The winter studio visual layer is maintained in `styles.css` so it can be refined without rewriting working markup. The app persists the selected sample location and favorite locations locally. Server selection is shared between the dashboard, server directory and ping comparison. Reduced Motion stops the canvas effects and train animation. All connection, telemetry, account and billing actions remain explicitly preview-only until their respective backend/native integrations exist.
+The previous dashboard markup and styling have been replaced. The new winter scene is rendered directly in the page, with no external globe artwork dependency and no train or railway elements. The app persists the selected sample location and favorite locations locally. Server selection is shared between the dashboard, server directory and ping comparison. Canvas snowfall runs across the app and inside the globe; the LED garland and globe lighting react to the simulated connection state. Reduced Motion stops particle animation. All connection, telemetry, account and billing actions remain explicitly preview-only until their respective backend/native integrations exist.
 
 ## Source structure
 
