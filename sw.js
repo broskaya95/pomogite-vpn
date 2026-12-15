@@ -1,11 +1,17 @@
-const CACHE_NAME = "pomogite-vpn-v7";
+const CACHE_NAME = "pomogite-vpn-v8";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest",
-  "./assets/icon.svg"
+  "./assets/icon.svg",
+  "./assets/globe-data/part-06.b64",
+  "./assets/globe-data/part-05.b64",
+  "./assets/globe-data/part-04.b64",
+  "./assets/globe-data/part-03.b64",
+  "./assets/globe-data/part-02.b64",
+  "./assets/globe-data/part-01.b64"
 ];
 
 self.addEventListener("install", event => {
