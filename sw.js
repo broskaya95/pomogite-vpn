@@ -1,8 +1,6 @@
 const CACHE_NAME = "pomogite-vpn-full-rebuild-7";
 const APP_SHELL = [
   "./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./assets/icon.svg",
-  ...Array.from({length:6},(_,i)=>"./assets/globe-data/part-"+String(i+1).padStart(2,"0")+".b64"),
-  ...Array.from({length:4},(_,i)=>"./assets/train-data/part-"+String(i+1).padStart(2,"0")+".b64")
 ];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)));
