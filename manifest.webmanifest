@@ -1,7 +1,7 @@
 {
   "name": "POMOGITE VPN — Private Winter Network",
   "short_name": "POMOGITE VPN",
-  "description": "A premium private network experience.",
+  "description": "A premium cyber-winter VPN interface with animated snowfall, a glass snow globe and a miniature winter village.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
@@ -9,8 +9,16 @@
   "orientation": "portrait-primary",
   "background_color": "#050507",
   "theme_color": "#050507",
-  "categories": ["utilities", "security"],
+  "categories": [
+    "utilities",
+    "security"
+  ],
   "icons": [
-    {"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }
