@@ -189,7 +189,7 @@
 
   function startTrain() {
     stopTrain();
-    if (reducedQuery.matches) return;
+    if (reducedQuery.matches || state.settings.reducedMotion) return;
     state.trainFrame = requestAnimationFrame(animateTrain);
   }
 
@@ -296,7 +296,7 @@
       }
       frame=requestAnimationFrame(draw);
     }
-    function start() { if (!frame && !reducedQuery.matches) frame=requestAnimationFrame(draw); }
+    function start() { if (!frame && !reducedQuery.matches && !state.settings.reducedMotion) frame=requestAnimationFrame(draw); }
     function stop() { if(frame) cancelAnimationFrame(frame);frame=0; }
     resize();start();
     return {resize,start,stop};
