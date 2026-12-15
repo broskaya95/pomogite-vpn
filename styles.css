@@ -195,7 +195,8 @@ body{
   filter:blur(5px);opacity:.66;
 }
 .train-sprite{
-  z-index:2;
+  z-index:6;
+  left:17%;top:90%;
   width:clamp(120px,36vw,158px);
   height:auto;
   max-height:72px;
