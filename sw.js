@@ -1,4 +1,4 @@
-const CACHE_NAME = "pomogite-vpn-v5";
+const CACHE_NAME = "pomogite-vpn-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
