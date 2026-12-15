@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="./styles.css">
 </head><body>
-<canvas id="globalSnow" class="global-snow" aria-hidden="true"></canvas><div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<canvas id="globalSnow" class="global-snow" aria-hidden="true"></canvas>
 <div class="app-shell">
 <aside class="sidebar">
 <a class="brand" href="#dashboard" data-nav="dashboard"><span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v38M5 24h38M10.6 10.6l26.8 26.8M37.4 10.6 10.6 37.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg></span><span><b>POMOGITE <em>VPN</em></b><small>PRIVATE NETWORK CONTROL</small></span></a>
@@ -33,41 +33,83 @@
 <div class="panel-top"><span class="eyebrow">POMOGITE / NETWORK SENTINEL</span><span class="micro-label">NORTHBYTE <i>01</i></span></div>
 <div class="sentinel-scene" id="sentinelScene">
 <div class="scene-grid"></div><div class="scene-halo halo-one"></div><div class="scene-halo halo-two"></div>
-<svg class="sentinel-art" viewBox="0 0 760 500" role="img" aria-label="Northbyte, an arctic fox network guide">
+<svg class="sentinel-art probe-art" viewBox="0 0 700 480" role="img" aria-label="Northbyte autonomous polar network relay">
 <defs>
-<linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbfc"/><stop offset=".34" stop-color="#c5d5dc"/><stop offset=".72" stop-color="#718b9b"/><stop offset="1" stop-color="#344c5c"/></linearGradient>
-<linearGradient id="snowFur" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".58" stop-color="#e4edf0"/><stop offset="1" stop-color="#a8bdc7"/></linearGradient>
-<linearGradient id="innerEar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#314a59"/><stop offset="1" stop-color="#101c27"/></linearGradient>
-<linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#354e5d"/><stop offset=".5" stop-color="#172a37"/><stop offset="1" stop-color="#09141d"/></linearGradient>
-<linearGradient id="scarf" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#244e5a"/><stop offset=".5" stop-color="#397a83"/><stop offset="1" stop-color="#183541"/></linearGradient>
-<radialGradient id="iris"><stop stop-color="#e2ffff"/><stop offset=".4" stop-color="#68d3dc"/><stop offset="1" stop-color="#1b657a"/></radialGradient>
-<filter id="softShadow"><feGaussianBlur stdDeviation="13"/></filter>
-<filter id="iceGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="titanium" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0edf0"/><stop offset=".18" stop-color="#8299a5"/><stop offset=".43" stop-color="#263b49"/><stop offset=".72" stop-color="#101e29"/><stop offset="1" stop-color="#050b11"/></linearGradient>
+ <linearGradient id="edgeMetal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#506b7b"/><stop offset=".42" stop-color="#e1eef0"/><stop offset=".7" stop-color="#658291"/><stop offset="1" stop-color="#1b303e"/></linearGradient>
+ <linearGradient id="blackGlass" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#345260"/><stop offset=".28" stop-color="#172c39"/><stop offset=".72" stop-color="#091720"/><stop offset="1" stop-color="#203a47"/></linearGradient>
+ <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#243d49"/><stop offset="1" stop-color="#0b151d"/></linearGradient>
+ <linearGradient id="iceCore" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ecffff"/><stop offset=".38" stop-color="#80e4e9"/><stop offset=".72" stop-color="#399bad"/><stop offset="1" stop-color="#244a68"/></linearGradient>
+ <radialGradient id="lensGlass"><stop stop-color="#275c69"/><stop offset=".6" stop-color="#102732"/><stop offset="1" stop-color="#070f17"/></radialGradient>
+ <linearGradient id="screenGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bffbfa"/><stop offset="1" stop-color="#4ca9ba"/></linearGradient>
 </defs>
-<ellipse cx="378" cy="450" rx="185" ry="22" fill="#02070b" opacity=".8" filter="url(#softShadow)"/>
-<ellipse cx="378" cy="445" rx="150" ry="10" fill="none" stroke="#76dce7" stroke-opacity=".27" stroke-width="1.5"/>
-<g class="sentinel-orbit" fill="none" stroke="#7edce4" stroke-opacity=".18"><ellipse cx="378" cy="256" rx="245" ry="166" transform="rotate(-16 378 256)" stroke-dasharray="2 13"/><ellipse cx="378" cy="256" rx="210" ry="138" transform="rotate(17 378 256)" stroke-dasharray="1 9"/></g>
-<g class="orbit-nodes" fill="#a0f4f4" filter="url(#iceGlow)"><circle cx="145" cy="225" r="3"/><circle cx="590" cy="157" r="3"/><circle cx="572" cy="373" r="2.5"/><circle cx="222" cy="390" r="2"/></g>
-<path d="M288 349C211 316 147 344 131 403C170 388 204 424 245 421C276 418 304 395 326 377Z" fill="url(#fur)" stroke="#d7e4e9" stroke-opacity=".5" stroke-width="2"/><path d="M143 399C178 378 207 384 246 411C212 402 190 420 166 415Z" fill="#f3f8fa" opacity=".9"/><path d="M177 364C208 354 235 371 252 390" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="4" stroke-linecap="round"/>
-<path d="M260 278C221 301 203 352 217 435L246 463H489L517 435C530 352 503 300 456 278L419 263H338Z" fill="url(#coat)" stroke="#819aa7" stroke-opacity=".66" stroke-width="2.2"/>
-<path d="M261 313C240 343 237 397 247 446H302L321 319L298 290Z" fill="#2b4352" stroke="#8ba4af" stroke-opacity=".36"/><path d="M456 313C478 343 481 397 470 446H415L396 319L419 290Z" fill="#132632" stroke="#718a98" stroke-opacity=".4"/>
-<path d="M329 298L377 333L426 298L412 456H344Z" fill="#101e29" stroke="#6f8998" stroke-opacity=".5"/><path d="M347 341L378 326L409 341L401 394L378 412L355 394Z" fill="url(#scarf)" stroke="#9cdde0" stroke-opacity=".55"/><path d="M361 352L378 343L395 352L391 380L378 391L365 380Z" fill="#16323e" stroke="#6dcbd2" stroke-opacity=".65"/><g transform="translate(378 367)" fill="none" stroke="#bbf5f2" stroke-width="1.7" stroke-linecap="round"><path d="M0 -12V12M-12 0H12M-8 -8L8 8M8 -8L-8 8"/></g>
-<path d="M292 323L314 313L326 329L314 349L286 349Z" fill="#192d39" stroke="#7c98a7" stroke-opacity=".55"/><path d="M463 323L441 313L429 329L441 349L469 349Z" fill="#192d39" stroke="#7c98a7" stroke-opacity=".55"/>
-<path d="M250 386L300 386M455 386L505 386" fill="none" stroke="#82a2b1" stroke-opacity=".43" stroke-width="2"/><path d="M269 402H292M464 402H487" stroke="#79d6dc" stroke-opacity=".62" stroke-width="2" stroke-linecap="round"/><circle cx="282" cy="402" r="2.5" fill="#9beef0"/><circle cx="475" cy="402" r="2.5" fill="#9beef0"/>
-<path d="M306 275C308 248 334 228 378 228C422 228 448 248 450 275L426 319C406 335 393 341 378 341C362 341 347 335 328 319Z" fill="url(#snowFur)" stroke="#e9f2f4" stroke-width="1.7"/><path d="M314 286C331 310 352 321 378 322C403 322 425 310 442 286L429 322C409 343 394 349 378 349C360 349 345 343 327 322Z" fill="url(#scarf)" stroke="#9cdde0" stroke-opacity=".35" stroke-width="1.3"/>
-<path d="M274 207L244 63Q242 53 252 60L359 146C375 139 394 139 410 146L516 60Q527 53 524 65L492 209C486 238 463 265 438 276H325C298 262 281 236 274 207Z" fill="url(#fur)" stroke="#e3edf0" stroke-width="2.5"/>
-<path d="M270 171L258 82L332 146L305 190Z" fill="url(#innerEar)" stroke="#9eb3bd" stroke-width="1.6"/><path d="M490 171L510 82L434 146L455 190Z" fill="url(#innerEar)" stroke="#9eb3bd" stroke-width="1.6"/><path d="M274 157L266 96L316 145L298 174Z" fill="#c1d3da" opacity=".55"/><path d="M486 157L502 96L452 145L470 174Z" fill="#c1d3da" opacity=".55"/>
-<path d="M286 183C306 162 339 151 378 151C416 151 450 162 470 183C484 202 487 230 476 252C458 283 421 303 378 305C335 303 298 283 280 252C269 230 273 202 286 183Z" fill="url(#snowFur)" stroke="#f0f6f7" stroke-opacity=".8" stroke-width="2"/><path d="M291 205C316 177 344 167 378 167C411 167 440 177 465 205" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round"/>
-<path d="M286 226L264 258L292 251L278 273L314 263" fill="#dbe7eb" stroke="#b8cbd3" stroke-width="1.3" stroke-linejoin="round"/><path d="M470 226L492 258L464 251L478 273L442 263" fill="#dbe7eb" stroke="#b8cbd3" stroke-width="1.3" stroke-linejoin="round"/>
-<path d="M305 218C319 198 344 193 363 207L355 229C337 241 318 237 305 218Z" fill="#263e4d"/><path d="M391 207C410 193 435 198 451 218C438 237 419 241 401 229Z" fill="#263e4d"/>
-<g class="sentinel-eyes"><ellipse cx="338" cy="218" rx="13" ry="8" fill="url(#iris)" filter="url(#iceGlow)"/><ellipse cx="418" cy="218" rx="13" ry="8" fill="url(#iris)" filter="url(#iceGlow)"/><ellipse cx="339" cy="218" rx="3.1" ry="6.3" fill="#08151d"/><ellipse cx="417" cy="218" rx="3.1" ry="6.3" fill="#08151d"/><circle cx="343" cy="215" r="2.1" fill="#fff"/><circle cx="421" cy="215" r="2.1" fill="#fff"/></g>
-<path d="M306 199C323 188 343 187 361 196M395 196C414 187 434 188 450 199" fill="none" stroke="#7f9aa7" stroke-width="3" stroke-linecap="round"/>
-<path d="M332 241C346 229 362 225 378 226C394 225 410 229 424 241L414 270C404 284 392 290 378 291C364 290 352 284 342 270Z" fill="url(#snowFur)" stroke="#dfe9ed" stroke-width="1.3"/><path d="M358 253C365 247 372 245 378 245C384 245 391 247 398 253L392 264L378 269L364 264Z" fill="#536d7c" opacity=".44"/><path d="M367 256L378 251L389 256L386 264L378 268L370 264Z" fill="#172a35" stroke="#8ba6b2" stroke-width="1.2"/><path d="M378 268V278M378 278L365 284M378 278L391 284" fill="none" stroke="#718b98" stroke-width="1.6" stroke-linecap="round"/><path d="M329 260L314 267M427 260L442 267" stroke="#f7fbfc" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
-<path d="M275 208C255 207 247 222 249 241C251 256 261 265 277 264M481 208C501 207 509 222 507 241C505 256 495 265 479 264" fill="none" stroke="#263c49" stroke-width="9" stroke-linecap="round"/><path d="M252 237Q259 220 274 226M504 237Q497 220 482 226" fill="none" stroke="#76dce7" stroke-opacity=".78" stroke-width="2.1" stroke-linecap="round"/><circle cx="263" cy="251" r="4" fill="#83dce2"/><circle cx="493" cy="251" r="4" fill="#83dce2"/>
-<g class="sentinel-device"><path d="M496 350L548 337L571 354L557 402L505 410L484 393Z" fill="#101c25" stroke="#9ab4bf" stroke-width="2"/><path d="M500 356L544 346L561 358L550 393L509 400L494 388Z" fill="#10212a" stroke="#5d8898"/><path d="M505 365L544 356M506 374L536 367" stroke="#79dce3" stroke-width="1.4" stroke-linecap="round"/><circle cx="546" cy="383" r="4" fill="#65d5bf" filter="url(#iceGlow)"/><path d="M509 385L521 380L530 385L537 376" fill="none" stroke="#a9edf0" stroke-width="1.5"/></g>
-<g fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="1.4" stroke-linecap="round"><path d="M285 186L294 193M293 176L304 185M470 186L461 193M463 176L452 185M299 277L312 284M305 287L319 294M457 277L444 284M451 287L437 294M281 328L295 322M273 341L290 335M474 328L460 322M482 341L465 335"/></g>
+<!-- Quiet contact shadow and instrument halo -->
+<ellipse cx="350" cy="439" rx="157" ry="17" fill="#02070a" opacity=".8"/>
+<ellipse cx="350" cy="432" rx="166" ry="10" fill="none" stroke="#73d9e3" stroke-opacity=".22" stroke-width="1.5"/>
+<ellipse cx="350" cy="432" rx="127" ry="6" fill="none" stroke="#9bb9c3" stroke-opacity=".18"/>
+<g class="probe-orbit" fill="none" stroke="#81dce5" stroke-opacity=".18">
+ <ellipse cx="350" cy="232" rx="232" ry="156" transform="rotate(-13 350 232)" stroke-dasharray="2 12"/>
+ <ellipse cx="350" cy="232" rx="197" ry="129" transform="rotate(18 350 232)" stroke-dasharray="1 9"/>
+</g>
+<g class="probe-beacons" fill="#a2f5f4"><circle cx="130" cy="216" r="3"/><circle cx="568" cy="153" r="3"/><circle cx="548" cy="362" r="2.5"/><circle cx="193" cy="365" r="2"/></g>
+
+<!-- Rear radiator fins -->
+<path d="M244 274L186 301L164 372L220 361L263 325Z" fill="url(#titanium)" stroke="#819da9" stroke-width="2"/>
+<path d="M456 274L514 301L536 372L480 361L437 325Z" fill="url(#titanium)" stroke="#819da9" stroke-width="2"/>
+<path d="M183 326L216 312M177 342L211 330M517 326L484 312M523 342L489 330" stroke="#9db7c0" stroke-opacity=".44" stroke-width="2"/>
+<path d="M178 356L214 348M522 356L486 348" stroke="#78d8df" stroke-opacity=".55" stroke-width="2"/>
+
+<!-- Main compact relay chassis -->
+<path d="M264 139Q264 119 286 112L325 99Q350 90 375 99L414 112Q436 119 436 139L464 344Q468 381 439 398L409 416H291L261 398Q232 381 236 344Z" fill="url(#titanium)" stroke="url(#edgeMetal)" stroke-width="3"/>
+<path d="M276 148Q276 131 293 125L327 114Q350 107 373 114L407 125Q424 131 424 148L449 343Q452 368 431 382L402 400H298L269 382Q248 368 251 343Z" fill="#0c1821" stroke="#657f8d" stroke-opacity=".85" stroke-width="1.5"/>
+<path d="M265 164L286 144L303 379L281 365Q269 358 267 341Z" fill="#b9cbd1" opacity=".12"/>
+<path d="M435 164L414 144L397 379L419 365Q431 358 433 341Z" fill="#d3e2e6" opacity=".08"/>
+<path d="M285 143L350 122L415 143" fill="none" stroke="#ecf7f8" stroke-opacity=".55" stroke-width="2"/>
+<path d="M272 357L287 384H413L428 357" fill="none" stroke="#8ba5b0" stroke-opacity=".45" stroke-width="2"/>
+
+<!-- Top sensor crown -->
+<path d="M319 106L326 70Q350 48 374 70L381 106" fill="url(#panel)" stroke="#8ea8b2" stroke-width="2"/>
+<path d="M337 69Q350 59 363 69" fill="none" stroke="#e0eff1" stroke-opacity=".6" stroke-width="2"/>
+<path d="M350 49V23" stroke="#b9d1d8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="350" cy="19" r="7" fill="#9cecf0" stroke="#d7ffff" stroke-width="1.5"/>
+<circle cx="350" cy="19" r="13" fill="none" stroke="#75d9e4" stroke-opacity=".38" stroke-width="1.5" class="probe-signal"/>
+<path d="M334 39L350 29L366 39" fill="none" stroke="#9db8c2" stroke-width="2"/>
+
+<!-- Main optical core: a single lens, not a face -->
+<circle cx="350" cy="231" r="111" fill="#07111a" stroke="#6c8795" stroke-width="4"/>
+<circle cx="350" cy="231" r="103" fill="url(#blackGlass)" stroke="#c3d6dc" stroke-opacity=".72" stroke-width="2"/>
+<circle cx="350" cy="231" r="87" fill="url(#lensGlass)" stroke="#79c9d2" stroke-opacity=".45" stroke-width="1.5"/>
+<circle cx="350" cy="231" r="76" fill="none" stroke="#a9e6e9" stroke-opacity=".12" stroke-width="9"/>
+<path d="M284 185Q314 145 374 150" fill="none" stroke="#fff" stroke-opacity=".27" stroke-width="7" stroke-linecap="round"/>
+<path d="M412 290Q397 316 368 323" fill="none" stroke="#89cbd1" stroke-opacity=".18" stroke-width="4" stroke-linecap="round"/>
+<g class="probe-core">
+ <circle cx="350" cy="231" r="53" fill="#0a1a23" stroke="#80dce5" stroke-opacity=".65" stroke-width="1.8"/>
+ <circle cx="350" cy="231" r="43" fill="none" stroke="#b8eff1" stroke-opacity=".2" stroke-width="1.2"/>
+ <g transform="translate(350 231)" fill="none" stroke="url(#iceCore)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M0-35V35M-35 0H35M-25-25L25 25M25-25L-25 25"/>
+  <path d="M0-35L-8-24M0-35L8-24M0 35L-8 24M0 35L8 24M-35 0L-24-8M-35 0L-24 8M35 0L24-8M35 0L24 8"/>
+  <path d="M-25-25L-12-23M-25-25L-23-12M25 25L12 23M25 25L23 12M25-25L12-23M25-25L23-12M-25 25L-12 23M-25 25L-23 12" stroke-width="3.1"/>
+ </g>
+ <circle cx="350" cy="231" r="6" fill="#eaffff"/>
+</g>
+
+<!-- Side status bars and field markings -->
+<g fill="none" stroke="#85a6b1" stroke-opacity=".55" stroke-width="2">
+ <path d="M277 302H312M388 302H423M282 316H301M399 316H418"/>
+ <path d="M278 334H302M398 334H422"/>
+</g>
+<g fill="#83dce4"><circle cx="312" cy="302" r="3"/><circle cx="388" cy="302" r="3"/></g>
+<rect x="292" y="350" width="116" height="43" rx="7" fill="url(#panel)" stroke="#6b8c99" stroke-width="1.3"/>
+<text x="304" y="366" font-family="monospace" font-size="7" fill="#8ba8b5" letter-spacing="1.2">POLAR RELAY</text>
+<text x="304" y="382" font-family="monospace" font-size="11" fill="#ddf8f6" letter-spacing="1">WG / DE-01</text>
+<circle cx="394" cy="374" r="3.5" fill="#62d9b2"/>
+
+<!-- Feet / landing rails -->
+<path d="M283 398L272 422Q270 430 280 432H328L340 417" fill="url(#titanium)" stroke="#8aa4af" stroke-width="2"/>
+<path d="M417 398L428 422Q430 430 420 432H372L360 417" fill="url(#titanium)" stroke="#8aa4af" stroke-width="2"/>
+<path d="M278 422H324M376 422H422" stroke="#bcd0d7" stroke-opacity=".5" stroke-width="2"/>
+<circle cx="291" cy="415" r="3" fill="#72d6dd"/><circle cx="409" cy="415" r="3" fill="#72d6dd"/>
 </svg>
-<canvas id="sceneSnow" class="scene-snow" aria-hidden="true"></canvas>
 <div class="scene-caption"><b>NORTHBYTE</b><span>ARCTIC NETWORK GUIDE</span></div><div class="scene-coordinates">NODE 01 <i>·</i> ENCRYPTED ROUTE</div>
 </div>
 <div class="mascot-footer"><span><i class="footer-led"></i> SYSTEM MONITOR</span><b id="sentinelMessage">Standing by. Route is clear.</b><span class="mono">NØRTH / 01</span></div>
@@ -79,7 +121,7 @@
 <p class="connection-note" id="connectionNote">Start a private route through the selected location.</p><div class="connection-divider"></div>
 <div class="active-route"><span class="route-flag">DE</span><span><small>SELECTED LOCATION</small><b id="currentServerName">Germany · Frankfurt</b><em id="currentServerProtocol">WireGuard · DE-01</em></span><button id="openServers" aria-label="Choose location">↗</button></div></article>
 <article class="server-health-card"><div class="card-heading"><span class="eyebrow">ROUTE HEALTH</span><span class="sample-text">SAMPLE</span></div><div class="health-grid"><div><small>LATENCY</small><b id="currentPing">24 <em>ms</em></b></div><div><small>SERVER LOAD</small><b id="currentLoad">32<em>%</em></b></div><div><small>PROTOCOL</small><b>WG <em>1.0</em></b></div></div><div class="health-line"><span></span></div><p><i></i> Sample server telemetry · not live</p></article>
-<article class="sentinel-note-card"><span class="sentinel-note-icon">⌁</span><div><small>NETWORK SENTINEL</small><b>Northbyte is on watch.</b><p>Your route companion. Quiet, alert and always on watch.</p></div></article>
+<article class="sentinel-note-card"><span class="sentinel-note-icon">⌁</span><div><small>NETWORK SENTINEL</small><b>Northbyte relay online.</b><p>A compact autonomous relay for your private route.</p></div></article>
 </aside></div>
 <div class="metric-strip">
 <article class="metric-card"><span class="metric-symbol">↓</span><div><small>DOWNLOAD</small><b>86.4 <em>Mbps</em></b><span>Sample value</span></div><svg viewBox="0 0 100 30"><path d="M1 22L12 18L23 20L34 11L45 16L56 8L67 14L78 6L99 3"/></svg></article>
