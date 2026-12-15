@@ -4,7 +4,7 @@ Responsive Progressive Web App for a private VPN service.
 
 ## Frontend
 
-The current design is a restrained, professional cyber-winter interface: graphite and deep-navy surfaces, cold cyan accents, restrained snowfall, compact data cards, and **Northbyte**, an angular arctic network sentinel built as inline SVG. The mascot is part of the UI code, not a flattened screenshot or external image.
+The current design is a restrained, professional cyber-winter interface: graphite and deep-navy surfaces, cold cyan accents, layered, visible snowfall, compact data cards, and **Northbyte**, a recognisable arctic fox network guide built as a detailed inline SVG. The mascot is part of the UI code, not a flattened screenshot or external image.
 
 Screens:
 - Overview — connection controls, Northbyte mascot, selected route, route health and sample traffic metrics.
