@@ -57,7 +57,17 @@
   <button class="connect-button" id="connectBtn" type="button" aria-pressed="false">
     <svg class="power-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6.3 5.7a8.2 8.2 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
     <span id="connectLabel">ПОДКЛЮЧИТЬСЯ</span>
-    <span class="icicles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <svg class="ice-fringe" viewBox="0 0 420 54" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="realIce" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f8fbff" stop-opacity=".92"/><stop offset=".2" stop-color="#b8e3f7" stop-opacity=".86"/><stop offset=".45" stop-color="#fff" stop-opacity=".97"/><stop offset=".7" stop-color="#9bc9e9" stop-opacity=".84"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+<linearGradient id="iceCore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".32" stop-color="#d9f1ff" stop-opacity=".83"/><stop offset="1" stop-color="#7caed4" stop-opacity=".1"/></linearGradient>
+<filter id="iceBloom" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="2.1" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M5 5 C23 1 34 8 50 4 S81 3 99 5 S127 1 146 5 S179 8 198 4 S228 2 249 5 S279 8 299 4 S329 2 348 5 S383 8 415 3" fill="none" stroke="url(#realIce)" stroke-width="5" stroke-linecap="round" filter="url(#iceBloom)" opacity=".86"/>
+<path d="M5 6 C23 2 34 9 50 5 S81 4 99 6 S127 2 146 6 S179 9 198 5 S228 3 249 6 S279 9 299 5 S329 3 348 6 S383 9 415 4" fill="none" stroke="#fff" stroke-width="1.25" opacity=".92"/>
+<g fill="url(#iceCore)" stroke="#eff9ff" stroke-opacity=".72" stroke-width=".65" filter="url(#iceBloom)">
+<path d="M18 5 Q21 12 18 19 Q17 27 21 31 Q25 26 23 18 L22 6Z"/><path d="M44 6 Q46 12 44 17 Q42 23 45 26 Q49 23 48 16 L48 6Z"/><path d="M73 5 Q76 13 73 22 Q71 31 75 36 Q80 30 77 21 L77 5Z"/><path d="M105 6 Q108 13 105 18 Q103 25 107 29 Q111 24 109 18 L109 6Z"/><path d="M136 6 Q139 15 136 24 Q133 34 138 40 Q143 33 140 23 L140 6Z"/><path d="M169 6 Q172 13 169 19 Q167 24 171 28 Q175 23 173 18 L173 6Z"/><path d="M199 5 Q202 13 199 21 Q196 29 201 34 Q205 28 203 20 L203 5Z"/><path d="M231 6 Q233 12 231 17 Q229 23 233 27 Q237 23 235 17 L235 6Z"/><path d="M263 6 Q266 14 263 23 Q261 32 265 37 Q270 31 267 22 L267 6Z"/><path d="M294 5 Q297 12 294 18 Q292 24 296 29 Q300 24 298 17 L298 5Z"/><path d="M326 5 Q329 13 326 21 Q323 29 328 34 Q332 28 330 20 L330 5Z"/><path d="M357 6 Q360 12 357 19 Q355 26 359 30 Q363 26 361 18 L361 6Z"/><path d="M390 4 Q393 12 390 20 Q387 28 392 34 Q397 27 394 19 L394 4Z"/>
+</g></svg>
   </button>
   <p class="hint">Твой маленький безопасный мир в сети <span>✦</span></p>
 </section>
