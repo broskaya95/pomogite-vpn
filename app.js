@@ -54,32 +54,44 @@ if(next==="connecting"){
  $("#sessionCaption").textContent="No active session";
 }
 }
-let trainFrame=0,trainEpoch=0;
+let trainFrame=0,trainEpoch=0,trainLastFrame=0,trainSize={width:0,height:0},trainLayer=9;
 function trainTick(now){
- if(state.connection!=="connected"||state.settings.reducedMotion){trainFrame=0;return}
- const angle=(now-trainEpoch)*.00014;
+ if(state.connection!=="connected"||state.settings.reducedMotion||document.hidden){trainFrame=0;return}
+ if(now-trainLastFrame<33){trainFrame=requestAnimationFrame(trainTick);return}
+ trainLastFrame=now;
+ const angle=(now-trainEpoch)*.00032;
  const rx=42.6,ry=7.4,cx=50,cy=77;
  const sn=Math.sin(angle),cs=Math.cos(angle);
- const x=cx+rx*cs,y=cy+ry*sn;
+ const dx=rx/100*trainSize.width*cs;
+ const dy=ry/100*trainSize.height*sn;
  const tangent=Math.atan2(ry*cs,-rx*sn)*180/Math.PI;
  const rotate=Math.max(-28,Math.min(28,tangent));
  const scale=.76+.18*((sn+1)/2);
  const train=$("#trainSprite");
  if(train){
-  train.style.left=x+"%";
-  train.style.top=y+"%";
-  train.style.transform="translate(-50%,-50%) rotate("+rotate+"deg) scale("+scale+")";
-  train.style.zIndex=sn>0?"9":"3";
-  train.style.opacity="1";
+  train.style.transform="translate(-50%,-50%) translate3d("+dx.toFixed(1)+"px,"+dy.toFixed(1)+"px,0) rotate("+rotate.toFixed(1)+"deg) scale("+scale.toFixed(2)+")";
+  const layer=sn>0?9:3;
+  if(layer!==trainLayer){train.style.zIndex=String(layer);trainLayer=layer}
  }
  trainFrame=requestAnimationFrame(trainTick);
 }
-function startTrain(){if(trainFrame||state.settings.reducedMotion)return;trainEpoch=performance.now();trainFrame=requestAnimationFrame(trainTick)}
+function startTrain(){
+ if(trainFrame||state.settings.reducedMotion||document.hidden)return;
+ const stage=$("#globeStage");
+ const rect=stage.getBoundingClientRect();
+ trainSize={width:rect.width,height:rect.height};
+ trainEpoch=performance.now();
+ trainLastFrame=0;
+ trainLayer=9;
+ trainFrame=requestAnimationFrame(trainTick);
+}
 function stopTrain(){
  if(trainFrame)cancelAnimationFrame(trainFrame);
  trainFrame=0;
+ trainLastFrame=0;
+ trainLayer=9;
  const train=$("#trainSprite");
- if(train){train.style.left="18%";train.style.top="81%";train.style.transform="translate(-50%,-50%) scale(.78)";train.style.zIndex="9"}
+ if(train){train.style.transform="translate(-50%,-50%) translate3d("+(-32/100*trainSize.width||0)+"px,"+(4/100*trainSize.height||0)+"px,0) scale(.78)";train.style.zIndex="9"}
 }
 function updateDuration(){if(!state.started)return;const s=Math.floor((Date.now()-state.started)/1000);$("#sessionDuration").textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,"0")).join(":")}
 function renderServers(){const query=$("#serverSearch").value.trim().toLowerCase(),sort=$("#serverSort").value;let list=servers.filter(s=>(s.country+" "+s.city+" "+s.code).toLowerCase().includes(query)&&(state.filter==="all"||state.filter==="favorites"&&state.favorites.has(s.id)||s.region===state.filter));if(sort==="ping")list.sort((a,b)=>a.ping-b.ping);if(sort==="country")list.sort((a,b)=>a.country.localeCompare(b.country));if(sort==="recommended")list.sort((a,b)=>(b.recommended?1:0)-(a.recommended?1:0));$("#serverList").innerHTML=list.length?list.map(s=>'<article class="server-row '+(s.id===state.selectedServer?"selected":"")+'" data-server="'+s.id+'"><span class="server-flag">'+s.flag+'</span><span class="server-main"><b>'+s.country+' · '+s.city+'</b><small>'+s.code+' · WireGuard · sample location</small></span><span class="server-meta"><b>'+s.ping+' ms</b><small>'+s.load+'% load</small></span><button class="favorite '+(state.favorites.has(s.id)?"active":"")+'" data-favorite="'+s.id+'" aria-label="Toggle favorite">'+(state.favorites.has(s.id)?"★":"☆")+'</button></article>').join(""):'<div class="section-panel">No matching locations. Try another search or filter.</div>'}
@@ -154,7 +166,7 @@ $$("[data-billing]").forEach(button=>button.addEventListener("click",()=>{const 
 $$("[data-plan]").forEach(button=>button.addEventListener("click",()=>showDialog("Subscription is not active yet","Payment processing and plan management will be connected after the account backend is ready.","SUBSCRIPTION")));
 $("#signInButton").addEventListener("click",()=>showDialog("Sign-in is coming soon","Authentication is not connected in this preview.","ACCOUNT"));$("#createAccountButton").addEventListener("click",()=>showDialog("Create an account","Account creation will be enabled once authentication and secure account storage are connected.","ACCOUNT"));
 $$("[data-setting]").forEach(button=>button.addEventListener("click",()=>toggleSetting(button)));$("#preferredServerButton").addEventListener("click",()=>navigate("servers"));$("#viewLogsButton").addEventListener("click",()=>showDialog("Local preview log","No real VPN diagnostics are collected. This preview only tracks local interface interactions.","DIAGNOSTICS"));$("#troubleshootingButton").addEventListener("click",()=>showDialog("Connection troubleshooting","The web preview does not create an operating-system VPN tunnel. A native client and server API are required for live diagnostics.","HELP"));
-document.addEventListener("visibilitychange",()=>{if(document.hidden)snow.stop();else snow.start()});window.addEventListener("resize",()=>snow.resize(),{passive:true});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){snow.stop();if(trainFrame){cancelAnimationFrame(trainFrame);trainFrame=0}}else{snow.start();if(state.connection==="connected")startTrain()}});window.addEventListener("resize",()=>snow.resize(),{passive:true});
 loadState();loadSettings();updateServer();renderServers();renderPing();stopTrain();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(console.warn));
 })();
