@@ -15,7 +15,7 @@
   <div class="ambient ambient-a"></div>
   <div class="ambient ambient-b"></div>
 
-  <div class="page-snow" id="pageSnow" aria-hidden="true"></div>
+  <canvas class="winter-canvas" id="winterCanvas" aria-hidden="true"></canvas>
 
   <main class="app-shell">
     <header class="topbar">
@@ -37,17 +37,46 @@
     <section class="hero" id="home">
       <div class="status-pill"><i class="status-dot"></i><span id="statusText">ГОТОВ К ПОДКЛЮЧЕНИЮ</span></div>
 
-      <div class="globe-assembly">
-        <div class="globe-halo"></div>
-        <div class="globe" id="globe" role="img" aria-label="Реалистичный стеклянный снежный шар с зимним домиком и ёлкой">
+      <div class="globe-stage" id="globeStage">
+        <div class="globe-halo" aria-hidden="true"></div>
+
+        <div class="globe" id="globe" role="img" aria-label="Стеклянный зимний шар с праздничной деревней">
           <img id="globeRender" class="globe-render" alt="" aria-hidden="true" />
-          <div class="glass-shine"></div>
+          <div class="glass-shine" aria-hidden="true"></div>
           <div class="micro-blizzard" aria-hidden="true">
             <i class="wind w1"></i><i class="wind w2"></i><i class="wind w3"></i>
-            <b class="drift d1">✧</b><b class="drift d2">·</b><b class="drift d3">✦</b><b class="drift d4">·</b><b class="drift d5">✧</b><b class="drift d6">·</b>
+            <b class="drift d1">✧</b><b class="drift d2">·</b><b class="drift d3">✦</b><b class="drift d4">·</b>
           </div>
           <div class="snowflake-aura" aria-hidden="true"></div>
         </div>
+
+        <div class="globe-base" aria-hidden="true">
+          <div class="base-rim"></div>
+          <div class="base-front">
+            <span class="base-detail">✳</span>
+            <span class="base-light"></span>
+          </div>
+      </div>
+
+        <div class="train-orbit" id="trainOrbit" aria-hidden="true">
+          <svg class="train-track" viewBox="0 0 420 150" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="railMetal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff0cf"/>
+                <stop offset=".42" stop-color="#b58a62"/>
+                <stop offset=".72" stop-color="#4c3a3b"/>
+                <stop offset="1" stop-color="#f8dca9"/>
+              </linearGradient>
+              <filter id="railGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <ellipse class="rail-bed" cx="210" cy="75" rx="190" ry="54"/>
+            <ellipse class="rail-sleepers" cx="210" cy="75" rx="184" ry="48"/>
+            <ellipse class="rail-line" cx="210" cy="75" rx="190" ry="54"/>
+            <ellipse class="rail-line inner" cx="210" cy="75" rx="178" ry="42"/>
+          </svg>
+          <img id="trainSprite" class="holiday-train-img" alt="" />
+        </div>
+
         <div class="cta-wrap" id="ctaWrap">
           <button class="connect-button" id="connectBtn" type="button" aria-label="Подключиться">
             <svg class="power-symbol" viewBox="0 0 24 24" aria-hidden="true">
@@ -55,30 +84,6 @@
             </svg>
             <span id="connectLabel">ПОДКЛЮЧИТЬСЯ</span>
           </button>
-
-          <svg class="holiday-train" id="trainSvg" viewBox="0 0 440 150" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="trackMetal" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#fff0c3"/><stop offset=".35" stop-color="#b68e64"/><stop offset=".7" stop-color="#493b42"/><stop offset="1" stop-color="#f8dca6"/>
-              </linearGradient>
-              <filter id="railGlow" x="-20%" y="-30%" width="140%" height="160%">
-                <feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-              <filter id="trainGlow" x="-30%" y="-35%" width="160%" height="170%">
-                <feGaussianBlur stdDeviation="2.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
-            <path class="track-bed" d="M101 7H339C397 7 433 36 433 75S397 143 339 143H101C43 143 7 114 7 75S43 7 101 7Z"/>
-            <path class="track-sleepers" d="M105 15H335C388 15 425 40 425 75S388 135 335 135H105C52 135 15 110 15 75S52 15 105 15Z"/>
-            <path id="trainTrack" class="track-rail" d="M101 7H339C397 7 433 36 433 75S397 143 339 143H101C43 143 7 114 7 75S43 7 101 7Z"/>
-            <path class="track-rail track-rail-inner" d="M109 22H331C376 22 410 44 410 75S376 128 331 128H109C64 128 30 106 30 75S64 22 109 22Z"/>
-            <g class="train-art" filter="url(#trainGlow)">
-              <image id="trainSprite" x="-72" y="-29" width="144" height="58" preserveAspectRatio="xMidYMid meet"/>
-              <animateMotion id="trainMotion" dur="14s" repeatCount="indefinite" rotate="auto" begin="indefinite">
-                <mpath href="#trainTrack"/>
-              </animateMotion>
-            </g>
-          </svg>
         </div>
       </div>
 
