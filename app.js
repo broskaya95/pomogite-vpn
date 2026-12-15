@@ -23,8 +23,29 @@
     trainStarted: 0,
     pingTimer: 0,
     pingRunning: false,
-    settings: {notifications:true,sounds:false,reducedMotion:false}
+    settings: {notifications:true,sounds:false,reducedMotion:false},
+    pingResults: [],
+    lastPingRun: 0
   };
+
+  function loadPersistentState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("pomogite-state") || "{}");
+      if (saved && typeof saved === "object") {
+        if (servers.some(server => server.id === saved.selectedServer)) state.selectedServer = saved.selectedServer;
+        if (Array.isArray(saved.favorites)) state.favorites = new Set(saved.favorites.filter(id => servers.some(server => server.id === id)));
+      }
+    } catch (error) { console.warn("Could not restore local app state:", error); }
+  }
+
+  function savePersistentState() {
+    try {
+      localStorage.setItem("pomogite-state", JSON.stringify({
+        selectedServer: state.selectedServer,
+        favorites: Array.from(state.favorites)
+      }));
+    } catch (error) { console.warn("App state could not be saved:", error); }
+  }
 
   const servers = [
     {id:"de-frankfurt",flag:"🇩🇪",country:"Germany",city:"Frankfurt",region:"europe",ping:24,load:32,code:"DE-01",status:"Available",recommended:true},
@@ -85,8 +106,12 @@
     const server = currentServer();
     $("#currentServerName").textContent = server.country + " · " + server.city;
     $("#currentServerProtocol").textContent = "WireGuard · " + server.code;
-    $("#currentPing").innerHTML = server.ping + " <em>ms</em>";
+    $("#currentPing").textContent = server.ping + " ms";
     $("#serverCount").textContent = String(servers.length).padStart(2,"0");
+    const pingLabel = document.querySelector(".ping-copy .eyebrow");
+    if (pingLabel) pingLabel.textContent = "SELECTED ROUTE · " + server.city.toUpperCase();
+    const settingsServer = $("#preferredServerButton");
+    if (settingsServer) settingsServer.textContent = server.country + " · " + server.city + " →";
   }
 
   function setConnection(next) {
@@ -101,6 +126,7 @@
     const buttonIcon = $("#connectIcon");
 
     status.dataset.state = next;
+    status.setAttribute("aria-label", "Connection status: " + next);
     stage.classList.toggle("connected", next === "connected" || next === "connecting");
     button.classList.toggle("connected", next === "connected");
     button.classList.toggle("connecting", next === "connecting" || next === "disconnecting");
@@ -151,7 +177,10 @@
   function toggleConnection() {
     if (state.connection === "connecting" || state.connection === "disconnecting") return;
     if (state.connection === "connected") setConnection("disconnecting");
-    else setConnection("connecting");
+    else {
+      showToast("Preview only: this web app cannot create a system VPN tunnel.");
+      setConnection("connecting");
+    }
   }
 
   function updateSessionDuration() {
@@ -338,8 +367,10 @@
 
   function renderPingResults() {
     const host = $("#pingResults");
+    if (!host) return;
     host.innerHTML = servers.slice().sort((a,b)=>a.ping-b.ping).map(server =>
-      '<div class="ping-result-row"><span class="server-row-flag">' + server.flag + '</span><div><strong>' + server.city + '</strong><small>' + server.country + ' · sample measurement</small></div><b>' + server.ping + ' ms</b></div>'
+      '<button class="ping-result-row ' + (server.id === state.selectedServer ? "selected" : "") + '" type="button" data-ping-server="' + server.id + '" aria-pressed="' + String(server.id === state.selectedServer) + '">' +
+      '<span class="server-row-flag">' + server.flag + '</span><span class="ping-result-copy"><strong>' + server.city + '</strong><small>' + server.country + ' · sample measurement</small></span><b>' + server.ping + ' ms</b><span class="ping-result-arrow">↗</span></button>'
     ).join("");
   }
 
@@ -361,6 +392,8 @@
     state.pingTimer=window.setTimeout(()=>{
       const ping=currentServer().ping;
       result.textContent=String(ping);
+      state.lastPingRun = Date.now();
+      state.pingResults = servers.map(server => ({id:server.id,ping:server.ping,status:server.ping < 40 ? "Excellent" : server.ping < 85 ? "Moderate" : "High latency"}));
       $("#pingTitle").textContent="A clear route, on paper.";
       $("#pingDescription").textContent="Sample latency results are ready. Connect a backend to run real tests.";
       button.disabled=false;button.innerHTML='<span>↯</span> Run again';
@@ -390,7 +423,17 @@
   function toggleSetting(key,button) {
     state.settings[key]=!state.settings[key];
     button.setAttribute("aria-checked",String(state.settings[key]));
-    if(key==="reducedMotion") document.body.classList.toggle("reduce-effects",state.settings[key]);
+    if(key==="reducedMotion") {
+      document.body.classList.toggle("reduce-effects",state.settings[key]);
+      if (state.settings[key]) {
+        globalSnow.stop(); globeSnow.stop();
+        if (state.trainFrame) cancelAnimationFrame(state.trainFrame);
+        state.trainFrame = 0;
+      } else {
+        globalSnow.start(); globeSnow.start();
+        if (state.connection === "connected") startTrain();
+      }
+    }
     saveSettings();
     showToast("Preference updated on this device.");
   }
@@ -420,18 +463,30 @@
     if(favoriteButton){
       const id=favoriteButton.dataset.favorite;
       if(state.favorites.has(id))state.favorites.delete(id);else state.favorites.add(id);
+      savePersistentState();
       renderServers();return;
     }
     const row=event.target.closest("[data-server-row]");
     if(!row)return;
     state.selectedServer=row.dataset.serverRow;
+    savePersistentState();
     updateServerSummary();
     renderServers();
+    renderPingResults();
     showToast("Server selected for the preview interface.");
     if(state.view!=="dashboard") navigate("dashboard");
   });
   $("#runPingButton").addEventListener("click",runPingTest);
-  $$("[data-billing]").forEach(button=>button.addEventListener("click",()=>{
+  $("#pingResults").addEventListener("click",event=>{
+    const row = event.target.closest("[data-ping-server]");
+    if (!row) return;
+    state.selectedServer = row.dataset.pingServer;
+    savePersistentState();
+    updateServerSummary();
+    renderPingResults();
+    showToast("Route selected. Values remain sample data until live probes are connected.");
+  });
+  $("[data-billing]").forEach(button=>button.addEventListener("click",()=>{
     state.billing=button.dataset.billing;
     $$("[data-billing]").forEach(item=>item.classList.toggle("active",item===button));
     $("#premiumPrice").textContent=state.billing==="yearly"?"$3.99":"$4.99";
@@ -463,6 +518,7 @@
 
   const globalSnow=startCanvasSnow($("#globalSnow"),false);
   const globeSnow=startCanvasSnow($("#globeSnow"),true);
+  loadPersistentState();
   loadSettings();
   updateServerSummary();
   renderServers();
