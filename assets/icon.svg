@@ -1,15 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#25112c"/><stop offset=".52" stop-color="#0b0a14"/><stop offset="1" stop-color="#05070d"/></linearGradient>
- <radialGradient id="glass"><stop stop-color="#a855f7" stop-opacity=".18"/><stop offset=".72" stop-color="#7dd3fc" stop-opacity=".08"/><stop offset="1" stop-color="#ff3dae" stop-opacity=".17"/></radialGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b2440"/><stop offset=".56" stop-color="#0a0d18"/><stop offset="1" stop-color="#07070d"/></linearGradient><linearGradient id="gate" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#75e8ff"/><stop offset=".5" stop-color="#ff6dcf"/><stop offset="1" stop-color="#87eaff"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-<circle cx="256" cy="228" r="160" fill="url(#glass)" stroke="#d8c8f4" stroke-opacity=".7" stroke-width="8"/>
-<circle cx="256" cy="228" r="148" fill="none" stroke="#7dd3fc" stroke-opacity=".23" stroke-width="2"/>
-<path d="M256 100V356M128 228H384M165.5 137.5L346.5 318.5M346.5 137.5L165.5 318.5" fill="none" stroke="#f8eaff" stroke-width="13" stroke-linecap="round" filter="url(#glow)"/>
-<path d="M256 100l-23 32m23-32 23 32m-23 224-23-32m23 32 23-32M128 228l32-23m-32 23 32 23m224-23-32-23m32 23-32 23M165.5 137.5l4 39m-4-39 39 4m138 138-39-4m39 4-4-39m-39-142-4 39m4-39-39 4m-138 138 39-4m-39 4 4-39" fill="none" stroke="#ff8bdd" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
-<path d="M118 394Q256 430 394 394l-17 49q-121 37-242 0z" fill="#17101f" stroke="#c4b5fd" stroke-opacity=".66" stroke-width="7"/>
-<path d="M146 442h220" stroke="#ff3dae" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
-<circle cx="111" cy="113" r="8" fill="#ff3dae"/><circle cx="402" cy="123" r="7" fill="#7dd3fc"/><circle cx="397" cy="353" r="6" fill="#c4b5fd"/>
+<path d="M133 410V221a123 123 0 0 1 246 0v189" fill="none" stroke="#121a2a" stroke-width="46" stroke-linecap="round"/>
+<path d="M133 410V221a123 123 0 0 1 246 0v189" fill="none" stroke="url(#gate)" stroke-width="9" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M153 407V223a103 103 0 0 1 206 0v184" fill="none" stroke="#e8f7ff" stroke-opacity=".48" stroke-width="3"/>
+<path d="M170 325Q256 175 342 325" fill="none" stroke="#70e6e9" stroke-opacity=".45" stroke-width="26" filter="url(#glow)"/>
+<path d="M256 160V354M172 257H340M196 197L316 317M316 197L196 317" fill="none" stroke="#f8eaff" stroke-width="10" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M256 160l-14 22m14-22 14 22m-14 172-14-22m14 22 14-22M172 257l22-14m-22 14 22 14m146-14-22-14m22 14-22 14" fill="none" stroke="#ff87d8" stroke-width="8" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M118 424q138 28 276 0" fill="none" stroke="#8beaff" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
 </svg>
