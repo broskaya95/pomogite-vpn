@@ -1,6 +1,6 @@
 # POMOGITE VPN
 
-Premium cyber-winter VPN interface built as a responsive Progressive Web App.
+A polished cyber-winter VPN interface built as a responsive Progressive Web App, with an animated glass snow globe, miniature railway, winter atmosphere and modular preview screens.
 
 ## Product status
 
@@ -49,6 +49,10 @@ This is a static PWA. For Cloudflare Pages:
 - Deploy the \`main\` branch.
 
 The service worker caches the application shell and the local snow-globe/train artwork for offline interface use.
+
+## Current redesign update
+
+The winter studio visual layer is maintained in `styles.css` so it can be refined without rewriting working markup. The app persists the selected sample location and favorite locations locally. Server selection is shared between the dashboard, server directory and ping comparison. Reduced Motion stops the canvas effects and train animation. All connection, telemetry, account and billing actions remain explicitly preview-only until their respective backend/native integrations exist.
 
 ## Source structure
 
