@@ -1,18 +1,15 @@
 {
-  "name": "POMOGITE VPN — Winter Express",
-  "short_name": "POMOGITE VPN",
-  "description": "Your private winter network.",
+  "name": "MRYT — Private Network",
+  "short_name": "MRYT",
+  "description": "A quieter, safer way to move around the internet.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#050507",
-  "theme_color": "#050507",
-  "categories": [
-    "utilities",
-    "security"
-  ],
+  "background_color": "#08090d",
+  "theme_color": "#08090d",
+  "categories": ["utilities", "security"],
   "icons": [
     {
       "src": "./assets/icon.svg",
