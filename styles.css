@@ -446,3 +446,18 @@ footer{color:#817891}
 @media(prefers-reduced-motion:reduce){
   .page-snow i,.garland i,.wind,.drift{animation-duration:20s!important}
 }
+
+/* Snow has separate depth, size and drifting wind layers. */
+.page-snow i{opacity:var(--opacity,.82);filter:blur(var(--blur,0px))}
+.page-snow i:before{content:var(--flake-char,"❅");display:block;animation:snow-flutter 3.8s ease-in-out infinite alternate}
+.page-snow:after{
+  content:"";position:absolute;inset:-24%;pointer-events:none;mix-blend-mode:screen;opacity:.38;
+  background:
+    linear-gradient(108deg,transparent 0 36%,rgba(208,236,255,.08) 37%,transparent 38% 58%,rgba(238,247,255,.06) 59%,transparent 60%),
+    radial-gradient(ellipse at 24% 40%,rgba(160,205,255,.08),transparent 42%);
+  animation:blizzard-gust 8s ease-in-out infinite;
+}
+@keyframes blizzard-gust{
+  0%,100%{transform:translate3d(-8%,0,0) rotate(-4deg);opacity:.18}
+  50%{transform:translate3d(9%,1%,0) rotate(4deg);opacity:.62}
+}
