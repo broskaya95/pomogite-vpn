@@ -22,8 +22,52 @@ async function loadGlobeArtwork() {
   }
 }
 loadGlobeArtwork();
+
+// A layered winter blizzard: near flakes, distant crystals and gust-driven drift.
+(function createWinterStorm(){
+  const layer=document.getElementById("pageSnow");
+  if(!layer || layer.childElementCount) return;
+  const count=82;
+  for(let n=0;n<count;n++){
+    const flake=document.createElement("i");
+    const near=n%5===0, crystal=n%3===0;
+    const size=near?5+Math.random()*9:2+Math.random()*5;
+    const duration=near?7+Math.random()*8:10+Math.random()*14;
+    flake.className=near?"snow-near":(crystal?"snow-crystal":"snow-distant");
+    flake.textContent=crystal?"❄":(near?"✧":"·");
+    flake.style.setProperty("--x",Math.random()*100+"%");
+    flake.style.setProperty("--drift",(Math.random()*300-150)+"px");
+    flake.style.setProperty("--size",size+"px");
+    flake.style.setProperty("--duration",duration+"s");
+    flake.style.setProperty("--delay",(-Math.random()*duration)+"s");
+    flake.style.setProperty("--opacity",(0.35+Math.random()*0.6).toFixed(2));
+    flake.style.setProperty("--blur",near?"0px":(Math.random()*1.1).toFixed(1)+"px");
+    layer.appendChild(flake);
+  }
+})();
+
 const trainSvg = document.getElementById("trainSvg");
 const trainMotion = document.getElementById("trainMotion");
+
+async function loadTrainArtwork() {
+  const sprite=document.getElementById("trainSprite");
+  if(!sprite) return;
+  try {
+    const parts=await Promise.all(
+      Array.from({length:4},(_,index)=>
+        fetch(`./assets/train-data/part-0${index+1}.b64`).then(response=>{
+          if(!response.ok) throw new Error(`Train artwork part ${index+1} failed: ${response.status}`);
+          return response.text();
+        })
+      )
+    );
+    sprite.setAttribute("href",`data:image/webp;base64,${parts.join("")}`);
+  } catch(error) {
+    console.error("Could not load train artwork:",error);
+  }
+}
+loadTrainArtwork();
+
 let toastTimer;
 let festiveMode = false;
 
