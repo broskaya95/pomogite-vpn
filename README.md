@@ -1,18 +1,20 @@
 # POMOGITE VPN
 
-A rebuilt cyber-winter VPN interface built as a responsive Progressive Web App, with full-screen animated snowfall, premium LED garlands, a CSS-rendered glass snow globe and a miniature winter village. The previous train and railway concept has been removed.
+A premium cyber-winter VPN interface built as a responsive Progressive Web App.
 
-## Product status
+## Current experience
 
-The repository contains a complete frontend preview with a shared dark visual system and the following screens:
+The dashboard uses the **Aurora Gate** concept: a cinematic northern-lights portal, an illuminated crystalline snowflake, layered snowfall and an integrated tactile CONNECT / DISCONNECT control. The previous snow globe, miniature train, railway, pedestal and hanging-bulb garland concepts have been retired and their artwork assets removed.
 
-- Dashboard — animated snow globe, pedestal connection control, global and in-globe snowfall, reactive LED garland and miniature winter village.
-- Servers — searchable sample locations, region filters, sorting and favorites.
-- Statistics — clearly marked illustrative IP, speed, traffic, duration, ping and packet-loss values.
-- Ping test — simulated route comparison; no live probes are sent.
-- Subscription — Free and Premium plan presentation with monthly/yearly pricing placeholders.
-- Profile — guest account overview, subscription summary and security placeholders.
-- Settings — local app preferences and clearly disabled native/backend-dependent controls.
+The frontend includes:
+
+- **Dashboard** — Aurora Gate winter scene, animated aurora ribbons, global snowfall, a second snowfall layer inside the portal, connection-reactive crystal lighting and the primary connection control.
+- **Servers** — searchable sample locations, region filters, sorting and favorites.
+- **Statistics** — clearly marked illustrative IP, speed, traffic, duration, ping and packet-loss values.
+- **Ping test** — simulated route comparison; no live probes are sent.
+- **Subscription** — Free and Premium plan presentation with monthly/yearly pricing placeholders.
+- **Profile** — guest account overview, subscription summary and security placeholders.
+- **Settings** — local app preferences and clearly disabled native/backend-dependent controls.
 
 All interface copy is in English. The app is mobile-first and supports desktop, tablet and phone layouts.
 
@@ -20,7 +22,7 @@ All interface copy is in English. The app is mobile-first and supports desktop, 
 
 The CONNECT / DISCONNECT control currently simulates the interface state and activates the winter animations. It does **not** create an operating-system VPN tunnel.
 
-The server directory, ping results, statistics, account information and subscription prices are sample data. They are labelled as preview/demo content and must not be presented as live network measurements or confirmed server availability.
+The server directory, ping results, statistics, account information and subscription prices are sample data. They are marked as preview/demo content and must not be presented as live network measurements or confirmed server availability.
 
 A production VPN requires a backend and a native connection handoff:
 - Provision and configure the VPS infrastructure.
@@ -44,15 +46,11 @@ Open \`http://localhost:8080\`.
 
 This is a static PWA. For Cloudflare Pages:
 - Connect the GitHub repository.
-- Build command: leave empty.
-- Build output directory: \`/\` (repository root).
+- Leave the build command empty.
+- Set the build output directory to the repository root.
 - Deploy the \`main\` branch.
 
-The service worker caches the application shell for offline interface use. The snow globe scene is rendered directly by HTML/CSS and no longer depends on the previous chunked artwork assets.
-
-## Current redesign update
-
-The previous dashboard markup and styling have been replaced. The new winter scene is rendered directly in the page, with no external globe artwork dependency and no train or railway elements. The app persists the selected sample location and favorite locations locally. Server selection is shared between the dashboard, server directory and ping comparison. Canvas snowfall runs across the app and inside the globe; the LED garland and globe lighting react to the simulated connection state. Reduced Motion stops particle animation. All connection, telemetry, account and billing actions remain explicitly preview-only until their respective backend/native integrations exist.
+The service worker caches the application shell for offline interface use. The Aurora Gate scene is rendered directly in the page; no old snow-globe or train artwork files are required.
 
 ## Source structure
 
@@ -61,4 +59,4 @@ The previous dashboard markup and styling have been replaced. The new winter sce
 - \`app.js\` — navigation, demo state, server directory, sample diagnostics, local settings and canvas effects.
 - \`manifest.webmanifest\` — PWA identity and install metadata.
 - \`sw.js\` — versioned offline cache.
-- \`assets/\` — app icon and local visual assets.
+- \`assets/icon.svg\` — Aurora Gate app icon.
