@@ -54,17 +54,25 @@ if(next==="connecting"){
  $("#sessionCaption").textContent="No active session";
 }
 }
+function toggleConnection(){
+ if(state.connection==="connected"){
+  setConnection("disconnecting");
+  state.connectTimer=setTimeout(()=>setConnection("disconnected"),650);
+  return;
+ }
+ if(state.connection==="disconnected")setConnection("connecting");
+}
 let trainFrame=0,trainEpoch=0,trainLastFrame=0,trainGeometry={cx:0,cy:0,rx:0,ry:0,wheelOffset:0},trainLayer=12;
 function measureTrain(){
  const stage=$("#globeStage"),base=$("#pedestalWrap"),train=$("#trainWrap");
  if(!stage||!base||!train)return;
- const s=stage.getBoundingClientRect(),p=base.getBoundingClientRect(),t=train.getBoundingClientRect();
+ const s=stage.getBoundingClientRect(),p=base.getBoundingClientRect();
  trainGeometry={
   cx:p.left-s.left+p.width*.5,
   cy:p.top-s.top+p.height*.67,
   rx:p.width*.46,
   ry:p.height*.31,
-  wheelOffset:t.height*.22
+  wheelOffset:(train.offsetHeight||0)*.22
  };
 }
 function placeTrain(angle){
@@ -78,9 +86,7 @@ function placeTrain(angle){
  const x=pathX-normalX*g.wheelOffset,y=pathY-normalY*g.wheelOffset;
  const scale=.86+.12*((sn+1)/2);
  const layer=sn>0?12:2;
- train.style.left=x+"px";
- train.style.top=y+"px";
- train.style.transform="translate(-50%,-50%) rotate("+rotation.toFixed(1)+"deg) scale("+scale.toFixed(2)+")";
+ train.style.transform="translate3d("+x.toFixed(2)+"px,"+y.toFixed(2)+"px,0) translate(-50%,-50%) rotate("+rotation.toFixed(1)+"deg) scale("+scale.toFixed(2)+")";
  if(layer!==trainLayer){train.style.zIndex=String(layer);trainLayer=layer}
 }
 function trainTick(now){

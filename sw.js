@@ -1,4 +1,4 @@
-const CACHE_NAME="pomogite-vpn-winter-express-12";
+const CACHE_NAME="pomogite-vpn-winter-express-13";
 const APP_SHELL=[
  "./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./assets/icon.svg",
  "./assets/hero-realistic/globe.webp","./assets/hero-realistic/pedestal.webp","./assets/hero-realistic/train.webp"

@@ -127,7 +127,7 @@ body{min-width:320px;background:radial-gradient(ellipse at 50% -18%,rgba(119,52,
 /* This WebP already contains the pedestal AND the oval metal railway. */
 .pedestal-wrap{position:absolute;z-index:4;left:50%;top:48%;width:106%;max-width:920px;aspect-ratio:2.5/1;transform:translateX(-50%);pointer-events:none}
 .pedestal-real{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 21px rgba(0,0,0,.58));user-select:none;-webkit-user-drag:none}
-.pedestal-engraving{position:absolute;z-index:8;left:25%;right:25%;top:39%;display:flex;align-items:center;justify-content:center;gap:9px;color:#ffe9ff;text-shadow:0 0 6px #ff9de9,0 0 15px #e75ad7,0 0 23px rgba(218,76,255,.5);white-space:nowrap}
+.pedestal-engraving{position:absolute;z-index:8;left:25%;right:25%;top:47%;display:flex;align-items:center;justify-content:center;gap:9px;color:#ffe9ff;text-shadow:0 0 6px #ff9de9,0 0 15px #e75ad7,0 0 23px rgba(218,76,255,.5);white-space:nowrap}
 .pedestal-engraving b{font:600 clamp(22px,2.1vw,31px)/1 var(--script);letter-spacing:1.1px}
 .pedestal-engraving span{font-size:11px;color:#ffc6f1;text-shadow:0 0 9px #ff78da}
 .pedestal-leds{position:absolute;z-index:8;left:21%;right:21%;bottom:8%;display:flex;justify-content:space-between;pointer-events:none}
@@ -234,7 +234,7 @@ body:not(.network-active) .train-steam{opacity:.4}
  .globe-inner-drift{left:14%;top:7%;width:72%;height:44%}
  .globe-energy{top:28%;width:28%}
  .pedestal-wrap{top:48%;width:109%}
- .pedestal-engraving{top:39%;left:25%;right:25%;gap:6px}
+ .pedestal-engraving{top:47%;left:25%;right:25%;gap:6px}
  .pedestal-engraving b{font-size:24px}
  .pedestal-engraving span{font-size:9px}
  .winter-connect{left:22%;top:55%;width:56%;height:clamp(41px,10vw,50px);border-radius:12px;font-size:10px;letter-spacing:1px;gap:7px}
