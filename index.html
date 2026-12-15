@@ -211,6 +211,8 @@
           <article class="stat-panel panel"><small>UPLOAD</small><strong>24.8 <em>Mbps</em></strong><span class="stat-caption positive">↑ 3.6% from last session</span></article>
           <article class="stat-panel panel"><small>DATA TRANSFERRED</small><strong>1.28 <em>GB</em></strong><span class="stat-caption">Sample usage figure</span></article>
           <article class="stat-panel panel"><small>PACKET LOSS</small><strong>0.0 <em>%</em></strong><span class="stat-caption">Illustrative metric</span></article>
+          <article class="stat-panel panel"><small>CURRENT PING</small><strong>24 <em>ms</em></strong><span class="stat-caption">Sample Frankfurt route</span></article>
+          <article class="stat-panel panel"><small>PROTOCOL</small><strong>WireGuard</strong><span class="stat-caption">Prepared for backend setup</span></article>
         </div>
         <article class="chart-panel panel"><div class="panel-heading"><div><p class="eyebrow">THROUGHPUT</p><h2>Network activity</h2></div><span class="chart-legend"><i></i> Download <i class="legend-blue"></i> Upload</span></div><div class="chart-wrap"><svg viewBox="0 0 820 210" preserveAspectRatio="none" role="img" aria-label="Illustrative network throughput chart"><defs><linearGradient id="chartFillPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef69cb" stop-opacity=".24"/><stop offset="1" stop-color="#ef69cb" stop-opacity="0"/></linearGradient><linearGradient id="chartFillBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#80cfff" stop-opacity=".15"/><stop offset="1" stop-color="#80cfff" stop-opacity="0"/></linearGradient></defs><g class="chart-grid"><path d="M0 25H820M0 65H820M0 105H820M0 145H820M0 185H820"/></g><path class="area-pink" d="M0 152C42 143 50 91 96 114S150 68 191 82 245 126 289 91 348 37 386 69 442 103 481 74 531 39 575 60 631 94 671 54 742 72 820 22V210H0Z"/><path class="area-blue" d="M0 180C44 164 62 151 96 163S158 130 191 150 243 160 289 132 348 115 386 130 442 152 481 120 531 103 575 128 631 146 671 117 742 126 820 91V210H0Z"/><path class="line-pink" d="M0 152C42 143 50 91 96 114S150 68 191 82 245 126 289 91 348 37 386 69 442 103 481 74 531 39 575 60 631 94 671 54 742 72 820 22"/><path class="line-blue" d="M0 180C44 164 62 151 96 163S158 130 191 150 243 160 289 132 348 115 386 130 442 152 481 120 531 103 575 128 631 146 671 117 742 126 820 91"/></svg><div class="chart-axis"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>NOW</span></div></div><p class="chart-footnote">Illustrative data only — live telemetry will be supplied by the VPN backend.</p></article>
       </section>
@@ -242,11 +244,16 @@
         <div class="view-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h1>Settings & <span>preferences.</span></h1><p class="subheading">Tune the app experience and prepare future connection controls.</p></div><span class="demo-stamp">LOCAL PREVIEW</span></div>
         <div class="settings-grid">
           <article class="settings-card panel"><div class="settings-title"><span>◌</span><div><p class="eyebrow">GENERAL</p><h2>App experience</h2></div></div>
+            <div class="setting-row"><div><strong>Language</strong><small>Application interface language.</small></div><span class="setting-value">English <b>⌄</b></span></div>
+            <div class="setting-row"><div><strong>Appearance</strong><small>Theme and ambient effects.</small></div><span class="setting-value">Dark winter</span></div>
             <div class="setting-row"><div><strong>Desktop notifications</strong><small>Connection and app updates.</small></div><button class="switch" data-setting="notifications" role="switch" aria-checked="true"><i></i></button></div>
             <div class="setting-row"><div><strong>Sound effects</strong><small>Subtle sounds for key interactions.</small></div><button class="switch" data-setting="sounds" role="switch" aria-checked="false"><i></i></button></div>
             <div class="setting-row"><div><strong>Reduced motion</strong><small>Use calmer transitions and fewer particles.</small></div><button class="switch" data-setting="reducedMotion" role="switch" aria-checked="false"><i></i></button></div>
+            <div class="setting-row"><div><strong>Launch on startup</strong><small>Requires a native desktop app.</small></div><button class="switch disabled" role="switch" aria-checked="false" disabled><i></i></button></div>
           </article>
           <article class="settings-card panel"><div class="settings-title"><span>⌑</span><div><p class="eyebrow">CONNECTION</p><h2>VPN controls</h2></div></div>
+            <div class="setting-row"><div><strong>Preferred server</strong><small>Choose the location used by default.</small></div><button class="text-action" id="preferredServerButton">Germany · Frankfurt →</button></div>
+            <div class="setting-row"><div><strong>Preferred protocol</strong><small>Secure tunneling protocol.</small></div><span class="setting-value">WireGuard</span></div>
             <div class="setting-row"><div><strong>Auto-connect</strong><small>Requires a native VPN client.</small></div><button class="switch disabled" role="switch" aria-checked="false" disabled><i></i></button></div>
             <div class="setting-row"><div><strong>Kill Switch</strong><small>Requires an active system tunnel.</small></div><button class="switch disabled" role="switch" aria-checked="false" disabled><i></i></button></div>
             <div class="setting-row"><div><strong>Split tunneling</strong><small>Requires native VPN integration.</small></div><button class="switch disabled" role="switch" aria-checked="false" disabled><i></i></button></div>
@@ -254,12 +261,15 @@
           <article class="settings-card panel"><div class="settings-title"><span>✧</span><div><p class="eyebrow">SECURITY</p><h2>Privacy controls</h2></div></div>
             <div class="setting-row"><div><strong>Connection protocol</strong><small>Preferred tunnel technology.</small></div><span class="setting-value">WireGuard <b>⌄</b></span></div>
             <div class="setting-row"><div><strong>DNS protection</strong><small>Backend integration required.</small></div><span class="coming-soon">NOT ACTIVE</span></div>
+            <div class="setting-row"><div><strong>Encryption</strong><small>WireGuard uses modern authenticated encryption.</small></div><span class="setting-value">ChaCha20</span></div>
+            <div class="setting-row"><div><strong>Active sessions</strong><small>Account authentication is not connected.</small></div><span class="coming-soon">SOON</span></div>
             <div class="setting-row"><div><strong>Diagnostic logs</strong><small>Only local preview events are available.</small></div><button class="text-action" id="viewLogsButton">View logs →</button></div>
           </article>
-          <article class="settings-card panel"><div class="settings-title"><span>⌘</span><div><p class="eyebrow">ABOUT</p><h2>Application</h2></div></div>
+          <article class="settings-card panel"><div class="settings-title"><span>⌘</span><div><p class="eyebrow">ADVANCED</p><h2>Diagnostics & app</h2></div></div>
             <div class="setting-row"><div><strong>Version</strong><small>POMOGITE VPN web preview.</small></div><span class="setting-value">1.0.0</span></div>
             <div class="setting-row"><div><strong>Platform</strong><small>Progressive Web App.</small></div><span class="setting-value">PWA</span></div>
-            <div class="setting-row"><div><strong>Privacy policy</strong><small>Policy page will be added before release.</small></div><span class="coming-soon">SOON</span></div>
+            <div class="setting-row"><div><strong>Connection troubleshooting</strong><small>Guided diagnostics for future live tunnels.</small></div><button class="text-action" id="troubleshootingButton">Open guide →</button></div>
+            <div class="setting-row"><div><strong>Network logs</strong><small>Local preview events only.</small></div><button class="text-action" id="advancedLogsButton">View logs →</button></div>
           </article>
         </div>
       </section>
@@ -273,6 +283,7 @@
     <button data-nav="servers"><span>◎</span><small>Servers</small></button>
     <button data-nav="statistics"><span>▥</span><small>Stats</small></button>
     <button data-nav="ping"><span>⌁</span><small>Ping</small></button>
+    <button data-nav="plans"><span>◇</span><small>Plans</small></button>
     <button data-nav="profile"><span>◉</span><small>Profile</small></button>
   </nav>
 
