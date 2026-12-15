@@ -63,8 +63,9 @@ function animateTrainOrbit(now) {
   if (!trainStartedAt) trainStartedAt = now;
   const rect = trainOrbit.getBoundingClientRect();
   const angle = -Math.PI / 2 + ((now - trainStartedAt) / 18000) * Math.PI * 2;
-  const rx = rect.width * 0.435;
-  const ry = rect.height * 0.355;
+  const railScale = Math.min(rect.width / 420, rect.height / 150);
+  const rx = 190 * railScale;
+  const ry = 54 * railScale;
   const x = rect.width / 2 + Math.cos(angle) * rx;
   const y = rect.height / 2 + Math.sin(angle) * ry;
   const tangentX = -Math.sin(angle) * rx;
