@@ -1,62 +1,34 @@
 # POMOGITE VPN
 
-A premium cyber-winter VPN interface built as a responsive Progressive Web App.
+Responsive Progressive Web App for a private VPN service.
 
-## Current experience
+## Frontend
 
-The dashboard uses the **Aurora Gate** concept: a cinematic northern-lights portal, an illuminated crystalline snowflake, layered snowfall and an integrated tactile CONNECT / DISCONNECT control. The previous snow globe, miniature train, railway, pedestal and hanging-bulb garland concepts have been retired and their artwork assets removed.
+The current design is a restrained, professional cyber-winter interface: graphite and deep-navy surfaces, cold cyan accents, restrained snowfall, compact data cards, and **Northbyte**, an angular arctic network sentinel built as inline SVG. The mascot is part of the UI code, not a flattened screenshot or external image.
 
-The frontend includes:
+Screens:
+- Overview — connection controls, Northbyte mascot, selected route, route health and sample traffic metrics.
+- Locations — search, region filters, sorting and favorites.
+- Traffic — sample IP, bandwidth, usage and packet-loss metrics.
+- Diagnostics — simulated latency comparison.
+- Plan & billing — subscription placeholders.
+- Profile — guest account overview and security placeholders.
+- Settings — local interface preferences and future native VPN controls.
 
-- **Dashboard** — Aurora Gate winter scene, animated aurora ribbons, global snowfall, a second snowfall layer inside the portal, connection-reactive crystal lighting and the primary connection control.
-- **Servers** — searchable sample locations, region filters, sorting and favorites.
-- **Statistics** — clearly marked illustrative IP, speed, traffic, duration, ping and packet-loss values.
-- **Ping test** — simulated route comparison; no live probes are sent.
-- **Subscription** — Free and Premium plan presentation with monthly/yearly pricing placeholders.
-- **Profile** — guest account overview, subscription summary and security placeholders.
-- **Settings** — local app preferences and clearly disabled native/backend-dependent controls.
+## Honest connection status
 
-All interface copy is in English. The app is mobile-first and supports desktop, tablet and phone layouts.
+CONNECT / DISCONNECT currently controls the **interface preview state only**. It does not activate a system VPN tunnel. Server locations, ping, load, traffic and speed values are sample data.
 
-## Important: VPN is not connected yet
-
-The CONNECT / DISCONNECT control currently simulates the interface state and activates the winter animations. It does **not** create an operating-system VPN tunnel.
-
-The server directory, ping results, statistics, account information and subscription prices are sample data. They are marked as preview/demo content and must not be presented as live network measurements or confirmed server availability.
-
-A production VPN requires a backend and a native connection handoff:
-- Provision and configure the VPS infrastructure.
-- Install and manage WireGuard on each server.
-- Create a secure API for authentication, server selection and client configuration.
-- Generate separate peer keys and profiles for each device.
-- Deliver client profiles securely; never commit private keys or real WireGuard configurations to this repository.
-- For a true in-app iOS VPN toggle, build a native app with the Network Extension capability. A PWA alone cannot enable an OS-level VPN tunnel.
+A production VPN requires a VPS with WireGuard, a secure backend API, separate peer keys and profiles for each device, and a native iOS Network Extension client for an in-app iOS VPN switch. Never commit real private keys or client configurations to this repository.
 
 ## Run locally
 
-Serve the repository root over HTTP:
+Run a local HTTP server in the repository root with: python -m http.server 8080
 
-\`\`\`
-python -m http.server 8080
-\`\`\`
+Open http://localhost:8080
 
-Open \`http://localhost:8080\`.
+## Cloudflare Pages
 
-## Deploy
+Connect the GitHub repository, leave the build command empty, set the build output directory to the repository root, and deploy branch main.
 
-This is a static PWA. For Cloudflare Pages:
-- Connect the GitHub repository.
-- Leave the build command empty.
-- Set the build output directory to the repository root.
-- Deploy the \`main\` branch.
-
-The service worker caches the application shell for offline interface use. The Aurora Gate scene is rendered directly in the page; no old snow-globe or train artwork files are required.
-
-## Source structure
-
-- \`index.html\` — semantic app shell and all view markup.
-- \`styles.css\` — design tokens, responsive layout, visual system and animations.
-- \`app.js\` — navigation, demo state, server directory, sample diagnostics, local settings and canvas effects.
-- \`manifest.webmanifest\` — PWA identity and install metadata.
-- \`sw.js\` — versioned offline cache.
-- \`assets/icon.svg\` — Aurora Gate app icon.
+The service worker uses a versioned cache for offline access to the application shell.
