@@ -1,4 +1,4 @@
-const CACHE_NAME = "pomogite-vpn-redesign-5";
+const CACHE_NAME = "pomogite-vpn-winter-studio-6";
 const APP_SHELL = [
   "./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./assets/icon.svg",
   ...Array.from({length:6},(_,i)=>"./assets/globe-data/part-"+String(i+1).padStart(2,"0")+".b64"),
