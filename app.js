@@ -144,7 +144,7 @@ function resize(){
  width=Math.max(1,rect.width);height=Math.max(1,rect.height);
  canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));
  ctx.setTransform(dpr,0,0,dpr,0,0);
- flakes=Array.from({length:count},()=>({x:rnd(0,width),y:rnd(0,height),size:rnd(9,18),speed:rnd(.35,1.25),drift:rnd(-.3,.3),phase:rnd(0,6.28),rotation:rnd(0,6.28),spin:rnd(-.008,.008),alpha:rnd(.38,.86),sprite:Math.random()>.72?2:(Math.random()>.5?0:1),depth:Math.random()}));
+ flakes=Array.from({length:count},()=>({x:rnd(0,width),y:rnd(0,height),size:rnd(11,22),speed:rnd(.35,1.25),drift:rnd(-.3,.3),phase:rnd(0,6.28),rotation:rnd(0,6.28),spin:rnd(-.008,.008),alpha:rnd(.38,.86),sprite:Math.random()>.72?2:(Math.random()>.5?0:1),depth:Math.random()}));
 }
 function draw(t){
  if(document.hidden||state.settings.reducedMotion){frame=0;return}

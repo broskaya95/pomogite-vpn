@@ -110,14 +110,19 @@ body{min-width:320px;background:radial-gradient(ellipse at 50% -18%,rgba(119,52,
 .globe-real{position:absolute;z-index:3;left:50%;top:0;width:75%;height:auto;max-height:none;object-fit:contain;object-position:center top;transform:translateX(-50%);filter:drop-shadow(0 18px 27px rgba(0,0,0,.52));user-select:none;-webkit-user-drag:none}
 .globe-glass-reflection{position:absolute;z-index:5;left:19%;top:1%;width:62%;height:49%;border-radius:50%;background:linear-gradient(127deg,rgba(255,255,255,.12),transparent 17%,transparent 77%,rgba(216,139,255,.075));mix-blend-mode:screen;pointer-events:none}
 .globe-inner-drift{position:absolute;z-index:6;left:20%;top:7%;width:60%;height:42%;overflow:hidden;border-radius:50%;clip-path:ellipse(49% 49% at 50% 50%);pointer-events:none}
-.globe-inner-drift i{position:absolute;top:-18px;color:#f8fdff;font-style:normal;font-size:clamp(11px,1.2vw,16px);text-shadow:0 0 4px #fff,0 0 10px #b4d9ff;animation:inside-snow 8s linear infinite}
+.globe-inner-drift i{position:absolute;top:-18px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(230,249,255,.95) 38%,rgba(193,225,255,0) 78%);box-shadow:0 0 6px rgba(235,249,255,.82),0 0 13px rgba(168,215,255,.22);animation:inside-snow 8s linear infinite}
+.globe-inner-drift i:nth-child(2n){width:2px;height:2px;opacity:.75}
+.globe-inner-drift i:nth-child(3n){width:6px;height:6px;filter:blur(.35px)}
+.globe-inner-drift:after{content:"";position:absolute;inset:13% 8%;border:1px solid transparent;border-top-color:rgba(222,198,255,.18);border-right-color:rgba(255,131,222,.16);border-radius:50%;opacity:0;transform:rotate(-18deg);pointer-events:none}
+.sentinel-scene.sentinel-connected .globe-inner-drift:after{opacity:.8;animation:snow-vortex 8s linear infinite;filter:drop-shadow(0 0 5px rgba(255,105,211,.4))}
+@keyframes snow-vortex{from{transform:rotate(-18deg) scale(.96)}to{transform:rotate(342deg) scale(1.02)}}
 .globe-inner-drift i:nth-child(1){left:10%;animation-delay:-1.7s}
 .globe-inner-drift i:nth-child(2){left:23%;animation-delay:-5.5s;font-size:12px}
 .globe-inner-drift i:nth-child(3){left:38%;animation-delay:-3.2s;font-size:15px}
 .globe-inner-drift i:nth-child(4){left:54%;animation-delay:-6.3s;font-size:10px}
 .globe-inner-drift i:nth-child(5){left:69%;animation-delay:-2.2s;font-size:16px}
 .globe-inner-drift i:nth-child(6){left:81%;animation-delay:-4.8s;font-size:12px}
-.globe-inner-drift i:nth-child(7){left:92%;animation-delay:-7s;font-size:14px}
+.globe-inner-drift i:nth-child(7){left:92%;animation-delay:-7s}
 @keyframes inside-snow{0%{transform:translate3d(0,-16px,0) rotate(0);opacity:0}12%{opacity:.85}85%{opacity:.8}100%{transform:translate3d(16px,190px,0) rotate(135deg);opacity:0}}
 .globe-energy{position:absolute;z-index:7;left:50%;top:28%;width:25%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,61,174,0),rgba(168,85,247,0) 58%,transparent 73%);transition:background .7s,filter .7s;pointer-events:none}
 .sentinel-scene.sentinel-connected .globe-energy{background:radial-gradient(circle,rgba(255,61,174,.36),rgba(168,85,247,.22) 34%,transparent 70%);filter:drop-shadow(0 0 18px rgba(255,61,174,.38))}
