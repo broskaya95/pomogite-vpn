@@ -436,6 +436,9 @@
   $("#createAccountButton").addEventListener("click",()=>showDialog("Create your private space","Account creation will be enabled once authentication and secure account storage are connected.","ACCOUNT"));
   $$("[data-setting]").forEach(button=>button.addEventListener("click",()=>toggleSetting(button.dataset.setting,button)));
   $("#viewLogsButton").addEventListener("click",()=>showDialog("Local preview log","No real VPN diagnostics are collected. This preview only tracks local interface interactions.","DIAGNOSTICS"));
+  $("#advancedLogsButton").addEventListener("click",()=>showDialog("Diagnostic log","There are no live network logs yet. Backend diagnostics will appear here after VPN integration.","ADVANCED"));
+  $("#preferredServerButton").addEventListener("click",()=>navigate("servers"));
+  $("#troubleshootingButton").addEventListener("click",()=>showDialog("Connection troubleshooting","The web preview does not create a system VPN tunnel. Once the native client and server API are connected, this guide will diagnose real connection issues.","HELP"));
 
   document.addEventListener("visibilitychange",()=>{
     if(document.hidden){if(globalSnowFrame)cancelAnimationFrame(globalSnowFrame);globalSnow.stop();globeSnow.stop();if(state.trainFrame)cancelAnimationFrame(state.trainFrame);state.trainFrame=0;}
