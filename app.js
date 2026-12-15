@@ -18,8 +18,42 @@ function persist(){try{localStorage.setItem("pomogite-state",JSON.stringify({sel
 function loadState(){try{const saved=JSON.parse(localStorage.getItem("pomogite-state")||"{}");if(servers.some(s=>s.id===saved.selectedServer))state.selectedServer=saved.selectedServer;if(Array.isArray(saved.favorites))state.favorites=new Set(saved.favorites.filter(id=>servers.some(s=>s.id===id)));const prefs=JSON.parse(localStorage.getItem("pomogite-settings")||"{}");state.settings={...state.settings,...prefs}}catch(e){console.warn("Local preferences unavailable",e)}}
 function navigate(view){const target=$("#view-"+view);if(!target)return;state.view=view;$$(".view").forEach(v=>v.classList.toggle("active",v===target));$$("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===view));$("#pageCrumb").textContent=view.toUpperCase();window.scrollTo({top:0,behavior:state.settings.reducedMotion?"auto":"smooth"});if(view==="servers")renderServers();if(view==="ping")renderPing()}
 function updateServer(){const s=current();$("#currentServerName").textContent=s.country+" · "+s.city;$("#currentServerProtocol").textContent="WireGuard · "+s.code;$("#currentPing").innerHTML=s.ping+' <em>ms</em>';$("#currentLoad").innerHTML=s.load+'<em>%</em>';$("#statsPing").innerHTML=s.ping+' <em>ms</em>';$("#pingResult").textContent=s.ping;$("#pingSelectedCity").textContent=s.city.toUpperCase()}
-function setConnection(next){clearTimeout(state.connectTimer);state.connection=next;const button=$("#connectButton"),status=$(".connection-status");status.dataset.state=next;$("#connectionStatusText").textContent=next.toUpperCase();$("#connectionHint").textContent=next==="connected"?"Preview state only":next==="connecting"?"Preparing demo state":"Tunnel is not active";$("#connectButtonLabel").textContent=next==="connected"?"DISCONNECT":next==="connecting"?"CONNECTING...":"CONNECT";$("#connectIcon").innerHTML=next==="connecting"?'<span class="loading-ring"></span>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6.3 5.7a8.2 8.2 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';button.classList.toggle("connected",next==="connected");button.classList.toggle("connecting",next==="connecting"||next==="disconnecting");button.setAttribute("aria-pressed",String(next==="connected"));button.disabled=next==="connecting"||next==="disconnecting";$("#connectionNote").textContent=next==="connected"?"Demo state is active. No system VPN tunnel is running.":next==="connecting"?"Updating the interface preview...":"Start a private route through the selected location.";$("#sentinelMessage").textContent=next==="connected"?"Demo state active. Sentinel standing by.":next==="connecting"?"Checking route parameters...":"Standing by. Route is clear.";document.body.classList.toggle("network-active",next==="connected");if(next==="connecting"){toast("Preview only — no VPN tunnel is being created.");state.connectTimer=setTimeout(()=>{if(state.connection!=="connecting")return;state.started=Date.now();clearInterval(state.timer);state.timer=setInterval(updateDuration,1000);setConnection("connected");toast("Preview state connected. No VPN tunnel is active.")},1100)}else if(next==="connected"){$("#sessionCaption").textContent="Preview session running"}else{clearInterval(state.timer);state.timer=0;state.started=0;$("#sessionDuration").textContent="00:00:00";$("#sessionCaption").textContent="No active session"}}
-function toggleConnection(){if(state.connection==="connecting"||state.connection==="disconnecting")return;if(state.connection==="connected"){setConnection("disconnecting");state.connectTimer=setTimeout(()=>setConnection("disconnected"),420)}else setConnection("connecting")}
+function setConnection(next){
+clearTimeout(state.connectTimer);
+state.connection=next;
+const button=$("#connectButton"),status=$(".connection-status");
+status.dataset.state=next;
+$("#connectionStatusText").textContent=next.toUpperCase();
+$("#connectionHint").textContent=next==="connected"?"Preview state only":next==="connecting"?"Preparing demo state":next==="disconnecting"?"Closing preview state":"Tunnel is not active";
+$("#connectButtonLabel").textContent=next==="connected"?"DISCONNECT":next==="connecting"?"CONNECTING...":next==="disconnecting"?"DISCONNECTING...":"CONNECT";
+$("#connectIcon").innerHTML=next==="connecting"||next==="disconnecting"?'<span class="loading-ring"></span>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6.3 5.7a8.2 8.2 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+button.classList.toggle("connected",next==="connected");
+button.classList.toggle("connecting",next==="connecting"||next==="disconnecting");
+button.setAttribute("aria-pressed",String(next==="connected"));
+button.disabled=next==="connecting"||next==="disconnecting";
+$("#connectionNote").textContent=next==="connected"?"Demo state is active. No system VPN tunnel is running.":next==="connecting"?"Updating the interface preview...":next==="disconnecting"?"Closing the interface preview...":"Start a private route through the selected location.";
+$("#sentinelMessage").textContent=next==="connected"?"Demo state active. Sentinel standing by.":next==="connecting"?"Checking route parameters...":next==="disconnecting"?"Closing session...":"Standing by. Route is clear.";
+document.body.classList.toggle("network-active",next==="connected");
+if(next==="connecting"){
+ toast("Preview only — no VPN tunnel is being created.");
+ state.connectTimer=setTimeout(()=>{
+  if(state.connection!=="connecting")return;
+  state.started=Date.now();
+  clearInterval(state.timer);
+  state.timer=setInterval(updateDuration,1000);
+  setConnection("connected");
+  toast("Preview state connected. No VPN tunnel is active.");
+ },1100);
+}else if(next==="connected"){
+ $("#sessionCaption").textContent="Preview session running";
+}else if(next==="disconnected"){
+ clearInterval(state.timer);
+ state.timer=0;
+ state.started=0;
+ $("#sessionDuration").textContent="00:00:00";
+ $("#sessionCaption").textContent="No active session";
+}
+}
 function updateDuration(){if(!state.started)return;const s=Math.floor((Date.now()-state.started)/1000);$("#sessionDuration").textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,"0")).join(":")}
 function renderServers(){const query=$("#serverSearch").value.trim().toLowerCase(),sort=$("#serverSort").value;let list=servers.filter(s=>(s.country+" "+s.city+" "+s.code).toLowerCase().includes(query)&&(state.filter==="all"||state.filter==="favorites"&&state.favorites.has(s.id)||s.region===state.filter));if(sort==="ping")list.sort((a,b)=>a.ping-b.ping);if(sort==="country")list.sort((a,b)=>a.country.localeCompare(b.country));if(sort==="recommended")list.sort((a,b)=>(b.recommended?1:0)-(a.recommended?1:0));$("#serverList").innerHTML=list.length?list.map(s=>'<article class="server-row '+(s.id===state.selectedServer?"selected":"")+'" data-server="'+s.id+'"><span class="server-flag">'+s.flag+'</span><span class="server-main"><b>'+s.country+' · '+s.city+'</b><small>'+s.code+' · WireGuard · sample location</small></span><span class="server-meta"><b>'+s.ping+' ms</b><small>'+s.load+'% load</small></span><button class="favorite '+(state.favorites.has(s.id)?"active":"")+'" data-favorite="'+s.id+'" aria-label="Toggle favorite">'+(state.favorites.has(s.id)?"★":"☆")+'</button></article>').join(""):'<div class="section-panel">No matching locations. Try another search or filter.</div>'}
 function renderPing(){$("#pingResults").innerHTML=[...servers].sort((a,b)=>a.ping-b.ping).map(s=>'<button class="ping-result-row '+(s.id===state.selectedServer?"selected":"")+'" data-ping-server="'+s.id+'"><span class="server-flag">'+s.flag+'</span><span class="server-main"><b>'+s.city+'</b><small>'+s.country+' · sample measurement</small></span><b>'+s.ping+' ms</b></button>').join("")}
