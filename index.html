@@ -22,57 +22,100 @@
 <div class="sidebar-spacer"></div><button class="nav-link" data-nav="settings"><i>⚙</i><span>Settings</span></button>
 <div class="sidebar-protocol"><span class="protocol-icon">⌁</span><span><b>WireGuard</b><small>Protocol module · preview</small></span><i></i></div><div class="sidebar-version">POMOGITE VPN <span>BUILD 0.2.0 / PREVIEW</span></div>
 </aside>
-<header class="mobile-header"><a class="mobile-brand" href="#dashboard" data-nav="dashboard"><span class="brand-mark small">⌁</span><b>POMOGITE <em>VPN</em></b></a><button class="icon-button" data-nav="profile" aria-label="Profile">◉</button></header>
-<main class="main">
+<header class="mobile-header">
+<a class="mobile-brand" href="#dashboard" data-nav="dashboard">
+ <span class="brand-mark small"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v38M5 24h38M10.6 10.6l26.8 26.8M37.4 10.6 10.6 37.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+ <span><b>POMOGITE <em>VPN</em></b><small>YOUR PRIVATE WINTER NETWORK</small></span>
+</a>
+<div class="mobile-actions">
+<button class="icon-button" data-nav="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h8m4 0h4M4 17h3m4 0h9M12 4v6M7 14v6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="14" cy="7" r="2" stroke="currentColor" fill="none"/><circle cx="9" cy="17" r="2" stroke="currentColor" fill="none"/></svg></button>
+<span class="mobile-status-led"></span>
+<button class="icon-button power-mini" id="quickPowerButton" aria-label="Connect or disconnect"><svg viewBox="0 0 24 24"><path d="M12 2v10M6.3 5.7a8.2 8.2 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div>
+</header><main class="main">
 <header class="topbar"><div class="breadcrumb"><span>NETWORK</span><b>/</b><strong id="pageCrumb">OVERVIEW</strong></div><div class="top-actions"><span class="environment-pill"><i></i> UI PREVIEW</span><button class="icon-button" id="notificationsButton" aria-label="Notifications">⌑</button><button class="account-trigger" data-nav="profile"><span class="avatar">V</span><span><b>Guest account</b><small>Free plan</small></span><i>⌄</i></button></div></header>
 <div class="views">
 <section class="view active" id="view-dashboard">
-<div class="page-intro"><div><p class="eyebrow">NETWORK CONTROL / 01</p><h1>Your network.<br><span>Under control.</span></h1><p class="page-subtitle">A private connection with a clear view of what matters.</p></div><div class="intro-meta"><i></i><span><b>WINTER NODE</b><small>Frankfurt · 50.1109° N</small></span></div></div>
-<div class="dashboard-grid">
-<section class="mascot-panel">
-<div class="panel-top"><span class="eyebrow">POMOGITE VPN / WINTER SCENE</span><span class="micro-label">WINTER EXPRESS <i>01</i></span></div>
+<div class="winter-page">
+<div class="winter-garland" aria-hidden="true">
+<svg viewBox="0 0 1200 150" preserveAspectRatio="none">
+ <path class="garland-wire" d="M10 24 C105 102 183 118 283 65 S472 10 590 55 S800 117 900 61 S1088 2 1190 25"/>
+ <g class="garland-bulbs">
+  <g transform="translate(24 31)"><path d="M0 -16v11" class="bulb-wire"/><ellipse cy="2" rx="9" ry="13"/><ellipse cy="-2" rx="3" ry="5" class="bulb-core"/></g>
+  <g transform="translate(132 91)"><path d="M0 -16v11" class="bulb-wire"/><ellipse cy="2" rx="9" ry="13"/><ellipse cy="-2" rx="3" ry="5" class="bulb-core"/></g>
+  <g transform="translate(246 94)"><path d="M0 -16v11" class="bulb-wire"/><ellipse cy="2" rx="9" ry="13"/><ellipse cy="-2" rx="3" ry="5" class="bulb-core"/></g>
+  <g transform="translate(355 49)"><path d="M0 -16v11" class="bulb-wire"/><ellipse cy="2" rx="9" ry="13"/><ellipse cy="-2" rx="3" ry="5" class="bulb-core"/></g>
+  <g transform="translate(472 24)"><path d="M0 -16v11" class="bulb-wire"/><ellipse cy="2" rx="9" ry="13"/><ellipse cy="-2" rx="3" ry="5" class="bulb-core"/></g>
+  <g transform="translate(594 52)"><path d="M0 -16v11" class="bulb-wire"/><ellipse cy="2" rx="9" ry="13"/><ellipse cy="-2" rx="3" ry="5" class="bulb-core"/></g>
+  <g transform="translate(714 96)"><path d="M0 -16v11" class="bulb-wire"/><ellipse cy="2" rx="9" ry="13"/><ellipse cy="-2" rx="3" ry="5" class="bulb-core"/></g>
+  <g transform="translate(830 97)"><path d="M0 -16v11" class="bulb-wire"/><ellipse cy="2" rx="9" ry="13"/><ellipse cy="-2" rx="3" ry="5" class="bulb-core"/></g>
+  <g transform="translate(948 48)"><path d="M0 -16v11" class="bulb-wire"/><ellipse cy="2" rx="9" ry="13"/><ellipse cy="-2" rx="3" ry="5" class="bulb-core"/></g>
+  <g transform="translate(1068 15)"><path d="M0 -16v11" class="bulb-wire"/><ellipse cy="2" rx="9" ry="13"/><ellipse cy="-2" rx="3" ry="5" class="bulb-core"/></g>
+  <g transform="translate(1180 25)"><path d="M0 -16v11" class="bulb-wire"/><ellipse cy="2" rx="9" ry="13"/><ellipse cy="-2" rx="3" ry="5" class="bulb-core"/></g>
+ </g>
+</svg>
+</div>
+<div class="scene-ready" id="sceneReady"><i></i><span id="sceneReadyText">ГОТОВ К ПОДКЛЮЧЕНИЮ</span></div>
+
+<div class="dashboard-grid winter-dashboard-grid">
+<section class="mascot-panel winter-hero-panel">
 <div class="sentinel-scene" id="sentinelScene">
-<div class="hero-garland" aria-hidden="true"><svg viewBox="0 0 1000 110" preserveAspectRatio="none"><path class="garland-wire" d="M8 25 C155 85 245 96 365 43 S605 10 725 48 S890 82 992 20"/><g class="bulbs"><circle cx="34" cy="33" r="8"/><circle cx="132" cy="66" r="8"/><circle cx="226" cy="80" r="8"/><circle cx="324" cy="59" r="8"/><circle cx="420" cy="31" r="8"/><circle cx="520" cy="25" r="8"/><circle cx="616" cy="34" r="8"/><circle cx="712" cy="54" r="8"/><circle cx="812" cy="75" r="8"/><circle cx="906" cy="59" r="8"/><circle cx="976" cy="28" r="8"/></g></svg></div>
-<div class="globe-composition" id="globeStage">
- <div class="track-back" aria-hidden="true">
- <svg class="rail-track rail-track-back" viewBox="0 0 1000 245" preserveAspectRatio="none"><path class="rail-tie-band" d="M90 122 C90 28 910 28 910 122 C910 216 90 216 90 122"/><path class="rail-line rail-line-outer" d="M74 122 C74 8 926 8 926 122 C926 236 74 236 74 122"/><path class="rail-line rail-line-inner" d="M96 122 C96 31 904 31 904 122 C904 213 96 213 96 122"/></svg>
+<div class="winter-scene-head"><span class="eyebrow">POMOGITE VPN <i>/</i> WINTER EDITION</span><span class="micro-label">FRANKFURT NODE <b>01</b></span></div>
+<div class="globe-stage" id="globeStage">
+ <div class="globe-aura"></div>
+ <img class="globe-real" id="snowGlobe" src="./assets/hero-realistic/globe.webp" alt="Photoreal glass snow globe containing a snowy village, a decorated fir tree and an illuminated crystal snowflake" fetchpriority="high" decoding="async">
+ <div class="globe-glass-reflection" aria-hidden="true"></div>
+ <div class="globe-inner-drift" aria-hidden="true"><i>✧</i><i>❄</i><i>✦</i><i>❅</i><i>✧</i></div>
+ <div class="globe-energy" aria-hidden="true"></div>
+ <div class="pedestal-wrap" id="pedestalWrap">
+  <img class="pedestal-real" id="pedestalArt" src="./assets/hero-realistic/pedestal.webp" alt="" aria-hidden="true" decoding="async">
+  <div class="pedestal-engraving"><span>✦</span><b>Easy VPN</b><span>✦</span></div>
+  <div class="pedestal-leds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ </div>
+ <img class="miniature-train" id="trainSprite" src="./assets/hero-realistic/train.webp" alt="" aria-hidden="true" loading="eager" decoding="async">
 </div>
-<div class="globe-shadow"></div>
-<img class="globe-real" id="snowGlobe" src="./assets/hero-realistic/globe.webp" alt="Photoreal glass snow globe with a snowy Christmas village, fir tree, glowing snowflake and metallic pedestal" fetchpriority="high" decoding="async">
-<div class="globe-glass-overlay"></div>
-<div class="globe-snow" aria-hidden="true"><i>❄</i><i>✧</i><i>❅</i><i>·</i><i>❄</i><i>✧</i><i>❅</i><i>·</i></div>
-<div class="snowflake-energy"></div>
-<div class="globe-pedestal" aria-hidden="true">
- <div class="pedestal-lip"></div>
- <div class="pedestal-brand"><span>✦</span><b>POMOGITE VPN</b><span>✦</span></div>
- <div class="pedestal-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
- <div class="pedestal-rim"></div>
+<button class="connect-button winter-connect" id="connectButton" type="button" aria-pressed="false">
+ <span class="connect-icon" id="connectIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6.3 5.7a8.2 8.2 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+ <b id="connectButtonLabel">ПОДКЛЮЧИТЬСЯ</b>
+ <span class="button-icicles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+</button>
+<p class="winter-tagline">Твой маленький безопасный мир в сети <span>✦</span></p>
+<div class="scene-caption"><b>POMOGITE VPN</b><span id="sentinelMessage">Твой зимний маршрут ждёт тебя.</span></div>
 </div>
-<svg class="rail-track rail-track-front" viewBox="0 0 1000 245" preserveAspectRatio="none" aria-hidden="true"><path class="rail-tie-band" d="M90 122 C90 28 910 28 910 122 C910 216 90 216 90 122"/><path class="rail-line rail-line-outer" d="M74 122 C74 8 926 8 926 122 C926 236 74 236 74 122"/><path class="rail-line rail-line-inner" d="M96 122 C96 31 904 31 904 122 C904 213 96 213 96 122"/></svg>
-<button class="globe-connect-button" id="connectButton" type="button" aria-pressed="false"><span class="connect-icon" id="connectIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6.3 5.7a8.2 8.2 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b id="connectButtonLabel">CONNECT</b></button>
-<img class="miniature-train" id="trainSprite" src="./assets/hero-realistic/train.webp" alt="" aria-hidden="true" loading="eager" decoding="async">
-<div class="scene-caption"><b>POMOGITE VPN</b><span>YOUR PRIVATE WINTER NETWORK</span></div><div class="scene-coordinates">WINTER EXPRESS <i>·</i> DE / 01</div><b>POMOGITE VPN</b><span>YOUR PRIVATE WINTER NETWORK</span></div><div class="scene-coordinates">WINTER EXPRESS <i>·</i> DE / 01</div>
-</div>
-</div>
-<div class="mascot-footer"><span><i class="footer-led"></i> SYSTEM MONITOR</span><b id="sentinelMessage">A private route is waiting.</b><span class="mono">NØRTH / 01</span></div>
 </section>
 <aside class="connection-column">
-<article class="connection-card"><div class="card-heading"><span class="eyebrow">SECURE TUNNEL</span><span class="demo-badge">SIMULATION</span></div>
-<div class="connection-status" data-state="disconnected"><i></i><div><b id="connectionStatusText">DISCONNECTED</b><small id="connectionHint">Tunnel is not active</small></div></div>
-<p class="connection-note" id="connectionNote">Start a private route through the selected location.</p><div class="connection-divider"></div>
-<div class="active-route"><span class="route-flag">DE</span><span><small>SELECTED LOCATION</small><b id="currentServerName">Germany · Frankfurt</b><em id="currentServerProtocol">WireGuard · DE-01</em></span><button id="openServers" aria-label="Choose location">↗</button></div></article>
-<article class="server-health-card"><div class="card-heading"><span class="eyebrow">ROUTE HEALTH</span><span class="sample-text">SAMPLE</span></div><div class="health-grid"><div><small>LATENCY</small><b id="currentPing">24 <em>ms</em></b></div><div><small>SERVER LOAD</small><b id="currentLoad">32<em>%</em></b></div><div><small>PROTOCOL</small><b>WG <em>1.0</em></b></div></div><div class="health-line"><span></span></div><p><i></i> Sample server telemetry · not live</p></article>
+<article class="connection-card winter-location-card">
+ <div class="card-heading"><span class="eyebrow">SECURE TUNNEL</span><span class="demo-badge">PREVIEW</span></div>
+ <div class="connection-status" data-state="disconnected"><i></i><div><b id="connectionStatusText">DISCONNECTED</b><small id="connectionHint">Tunnel is not active</small></div></div>
+ <p class="connection-note" id="connectionNote">Start a private route through the selected location.</p>
+ <div class="connection-divider"></div>
+ <div class="active-route"><span class="route-flag">🇩🇪</span><span><small>ТЕКУЩАЯ ЛОКАЦИЯ</small><b id="currentServerName">Germany · Frankfurt</b><em id="currentServerProtocol">Private server · WireGuard</em></span><button id="openServers" aria-label="Choose location">›</button></div>
+</article>
+<article class="server-health-card"><div class="card-heading"><span class="eyebrow">ROUTE HEALTH</span><span class="sample-text">SAMPLE</span></div>
+ <div class="health-grid"><div><small>LATENCY</small><b id="currentPing">24 <em>ms</em></b></div><div><small>SERVER LOAD</small><b id="currentLoad">32<em>%</em></b></div><div><small>PROTOCOL</small><b>WG <em>1.0</em></b></div></div>
+ <div class="health-line"><span></span></div><p><i></i> Sample server telemetry · not live</p>
+</article>
 <article class="sentinel-note-card"><span class="sentinel-note-icon">❄</span><div><small>WINTER ATMOSPHERE</small><b>Season mode enabled.</b><p>Snowfall and lighting respond to your connection state.</p></div></article>
-</aside></div>
+</aside>
+</div>
+
+<section class="feature-strip" aria-label="VPN features">
+ <article class="feature-card"><span class="feature-icon lock-icon"><svg viewBox="0 0 48 48"><rect x="10" y="21" width="28" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 21v-7a8 8 0 0 1 16 0v7" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="31" r="3" fill="currentColor"/><path d="M24 34v4" stroke="currentColor" stroke-width="2"/></svg></span><b>Private</b><small>Твой личный сервер</small></article>
+ <article class="feature-card"><span class="feature-icon bolt-icon"><svg viewBox="0 0 48 48"><path d="M27 3L10 27h12l-2 18 18-25H26z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></svg></span><b>Fast</b><small>Без лишних узлов</small></article>
+ <article class="feature-card"><span class="feature-icon snow-icon"><svg viewBox="0 0 48 48"><path d="M24 4v40M7 14l34 20M7 34l34-20M24 4l-5 6m5-6 5 6M24 44l-5-6m5 6 5-6M7 14l8 1m-8-1 3 8m30 12-8-1m8 1-3-8M7 34l8-1m-8 1 3-8m30-12-8 1m8-1-3 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><b>Secure</b><small>WireGuard tunnel</small></article>
+</section>
+
 <div class="metric-strip">
 <article class="metric-card"><span class="metric-symbol">↓</span><div><small>DOWNLOAD</small><b>86.4 <em>Mbps</em></b><span>Sample value</span></div><svg viewBox="0 0 100 30"><path d="M1 22L12 18L23 20L34 11L45 16L56 8L67 14L78 6L99 3"/></svg></article>
 <article class="metric-card"><span class="metric-symbol upload">↑</span><div><small>UPLOAD</small><b>24.8 <em>Mbps</em></b><span>Sample value</span></div><svg viewBox="0 0 100 30"><path d="M1 24L12 19L23 21L34 16L45 19L56 11L67 15L78 8L99 5"/></svg></article>
 <article class="metric-card"><span class="metric-symbol time">◷</span><div><small>SESSION TIME</small><b id="sessionDuration">00:00:00</b><span id="sessionCaption">No active session</span></div></article>
 <article class="metric-card"><span class="metric-symbol shield">⬡</span><div><small>DATA PROTECTED</small><b>1.28 <em>GB</em></b><span>Illustrative usage</span></div></article></div>
+
 <div class="dashboard-lower">
 <section class="quick-routes"><div class="section-heading"><div><p class="eyebrow">QUICK ACCESS</p><h2>Recent locations</h2></div><button class="text-action" data-nav="servers">All locations →</button></div>
 <div class="quick-location-grid"><button class="quick-location" data-quick-server="de-frankfurt"><span>DE</span><b>Frankfurt</b><small>24 ms · sample</small></button><button class="quick-location" data-quick-server="nl-amsterdam"><span>NL</span><b>Amsterdam</b><small>28 ms · sample</small></button><button class="quick-location" data-quick-server="fi-helsinki"><span>FI</span><b>Helsinki</b><small>39 ms · sample</small></button></div></section>
 <section class="security-summary"><div class="section-heading"><div><p class="eyebrow">PROTOCOL</p><h2>Built for privacy.</h2></div><span class="protocol-stamp">WG</span></div><p>WireGuard integration is planned for the next stage. This interface is a frontend preview; no real tunnel is currently active.</p><span class="security-status"><i></i> BACKEND REQUIRED</span></section></div>
+</div>
 </section>
 
 <section class="view" id="view-servers"><div class="view-heading"><div><p class="eyebrow">NETWORK / LOCATIONS</p><h1>Choose a <span>route.</span></h1><p class="page-subtitle">Browse available locations in the interface preview.</p></div><span class="demo-badge">SAMPLE LOCATIONS</span></div>

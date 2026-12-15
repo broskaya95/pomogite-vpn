@@ -25,15 +25,15 @@ const button=$("#connectButton"),status=$(".connection-status");
 status.dataset.state=next;
 $("#connectionStatusText").textContent=next.toUpperCase();
 $("#connectionHint").textContent=next==="connected"?"Preview state only":next==="connecting"?"Preparing demo state":next==="disconnecting"?"Closing preview state":"Tunnel is not active";
-$("#connectButtonLabel").textContent=next==="connected"?"DISCONNECT":next==="connecting"?"CONNECTING...":next==="disconnecting"?"DISCONNECTING...":"CONNECT";
+$("#connectButtonLabel").textContent=next==="connected"?"ОТКЛЮЧИТЬСЯ":next==="connecting"?"ПОДКЛЮЧАЕМ...":next==="disconnecting"?"ОТКЛЮЧАЕМ...":"ПОДКЛЮЧИТЬСЯ";
 $("#connectIcon").innerHTML=next==="connecting"||next==="disconnecting"?'<span class="loading-ring"></span>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6.3 5.7a8.2 8.2 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 button.classList.toggle("connected",next==="connected");
 button.classList.toggle("connecting",next==="connecting"||next==="disconnecting");
 button.setAttribute("aria-pressed",String(next==="connected"));
 button.disabled=next==="connecting"||next==="disconnecting";
 $("#connectionNote").textContent=next==="connected"?"Demo state is active. No system VPN tunnel is running.":next==="connecting"?"Updating the interface preview...":next==="disconnecting"?"Closing the interface preview...":"Start a private route through the selected location.";
-$("#sentinelMessage").textContent=next==="connected"?"Demo state active. Sentinel standing by.":next==="connecting"?"Checking route parameters...":next==="disconnecting"?"Closing session...":"Standing by. Route is clear.";
-document.body.classList.toggle("network-active",next==="connected");$("#sentinelScene").classList.toggle("sentinel-connected",next==="connected");if(next==="connected")startTrain();else stopTrain();
+$("#sentinelMessage").textContent=next==="connected"?"Защищённый маршрут активен.":next==="connecting"?"Готовим защищённый маршрут...":next==="disconnecting"?"Завершаем сессию...":"Твой зимний маршрут ждёт тебя.";
+document.body.classList.toggle("network-active",next==="connected");$("#sentinelScene").classList.toggle("sentinel-connected",next==="connected");$("#sceneReadyText").textContent=next==="connected"?"ЗАЩИЩЁННОЕ СОЕДИНЕНИЕ АКТИВНО":next==="connecting"?"УСТАНАВЛИВАЕМ СОЕДИНЕНИЕ":next==="disconnecting"?"ОТКЛЮЧАЕМ СОЕДИНЕНИЕ":"ГОТОВ К ПОДКЛЮЧЕНИЮ";$("#sceneReady").classList.toggle("is-connected",next==="connected");if(next==="connected")startTrain();else stopTrain();
 if(next==="connecting"){
  toast("Preview only — no VPN tunnel is being created.");
  state.connectTimer=setTimeout(()=>{
@@ -54,44 +54,41 @@ if(next==="connecting"){
  $("#sessionCaption").textContent="No active session";
 }
 }
-let trainFrame=0,trainEpoch=0,trainLastFrame=0,trainSize={width:0,height:0},trainLayer=9;
+let trainFrame=0,trainEpoch=0,trainLastFrame=0,trainGeometry={cx:0,cy:0,rx:0,ry:0},trainLayer=9;
+function measureTrain(){
+ const stage=$("#globeStage"),base=$("#pedestalWrap");
+ if(!stage||!base)return;
+ const s=stage.getBoundingClientRect(),p=base.getBoundingClientRect();
+ trainGeometry={cx:p.left-s.left+p.width*.5,cy:p.top-s.top+p.height*.70,rx:p.width*.425,ry:p.height*.115};
+}
+function placeTrain(angle){
+ const train=$("#trainSprite");if(!train)return;
+ const g=trainGeometry,sn=Math.sin(angle),cs=Math.cos(angle);
+ const x=g.cx+g.rx*cs,y=g.cy+g.ry*sn;
+ const dx=-g.rx*sn,dy=g.ry*cs;
+ const rotation=Math.atan2(dy,dx)*180/Math.PI;
+ const scale=.86+.11*((sn+1)/2);
+ const layer=sn>0?9:3;
+ train.style.left=x+"px";train.style.top=y+"px";
+ train.style.transform="translate(-50%,-50%) rotate("+rotation.toFixed(1)+"deg) scale("+scale.toFixed(2)+")";
+ if(layer!==trainLayer){train.style.zIndex=String(layer);trainLayer=layer}
+}
 function trainTick(now){
  if(state.connection!=="connected"||state.settings.reducedMotion||document.hidden){trainFrame=0;return}
  if(now-trainLastFrame<33){trainFrame=requestAnimationFrame(trainTick);return}
  trainLastFrame=now;
- const angle=(now-trainEpoch)*.00032;
- const rx=42.6,ry=7.4,cx=50,cy=77;
- const sn=Math.sin(angle),cs=Math.cos(angle);
- const dx=rx/100*trainSize.width*cs;
- const dy=ry/100*trainSize.height*sn;
- const tangent=Math.atan2(ry*cs,-rx*sn)*180/Math.PI;
- const rotate=Math.max(-28,Math.min(28,tangent));
- const scale=.76+.18*((sn+1)/2);
- const train=$("#trainSprite");
- if(train){
-  train.style.transform="translate(-50%,-50%) translate3d("+dx.toFixed(1)+"px,"+dy.toFixed(1)+"px,0) rotate("+rotate.toFixed(1)+"deg) scale("+scale.toFixed(2)+")";
-  const layer=sn>0?9:3;
-  if(layer!==trainLayer){train.style.zIndex=String(layer);trainLayer=layer}
- }
+ const angle=(now-trainEpoch)*.00031+2.65;
+ placeTrain(angle);
  trainFrame=requestAnimationFrame(trainTick);
 }
 function startTrain(){
  if(trainFrame||state.settings.reducedMotion||document.hidden)return;
- const stage=$("#globeStage");
- const rect=stage.getBoundingClientRect();
- trainSize={width:rect.width,height:rect.height};
- trainEpoch=performance.now();
- trainLastFrame=0;
- trainLayer=9;
+ measureTrain();trainEpoch=performance.now();trainLastFrame=0;trainLayer=9;
  trainFrame=requestAnimationFrame(trainTick);
 }
 function stopTrain(){
- if(trainFrame)cancelAnimationFrame(trainFrame);
- trainFrame=0;
- trainLastFrame=0;
- trainLayer=9;
- const train=$("#trainSprite");
- if(train){train.style.transform="translate(-50%,-50%) translate3d("+(-32/100*trainSize.width||0)+"px,"+(4/100*trainSize.height||0)+"px,0) scale(.78)";train.style.zIndex="9"}
+ if(trainFrame)cancelAnimationFrame(trainFrame);trainFrame=0;trainLastFrame=0;trainLayer=9;
+ measureTrain();placeTrain(2.65);
 }
 function updateDuration(){if(!state.started)return;const s=Math.floor((Date.now()-state.started)/1000);$("#sessionDuration").textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,"0")).join(":")}
 function renderServers(){const query=$("#serverSearch").value.trim().toLowerCase(),sort=$("#serverSort").value;let list=servers.filter(s=>(s.country+" "+s.city+" "+s.code).toLowerCase().includes(query)&&(state.filter==="all"||state.filter==="favorites"&&state.favorites.has(s.id)||s.region===state.filter));if(sort==="ping")list.sort((a,b)=>a.ping-b.ping);if(sort==="country")list.sort((a,b)=>a.country.localeCompare(b.country));if(sort==="recommended")list.sort((a,b)=>(b.recommended?1:0)-(a.recommended?1:0));$("#serverList").innerHTML=list.length?list.map(s=>'<article class="server-row '+(s.id===state.selectedServer?"selected":"")+'" data-server="'+s.id+'"><span class="server-flag">'+s.flag+'</span><span class="server-main"><b>'+s.country+' · '+s.city+'</b><small>'+s.code+' · WireGuard · sample location</small></span><span class="server-meta"><b>'+s.ping+' ms</b><small>'+s.load+'% load</small></span><button class="favorite '+(state.favorites.has(s.id)?"active":"")+'" data-favorite="'+s.id+'" aria-label="Toggle favorite">'+(state.favorites.has(s.id)?"★":"☆")+'</button></article>').join(""):'<div class="section-panel">No matching locations. Try another search or filter.</div>'}
@@ -154,9 +151,9 @@ function start(){if(!frame&&!state.settings.reducedMotion)frame=requestAnimation
 function stop(){if(frame)cancelAnimationFrame(frame);frame=0}
 resize();start();return{start,stop,resize};
 }
-const snow=createSnow($("#globalSnow"),window.innerWidth<760?40:76);
+const snow=createSnow($("#globalSnow"),window.innerWidth<760?48:86);
 $$("[data-nav]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();navigate(button.dataset.nav)}));
-$("#connectButton").addEventListener("click",toggleConnection);$("#openServers").addEventListener("click",()=>navigate("servers"));$("#notificationsButton").addEventListener("click",()=>showDialog("No new notifications","Connection and account notifications will appear here when the service is connected.","NOTIFICATIONS"));
+$("#connectButton").addEventListener("click",toggleConnection);$("#quickPowerButton").addEventListener("click",()=>{toggleConnection();$("#connectButton").scrollIntoView({behavior:"smooth",block:"center"})});$("#openServers").addEventListener("click",()=>navigate("servers"));$("#notificationsButton").addEventListener("click",()=>showDialog("No new notifications","Connection and account notifications will appear here when the service is connected.","NOTIFICATIONS"));
 $("#serverSearch").addEventListener("input",renderServers);$("#serverSort").addEventListener("change",renderServers);$("#serverFilters").addEventListener("click",event=>{const b=event.target.closest("[data-filter]");if(!b)return;state.filter=b.dataset.filter;$$("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderServers()});
 $("#serverList").addEventListener("click",event=>{const favorite=event.target.closest("[data-favorite]");if(favorite){event.stopPropagation();const id=favorite.dataset.favorite;state.favorites.has(id)?state.favorites.delete(id):state.favorites.add(id);persist();renderServers();return}const row=event.target.closest("[data-server]");if(!row)return;state.selectedServer=row.dataset.server;persist();updateServer();renderServers();renderPing();navigate("dashboard");toast("Location selected in the preview interface.")});
 $("#pingResults").addEventListener("click",event=>{const row=event.target.closest("[data-ping-server]");if(!row)return;state.selectedServer=row.dataset.pingServer;persist();updateServer();renderPing();toast("Route selected. Latency values remain sample data.")});
@@ -166,7 +163,7 @@ $$("[data-billing]").forEach(button=>button.addEventListener("click",()=>{const 
 $$("[data-plan]").forEach(button=>button.addEventListener("click",()=>showDialog("Subscription is not active yet","Payment processing and plan management will be connected after the account backend is ready.","SUBSCRIPTION")));
 $("#signInButton").addEventListener("click",()=>showDialog("Sign-in is coming soon","Authentication is not connected in this preview.","ACCOUNT"));$("#createAccountButton").addEventListener("click",()=>showDialog("Create an account","Account creation will be enabled once authentication and secure account storage are connected.","ACCOUNT"));
 $$("[data-setting]").forEach(button=>button.addEventListener("click",()=>toggleSetting(button)));$("#preferredServerButton").addEventListener("click",()=>navigate("servers"));$("#viewLogsButton").addEventListener("click",()=>showDialog("Local preview log","No real VPN diagnostics are collected. This preview only tracks local interface interactions.","DIAGNOSTICS"));$("#troubleshootingButton").addEventListener("click",()=>showDialog("Connection troubleshooting","The web preview does not create an operating-system VPN tunnel. A native client and server API are required for live diagnostics.","HELP"));
-document.addEventListener("visibilitychange",()=>{if(document.hidden){snow.stop();if(trainFrame){cancelAnimationFrame(trainFrame);trainFrame=0}}else{snow.start();if(state.connection==="connected")startTrain()}});window.addEventListener("resize",()=>snow.resize(),{passive:true});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){snow.stop();if(trainFrame){cancelAnimationFrame(trainFrame);trainFrame=0}}else{snow.start();if(state.connection==="connected")startTrain()}});window.addEventListener("resize",()=>{snow.resize();if(state.connection==="connected"){measureTrain();placeTrain(2.65)}} ,{passive:true});
 loadState();loadSettings();updateServer();renderServers();renderPing();stopTrain();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(console.warn));
 })();
