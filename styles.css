@@ -188,3 +188,6 @@
 }
 @media(max-width:390px){.globe-composition{height:535px}.globe-pedestal{top:55%;height:18%}.globe-connect-button{top:88%;min-height:44px}}
 @media(prefers-reduced-motion:reduce){.bulbs circle,.globe-snow i,.pedestal-lights i{animation:none!important}}
+
+/* Train stays on the rail using transform-only updates (no per-frame layout). */
+.miniature-train{left:50%;top:77%;transform:translate(-50%,-50%) translate3d(-32px,30px,0) scale(.78);will-change:transform;transition:none}
