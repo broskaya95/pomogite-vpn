@@ -33,7 +33,7 @@ button.setAttribute("aria-pressed",String(next==="connected"));
 button.disabled=next==="connecting"||next==="disconnecting";
 $("#connectionNote").textContent=next==="connected"?"Demo state is active. No system VPN tunnel is running.":next==="connecting"?"Updating the interface preview...":next==="disconnecting"?"Closing the interface preview...":"Start a private route through the selected location.";
 $("#sentinelMessage").textContent=next==="connected"?"Demo state active. Sentinel standing by.":next==="connecting"?"Checking route parameters...":next==="disconnecting"?"Closing session...":"Standing by. Route is clear.";
-document.body.classList.toggle("network-active",next==="connected");$("#sentinelScene").classList.toggle("sentinel-connected",next==="connected");
+document.body.classList.toggle("network-active",next==="connected");$("#sentinelScene").classList.toggle("sentinel-connected",next==="connected");if(next==="connected")startTrain();else stopTrain();
 if(next==="connecting"){
  toast("Preview only — no VPN tunnel is being created.");
  state.connectTimer=setTimeout(()=>{
@@ -54,12 +54,23 @@ if(next==="connecting"){
  $("#sessionCaption").textContent="No active session";
 }
 }
+let trainFrame=0,trainEpoch=0;
+function trainTick(now){
+ if(state.connection!=="connected"||state.settings.reducedMotion){trainFrame=0;return}
+ const angle=(now-trainEpoch)*.00019,rx=42,ry=8.5,cx=50,cy=84,sn=Math.sin(angle),cs=Math.cos(angle);
+ const x=cx+rx*cs,y=cy+ry*sn,tangent=Math.atan2(ry*cs,-rx*sn)*180/Math.PI,rotate=Math.max(-27,Math.min(27,tangent)),scale=.68+.25*((sn+1)/2);
+ const train=$("#trainSprite");
+ if(train){train.style.left=x+"%";train.style.top=y+"%";train.style.transform="translate(-50%,-50%) rotate("+rotate+"deg) scale("+scale+")";train.style.zIndex=sn>0?"8":"1";train.style.opacity="1"}
+ trainFrame=requestAnimationFrame(trainTick);
+}
+function startTrain(){if(trainFrame||state.settings.reducedMotion)return;trainEpoch=performance.now();trainFrame=requestAnimationFrame(trainTick)}
+function stopTrain(){if(trainFrame)cancelAnimationFrame(trainFrame);trainFrame=0;const train=$("#trainSprite");if(train){train.style.left="18%";train.style.top="86%";train.style.transform="translate(-50%,-50%) scale(.78)";train.style.zIndex="8"}}
 function updateDuration(){if(!state.started)return;const s=Math.floor((Date.now()-state.started)/1000);$("#sessionDuration").textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,"0")).join(":")}
 function renderServers(){const query=$("#serverSearch").value.trim().toLowerCase(),sort=$("#serverSort").value;let list=servers.filter(s=>(s.country+" "+s.city+" "+s.code).toLowerCase().includes(query)&&(state.filter==="all"||state.filter==="favorites"&&state.favorites.has(s.id)||s.region===state.filter));if(sort==="ping")list.sort((a,b)=>a.ping-b.ping);if(sort==="country")list.sort((a,b)=>a.country.localeCompare(b.country));if(sort==="recommended")list.sort((a,b)=>(b.recommended?1:0)-(a.recommended?1:0));$("#serverList").innerHTML=list.length?list.map(s=>'<article class="server-row '+(s.id===state.selectedServer?"selected":"")+'" data-server="'+s.id+'"><span class="server-flag">'+s.flag+'</span><span class="server-main"><b>'+s.country+' · '+s.city+'</b><small>'+s.code+' · WireGuard · sample location</small></span><span class="server-meta"><b>'+s.ping+' ms</b><small>'+s.load+'% load</small></span><button class="favorite '+(state.favorites.has(s.id)?"active":"")+'" data-favorite="'+s.id+'" aria-label="Toggle favorite">'+(state.favorites.has(s.id)?"★":"☆")+'</button></article>').join(""):'<div class="section-panel">No matching locations. Try another search or filter.</div>'}
 function renderPing(){$("#pingResults").innerHTML=[...servers].sort((a,b)=>a.ping-b.ping).map(s=>'<button class="ping-result-row '+(s.id===state.selectedServer?"selected":"")+'" data-ping-server="'+s.id+'"><span class="server-flag">'+s.flag+'</span><span class="server-main"><b>'+s.city+'</b><small>'+s.country+' · sample measurement</small></span><b>'+s.ping+' ms</b></button>').join("")}
 function runPing(){if(state.pingRunning)return;state.pingRunning=true;const button=$("#runPingButton"),progress=$("#pingProgress"),bar=progress.querySelector("span");button.disabled=true;button.textContent="Testing routes...";progress.classList.add("active");bar.style.transition="none";bar.style.width="0";requestAnimationFrame(()=>{bar.style.transition="width 1.8s ease";bar.style.width="100%"});$("#pingTitle").textContent="Measuring sample routes...";$("#pingDescription").textContent="Visual simulation only. No live network probes are sent.";clearTimeout(state.pingTimer);state.pingTimer=setTimeout(()=>{const s=current();$("#pingResult").textContent=s.ping;$("#pingTitle").textContent="Route comparison ready.";$("#pingDescription").textContent="These are sample values. Connect a backend to run real diagnostics.";button.disabled=false;button.textContent="Run again";progress.classList.remove("active");state.pingRunning=false},1850)}
 function loadSettings(){for(const b of $("[data-setting]"))b.setAttribute("aria-checked",String(!!state.settings[b.dataset.setting]));document.body.classList.toggle("reduce-effects",state.settings.reducedMotion);if(state.settings.reducedMotion)snow.stop()}
-function toggleSetting(button){const key=button.dataset.setting;state.settings[key]=!state.settings[key];button.setAttribute("aria-checked",String(state.settings[key]));try{localStorage.setItem("pomogite-settings",JSON.stringify(state.settings))}catch(e){console.warn("Settings could not be saved",e)}document.body.classList.toggle("reduce-effects",state.settings.reducedMotion);if(key==="reducedMotion"){if(state.settings.reducedMotion)snow.stop();else snow.start()}toast("Preference saved on this device.")}
+function toggleSetting(button){const key=button.dataset.setting;state.settings[key]=!state.settings[key];button.setAttribute("aria-checked",String(state.settings[key]));try{localStorage.setItem("pomogite-settings",JSON.stringify(state.settings))}catch(e){console.warn("Settings could not be saved",e)}document.body.classList.toggle("reduce-effects",state.settings.reducedMotion);if(key==="reducedMotion"){if(state.settings.reducedMotion){snow.stop();stopTrain()}else{snow.start();if(state.connection==="connected")startTrain()}}toast("Preference saved on this device.")}
 function createSnow(canvas,count){
 const ctx=canvas.getContext("2d",{alpha:true,desynchronized:true});
 let flakes=[],width=1,height=1,frame=0,last=0;
@@ -128,6 +139,6 @@ $$("[data-plan]").forEach(button=>button.addEventListener("click",()=>showDialog
 $("#signInButton").addEventListener("click",()=>showDialog("Sign-in is coming soon","Authentication is not connected in this preview.","ACCOUNT"));$("#createAccountButton").addEventListener("click",()=>showDialog("Create an account","Account creation will be enabled once authentication and secure account storage are connected.","ACCOUNT"));
 $$("[data-setting]").forEach(button=>button.addEventListener("click",()=>toggleSetting(button)));$("#preferredServerButton").addEventListener("click",()=>navigate("servers"));$("#viewLogsButton").addEventListener("click",()=>showDialog("Local preview log","No real VPN diagnostics are collected. This preview only tracks local interface interactions.","DIAGNOSTICS"));$("#troubleshootingButton").addEventListener("click",()=>showDialog("Connection troubleshooting","The web preview does not create an operating-system VPN tunnel. A native client and server API are required for live diagnostics.","HELP"));
 document.addEventListener("visibilitychange",()=>{if(document.hidden)snow.stop();else snow.start()});window.addEventListener("resize",()=>snow.resize(),{passive:true});
-loadState();loadSettings();updateServer();renderServers();renderPing();
+loadState();loadSettings();updateServer();renderServers();renderPing();stopTrain();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(console.warn));
 })();

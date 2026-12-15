@@ -4,10 +4,12 @@ Responsive Progressive Web App for a private VPN service.
 
 ## Frontend
 
-The current design is a restrained, professional cyber-winter interface: graphite and deep-navy surfaces, cold cyan accents, a low-overhead, sprite-based snowfall system, compact data cards, and **Northbyte**, a compact autonomous polar network relay built as an inline SVG. The mascot is part of the UI code, not a flattened screenshot or external image.
+The Dashboard follows the original premium cyber-winter design brief. It is centred on a photorealistic glass snow globe: a round glass shell, a miniature snow-covered Christmas village, a decorated fir tree, a glowing crystalline snowflake, and a reflective metal pedestal. The primary CONNECT / DISCONNECT control is integrated into the pedestal's front panel.
 
-Screens:
-- Overview — connection controls, Northbyte mascot, selected route, route health and sample traffic metrics.
+A detailed red-and-gold Christmas steam train travels around an oval metal track when the connection preview is active. The top LED garland and lightweight snowfall respond to the connection state. The original rendered globe and train are stored as WebP assets rather than being approximated with geometric SVG drawings.
+
+Screens retained:
+- Dashboard — photorealistic globe, integrated connection control, animated train, seasonal lights and snowfall.
 - Locations — search, region filters, sorting and favorites.
 - Traffic — sample IP, bandwidth, usage and packet-loss metrics.
 - Diagnostics — simulated latency comparison.
@@ -30,5 +32,3 @@ Open http://localhost:8080
 ## Cloudflare Pages
 
 Connect the GitHub repository, leave the build command empty, set the build output directory to the repository root, and deploy branch main.
-
-The service worker uses a versioned cache for offline access to the application shell.
