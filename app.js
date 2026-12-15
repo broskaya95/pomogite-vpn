@@ -4,9 +4,12 @@ const connectBtn = document.getElementById("connectBtn");
 const globe = document.getElementById("globe");
 const globeRender = document.getElementById("globeRender");
 const trainSprite = document.getElementById("trainSprite");
+const trainOrbit = document.getElementById("trainOrbit");
 const statusText = document.getElementById("statusText");
 let toastTimer;
 let festiveMode = false;
+let trainFrame = 0;
+let trainStartedAt = 0;
 
 function notify(message) {
   toast.textContent = message;
@@ -43,6 +46,38 @@ async function loadArtwork() {
   }
 }
 loadArtwork();
+
+
+function stopTrainOrbit() {
+  if (trainFrame) cancelAnimationFrame(trainFrame);
+  trainFrame = 0;
+  trainStartedAt = 0;
+}
+function startTrainOrbit() {
+  stopTrainOrbit();
+  if (!trainSprite || !trainOrbit || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  trainFrame = requestAnimationFrame(animateTrainOrbit);
+}
+function animateTrainOrbit(now) {
+  if (!festiveMode || !trainSprite || !trainOrbit) { stopTrainOrbit(); return; }
+  if (!trainStartedAt) trainStartedAt = now;
+  const rect = trainOrbit.getBoundingClientRect();
+  const angle = -Math.PI / 2 + ((now - trainStartedAt) / 18000) * Math.PI * 2;
+  const rx = rect.width * 0.435;
+  const ry = rect.height * 0.355;
+  const x = rect.width / 2 + Math.cos(angle) * rx;
+  const y = rect.height / 2 + Math.sin(angle) * ry;
+  const tangentX = -Math.sin(angle) * rx;
+  const tangentY = Math.cos(angle) * ry;
+  const rotation = Math.atan2(tangentY, tangentX) * 180 / Math.PI;
+  const depth = (Math.sin(angle) + 1) / 2;
+  const scale = 0.72 + depth * 0.28;
+  trainSprite.style.left = `${x}px`;
+  trainSprite.style.top = `${y}px`;
+  trainSprite.style.zIndex = depth > 0.48 ? "8" : "4";
+  trainSprite.style.transform = `translate(-50%,-50%) rotate(${rotation}deg) scale(${scale})`;
+  trainFrame = requestAnimationFrame(animateTrainOrbit);
+}
 
 // A natural snowfall made from depth-layered particles, not emoji glyphs.
 (function startWinterCanvas() {
@@ -130,6 +165,7 @@ connectBtn.addEventListener("click", () => {
   globe.classList.toggle("is-awake", festiveMode);
   connectBtn.setAttribute("aria-pressed", String(festiveMode));
   if (statusText) statusText.textContent = festiveMode ? "ЗИМНИЙ ЭКСПРЕСС В ПУТИ" : "ГОТОВ К ПОДКЛЮЧЕНИЮ";
+  if (festiveMode) startTrainOrbit(); else stopTrainOrbit();
   if (!festiveMode) notify("Новогодняя анимация остановлена. Настоящее VPN-подключение добавим после настройки WireGuard.");
 });
 
