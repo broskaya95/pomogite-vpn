@@ -50,7 +50,7 @@ async function initThreeGlobe(){
   const sphereGeo=new THREE.SphereGeometry(1.48,96,72);
   const glass=new THREE.MeshPhysicalMaterial({color:0xe9e5ff,metalness:0,roughness:.035,transmission:.94,thickness:.22,ior:1.32,clearcoat:1,clearcoatRoughness:.035,transparent:true,opacity:.32,side:THREE.FrontSide});
   const globe=new THREE.Mesh(sphereGeo,glass);world.add(globe);
-  const inner=new THREE.Mesh(new THREE.SphereGeometry(1.445,64,48),new THREE.MeshPhysicalMaterial({color:0x34304a,roughness:.82,metalness:.05}));inner.scale.set(1,1,1);world.add(inner);
+  // Keep the sphere interior open so the 3D diorama remains visible through the glass.
   const ground=new THREE.Mesh(new THREE.SphereGeometry(1.43,64,32,0,Math.PI*2,Math.PI*.56,Math.PI*.43),new THREE.MeshStandardMaterial({color:0xe4e9f4,roughness:.94}));ground.position.y=-.06;ground.rotation.x=Math.PI;world.add(ground);
   const ridgeMat=new THREE.MeshStandardMaterial({color:0x69728d,roughness:.9});
   for(let n=0;n<5;n++){const m=new THREE.Mesh(new THREE.ConeGeometry(.48+Math.random()*.35,.8+Math.random()*.7,5),ridgeMat);m.position.set(-1.1+n*.55,-.15,-.72-Math.random()*.1);m.rotation.y=n*.7;world.add(m)}
