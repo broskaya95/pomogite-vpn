@@ -270,8 +270,7 @@ body{
 .globe-art{
   left:50%;top:0;
   width:min(100%,390px);
-  height:min(88vw,390px);
-  max-height:390px;
+  height:auto;
   aspect-ratio:1/1;
   object-fit:cover;
   object-position:50% 50%;
@@ -309,7 +308,7 @@ body{
 @keyframes ice-glimmer{0%{opacity:.68;filter:brightness(.88)}100%{opacity:1;filter:brightness(1.24)}}
 @media(max-width:390px){
   .hero-scene{height:clamp(410px,112vw,455px)}
-  .globe-art{width:min(100%,350px);height:min(92vw,350px)}
+  .globe-art{width:min(100%,350px);height:auto;aspect-ratio:1/1}
   .hero-snowflake{top:50%;width:clamp(92px,28vw,112px)}
   .pedestal{top:67%;width:80%;height:24%}
   .rail-layer{top:72%;height:24%;left:-10%;width:120%}
