@@ -6,7 +6,7 @@ html{scroll-behavior:smooth}
 body{
   margin:0;min-height:100vh;min-height:100svh;overflow-x:hidden;color:#f4f8ff;
   font-family:'Space Grotesk',system-ui,sans-serif;
-  background:radial-gradient(ellipse at 50% 22%,#111827 0,#05070d 44%,#010204 100%);
+  background:#030408;
 }
 .ambient{position:fixed;z-index:0;width:280px;height:280px;filter:blur(100px);opacity:.2;pointer-events:none}
 .ambient-a{background:#286aff;top:15%;left:-150px}
