@@ -1,31 +1,60 @@
 # POMOGITE VPN
 
-A dark, winter-themed Progressive Web App prototype for a personal VPN service.
+Premium cyber-winter VPN interface built as a responsive Progressive Web App.
 
-## Current status
+## Product status
 
-This repository contains the PWA interface and offline app shell. It is **not yet a working VPN client**: a website cannot create or enable an OS-level VPN tunnel on iOS or Windows by itself.
+The repository contains a complete frontend preview with a shared dark visual system and the following screens:
 
-The first MVP connection flow will use a per-device WireGuard configuration imported into the official WireGuard app. Each device must have its own peer keys and profile. Never commit private keys or real VPN configuration files to this repository.
+- Dashboard — animated snow globe, pedestal connection control, snowfall, LED garland and miniature train.
+- Servers — searchable sample locations, region filters, sorting and favorites.
+- Statistics — clearly marked illustrative IP, speed, traffic, duration, ping and packet-loss values.
+- Ping test — simulated route comparison; no live probes are sent.
+- Subscription — Free and Premium plan presentation with monthly/yearly pricing placeholders.
+- Profile — guest account overview, subscription summary and security placeholders.
+- Settings — local app preferences and clearly disabled native/backend-dependent controls.
+
+All interface copy is in English. The app is mobile-first and supports desktop, tablet and phone layouts.
+
+## Important: VPN is not connected yet
+
+The CONNECT / DISCONNECT control currently simulates the interface state and activates the winter animations. It does **not** create an operating-system VPN tunnel.
+
+The server directory, ping results, statistics, account information and subscription prices are sample data. They are labelled as preview/demo content and must not be presented as live network measurements or confirmed server availability.
+
+A production VPN requires a backend and a native connection handoff:
+- Provision and configure the VPS infrastructure.
+- Install and manage WireGuard on each server.
+- Create a secure API for authentication, server selection and client configuration.
+- Generate separate peer keys and profiles for each device.
+- Deliver client profiles securely; never commit private keys or real WireGuard configurations to this repository.
+- For a true in-app iOS VPN toggle, build a native app with the Network Extension capability. A PWA alone cannot enable an OS-level VPN tunnel.
 
 ## Run locally
 
-Serve the repository root over HTTP, for example:
+Serve the repository root over HTTP:
 
-```bash
+\`\`\`
 python -m http.server 8080
-```
+\`\`\`
 
-Open http://localhost:8080.
+Open \`http://localhost:8080\`.
 
 ## Deploy
 
-The repository is static and can be deployed with GitHub Pages or Cloudflare Pages using the repository root as the build output directory. No build command is required.
+This is a static PWA. For Cloudflare Pages:
+- Connect the GitHub repository.
+- Build command: leave empty.
+- Build output directory: \`/\` (repository root).
+- Deploy the \`main\` branch.
 
-## Next steps
+The service worker caches the application shell and the local snow-globe/train artwork for offline interface use.
 
-1. Deploy the PWA over HTTPS.
-2. Provision the Frankfurt VPS.
-3. Install and configure WireGuard on the server.
-4. Generate separate client profiles for each device.
-5. Add secure profile delivery and a native connection handoff. A full in-app VPN toggle on iOS requires a native Network Extension app.
+## Source structure
+
+- \`index.html\` — semantic app shell and all view markup.
+- \`styles.css\` — design tokens, responsive layout, visual system and animations.
+- \`app.js\` — navigation, demo state, server directory, sample diagnostics, local settings and canvas effects.
+- \`manifest.webmanifest\` — PWA identity and install metadata.
+- \`sw.js\` — versioned offline cache.
+- \`assets/\` — app icon and local visual assets.
