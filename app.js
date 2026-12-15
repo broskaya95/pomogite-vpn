@@ -1,191 +1,29 @@
-const toast = document.getElementById("toast");
-const ctaWrap = document.getElementById("ctaWrap");
-const connectBtn = document.getElementById("connectBtn");
-const globe = document.getElementById("globe");
-const globeRender = document.getElementById("globeRender");
-const trainSprite = document.getElementById("trainSprite");
-const trainOrbit = document.getElementById("trainOrbit");
-const statusText = document.getElementById("statusText");
-let toastTimer;
-let festiveMode = false;
-let trainFrame = 0;
-let trainStartedAt = 0;
-
-function notify(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 3800);
-}
-
-async function loadChunkedImage(folder, count, mime = "image/webp") {
-  const chunks = await Promise.all(
-    Array.from({ length: count }, (_, index) =>
-      fetch(`./assets/${folder}/part-${String(index + 1).padStart(2, "0")}.b64`)
-        .then(response => {
-          if (!response.ok) throw new Error(`Asset ${folder}/part-${index + 1} failed: ${response.status}`);
-          return response.text();
-        })
-    )
-  );
-  return `data:${mime};base64,${chunks.join("")}`;
-}
-
-async function loadArtwork() {
-  try {
-    const src = await loadChunkedImage("globe-data", 6);
-    globeRender.src = src;
-  } catch (error) {
-    console.error("Globe artwork could not be loaded:", error);
-  }
-  try {
-    const src = await loadChunkedImage("train-data", 4);
-    trainSprite.src = src;
-  } catch (error) {
-    console.error("Train artwork could not be loaded:", error);
-  }
-}
+const toast=document.getElementById("toast");
+const heroScene=document.getElementById("heroScene");
+const statusPill=document.getElementById("statusPill");
+const statusText=document.getElementById("statusText");
+const connectBtn=document.getElementById("connectBtn");
+const connectLabel=document.getElementById("connectLabel");
+const headerPowerBtn=document.getElementById("headerPowerBtn");
+const trainSprite=document.getElementById("trainSprite");
+const globeRender=document.getElementById("globeRender");
+const settingsBtn=document.getElementById("settingsBtn");
+let demoActive=false,trainFrame=0,trainStart=0,toastTimer=0;
+function notify(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),3600)}
+async function loadAsset(folder,count){const chunks=await Promise.all(Array.from({length:count},(_,index)=>fetch(`./assets/${folder}/part-${String(index+1).padStart(2,"0")}.b64`,{cache:"force-cache"}).then(response=>{if(!response.ok)throw new Error(`Не удалось загрузить ${folder}, часть ${index+1}`);return response.text()})));return `data:image/webp;base64,${chunks.join("")}`}
+async function loadArtwork(){try{globeRender.src=await loadAsset("globe-data",6)}catch(error){console.error(error);notify("Не удалось загрузить снежный шар.")}try{trainSprite.src=await loadAsset("train-data",4)}catch(error){console.error(error);notify("Не удалось загрузить поезд.")}}
 loadArtwork();
+function stopTrain(){if(trainFrame)cancelAnimationFrame(trainFrame);trainFrame=0;trainStart=0;trainSprite.style.left="8%";trainSprite.style.top="83%";trainSprite.style.transform="translate(-50%,-50%)";trainSprite.style.zIndex="2"}
+function startTrain(){stopTrain();if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;trainFrame=requestAnimationFrame(animateTrain)}
+function animateTrain(now){if(!demoActive){stopTrain();return}if(!trainStart)trainStart=now;const stage=heroScene.getBoundingClientRect();const rail=document.querySelector(".rail-back").getBoundingClientRect();const rx=rail.width*190/420,ry=rail.height*43/110;const angle=-Math.PI/2+((now-trainStart)/19000)*Math.PI*2;const cx=rail.left-stage.left+rail.width/2,cy=rail.top-stage.top+rail.height/2;const x=cx+Math.cos(angle)*rx,y=cy+Math.sin(angle)*ry;const dx=-Math.sin(angle)*rx,dy=Math.cos(angle)*ry;const rotation=Math.atan2(dy,dx)*180/Math.PI;const depth=(Math.sin(angle)+1)/2;const scale=.72+depth*.28;trainSprite.style.left=`${x}px`;trainSprite.style.top=`${y}px`;trainSprite.style.zIndex=depth>.5?"6":"1";trainSprite.style.transform=`translate(-50%,-50%) rotate(${rotation}deg) scale(${scale})`;trainFrame=requestAnimationFrame(animateTrain)}
+function setDemoMode(active){demoActive=active;heroScene.classList.toggle("is-active",active);statusPill.classList.toggle("demo",active);connectBtn.classList.toggle("is-on",active);headerPowerBtn.classList.toggle("is-on",active);connectBtn.setAttribute("aria-pressed",String(active));headerPowerBtn.setAttribute("aria-label",active?"Отключить праздничный режим":"Включить праздничный режим");connectLabel.textContent=active?"ОТКЛЮЧИТЬСЯ":"ПОДКЛЮЧИТЬСЯ";statusText.textContent=active?"ЗИМНИЙ ЭКСПРЕСС В ПУТИ":"ГОТОВ К ПОДКЛЮЧЕНИЮ";if(active)startTrain();else stopTrain()}
+connectBtn.addEventListener("click",()=>setDemoMode(!demoActive));headerPowerBtn.addEventListener("click",()=>setDemoMode(!demoActive));settingsBtn.addEventListener("click",()=>notify("Настройки сервера и WireGuard-профиля добавим на следующем этапе."));
 
+/* Multi-depth snowfall with delicate six-armed ice crystals and a slow blizzard drift. */
+(function startSnowfall(){const canvas=document.getElementById("winterCanvas"),ctx=canvas?.getContext("2d",{alpha:true});if(!canvas||!ctx)return;const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;const rnd=(a,b)=>a+Math.random()*(b-a);let w=0,h=0,flakes=[],tick=0,raf=0;function seed(){const n=Math.max(50,Math.min(92,Math.round(w*h/7200)));flakes=Array.from({length:n},()=>({x:rnd(0,w),y:rnd(-h,h),size:rnd(1.6,6.2),speed:rnd(.42,1.65),drift:rnd(-.28,.28),phase:rnd(0,Math.PI*2),rotation:rnd(0,Math.PI*2),spin:rnd(-.006,.006),alpha:rnd(.24,.85),depth:Math.random(),crystal:Math.random()>.53}))}
+function resize(){const dpr=Math.min(devicePixelRatio||1,1.7);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);seed()}
+function crystal(x,y,r,rot,alpha,blur){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.globalAlpha=alpha;ctx.strokeStyle="rgba(244,239,255,.94)";ctx.lineWidth=Math.max(.65,r*.14);ctx.lineCap="round";ctx.lineJoin="round";ctx.shadowColor="#e8b9ff";ctx.shadowBlur=blur;for(let arm=0;arm<6;arm++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,r);const at=r*.57,len=r*.32;ctx.moveTo(0,at);ctx.lineTo(-len*.72,at-len*.72);ctx.moveTo(0,at);ctx.lineTo(len*.72,at-len*.72);ctx.moveTo(0,r*.79);ctx.lineTo(-r*.15,r*.66);ctx.moveTo(0,r*.79);ctx.lineTo(r*.15,r*.66);ctx.stroke()}ctx.restore()}
+function draw(){ctx.clearRect(0,0,w,h);const gust=Math.sin(tick*.0014)*.78+Math.sin(tick*.00053)*.54;for(const p of flakes){p.phase+=.012;p.rotation+=p.spin;p.x+=p.drift+gust*(.28+p.depth*.72)+Math.sin(p.phase)*(p.depth>.7?.72:.34);p.y+=p.speed*(.74+p.depth*.74);if(p.y>h+12){p.y=-10;p.x=rnd(0,w)}if(p.x< -12)p.x=w+10;if(p.x>w+12)p.x=-10;if(p.crystal&&p.size>3.1)crystal(p.x,p.y,p.size,p.rotation,p.alpha,p.depth>.75?9:4);else{ctx.save();ctx.globalAlpha=p.alpha;ctx.fillStyle=p.depth>.72?"#fff":"#e5e9f6";if(p.depth>.72){ctx.shadowColor="#e9c5ff";ctx.shadowBlur=10}ctx.beginPath();ctx.arc(p.x,p.y,p.size*(p.depth>.78?1.12:.72),0,Math.PI*2);ctx.fill();if(p.depth>.72){ctx.globalAlpha=p.alpha*.2;ctx.beginPath();ctx.arc(p.x,p.y,p.size*3.1,0,Math.PI*2);ctx.fill()}ctx.restore()}}if(tick%2===0){ctx.save();ctx.globalAlpha=.12+(Math.sin(tick*.015)+1)*.08;ctx.strokeStyle="#d9c4ff";ctx.lineWidth=1.1;ctx.shadowColor="#e9a5ff";ctx.shadowBlur=12;ctx.beginPath();const gx=gust*24;ctx.moveTo(w*.14+gx,h*.37);ctx.quadraticCurveTo(w*.47+gx*1.4,h*.33,w*.88+gx,h*.24);ctx.stroke();ctx.restore()}tick++;if(!reduced)raf=requestAnimationFrame(draw)}
+addEventListener("resize",resize,{passive:true});resize();draw();document.addEventListener("visibilitychange",()=>{if(document.hidden&&raf)cancelAnimationFrame(raf);else if(!document.hidden&&!reduced)raf=requestAnimationFrame(draw)})})();
 
-function stopTrainOrbit() {
-  if (trainFrame) cancelAnimationFrame(trainFrame);
-  trainFrame = 0;
-  trainStartedAt = 0;
-}
-function startTrainOrbit() {
-  stopTrainOrbit();
-  if (!trainSprite || !trainOrbit || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  trainFrame = requestAnimationFrame(animateTrainOrbit);
-}
-function animateTrainOrbit(now) {
-  if (!festiveMode || !trainSprite || !trainOrbit) { stopTrainOrbit(); return; }
-  if (!trainStartedAt) trainStartedAt = now;
-  const rect = trainOrbit.getBoundingClientRect();
-  const angle = -Math.PI / 2 + ((now - trainStartedAt) / 18000) * Math.PI * 2;
-  const railScale = Math.min(rect.width / 420, rect.height / 150);
-  const rx = 190 * railScale;
-  const ry = 54 * railScale;
-  const x = rect.width / 2 + Math.cos(angle) * rx;
-  const y = rect.height / 2 + Math.sin(angle) * ry;
-  const tangentX = -Math.sin(angle) * rx;
-  const tangentY = Math.cos(angle) * ry;
-  const rotation = Math.atan2(tangentY, tangentX) * 180 / Math.PI;
-  const depth = (Math.sin(angle) + 1) / 2;
-  const scale = 0.72 + depth * 0.28;
-  trainSprite.style.left = `${x}px`;
-  trainSprite.style.top = `${y}px`;
-  trainSprite.style.zIndex = depth > 0.48 ? "8" : "4";
-  trainSprite.style.transform = `translate(-50%,-50%) rotate(${rotation}deg) scale(${scale})`;
-  trainFrame = requestAnimationFrame(animateTrainOrbit);
-}
-
-// A natural snowfall made from depth-layered particles, not emoji glyphs.
-(function startWinterCanvas() {
-  const canvas = document.getElementById("winterCanvas");
-  const ctx = canvas?.getContext("2d", { alpha: true });
-  if (!canvas || !ctx) return;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let width = 0, height = 0, frame = 0, wind = 0;
-  let flakes = [];
-  const random = (min, max) => min + Math.random() * (max - min);
-  function seedFlakes() {
-    const count = Math.max(70, Math.min(150, Math.round(width * height / 8500)));
-    flakes = Array.from({ length: count }, () => ({
-      x: random(0, width), y: random(0, height),
-      r: random(.45, 2.5), speed: random(.35, 1.65),
-      drift: random(-.42, .42), phase: random(0, Math.PI * 2),
-      alpha: random(.24, .82), blur: random(0, 1.4),
-      near: Math.random() > .83
-    }));
-  }
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.8);
-    width = window.innerWidth; height = window.innerHeight;
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    canvas.style.width = width + "px";
-    canvas.style.height = height + "px";
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    seedFlakes();
-  }
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
-    wind = Math.sin(frame * .0017) * .75 + Math.sin(frame * .00063) * .35;
-    for (const f of flakes) {
-      f.phase += .012;
-      f.x += f.drift + wind * (f.near ? 1.05 : .56) + Math.sin(f.phase) * .16;
-      f.y += f.speed * (f.near ? 1.35 : .82);
-      if (f.y > height + 8) { f.y = -8; f.x = random(0, width); }
-      if (f.x < -10) f.x = width + 10;
-      if (f.x > width + 10) f.x = -10;
-      ctx.save();
-      ctx.globalAlpha = f.alpha;
-      if (f.near) {
-        ctx.shadowColor = "rgba(220,240,255,.9)";
-        ctx.shadowBlur = 9;
-      }
-      ctx.fillStyle = f.near ? "rgba(245,249,255,.92)" : "rgba(221,238,255,.78)";
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fill();
-      if (f.blur > .7) {
-        ctx.globalAlpha = f.alpha * .18;
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 3.2, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.restore();
-    }
-    // A few tiny six-armed ice crystals add detail without oversized snowflake icons.
-    for (let i = 0; i < 7; i++) {
-      const x = ((i * 197 + frame * (0.13 + i * .006)) % (width + 60)) - 30;
-      const y = ((i * 163 + frame * (.20 + i * .009)) % (height + 90)) - 45;
-      ctx.save();
-      ctx.translate(x, y); ctx.rotate(frame * .001 + i);
-      ctx.strokeStyle = "rgba(225,244,255,.45)";
-      ctx.lineWidth = .75; ctx.lineCap = "round";
-      ctx.shadowColor = "#bfe9ff"; ctx.shadowBlur = 5;
-      for (let arm = 0; arm < 6; arm++) {
-        ctx.rotate(Math.PI / 3);
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(3.2, 0);
-        ctx.moveTo(1.9, 0); ctx.lineTo(2.8, -.9);
-        ctx.moveTo(1.9, 0); ctx.lineTo(2.8, .9); ctx.stroke();
-      }
-      ctx.restore();
-    }
-    frame++;
-    if (!reduceMotion) requestAnimationFrame(draw);
-  }
-  window.addEventListener("resize", resize, { passive: true });
-  resize(); draw();
-})();
-
-// Button launches the winter animation only; it does not pretend a VPN tunnel is connected.
-connectBtn.addEventListener("click", () => {
-  festiveMode = !festiveMode;
-  ctaWrap.classList.toggle("train-active", festiveMode);
-  globe.classList.toggle("is-awake", festiveMode);
-  connectBtn.setAttribute("aria-pressed", String(festiveMode));
-  if (statusText) statusText.textContent = festiveMode ? "ЗИМНИЙ ЭКСПРЕСС В ПУТИ" : "ГОТОВ К ПОДКЛЮЧЕНИЮ";
-  if (festiveMode) startTrainOrbit(); else stopTrainOrbit();
-  if (!festiveMode) notify("Новогодняя анимация остановлена. Настоящее VPN-подключение добавим после настройки WireGuard.");
-});
-
-document.getElementById("profileBtn").addEventListener("click", () => notify("Личный кабинет появится в следующем обновлении."));
-document.getElementById("navProfile").addEventListener("click", event => {
-  event.preventDefault(); notify("Личный кабинет появится в следующем обновлении.");
-});
-document.getElementById("serversLink").addEventListener("click", event => {
-  event.preventDefault(); notify("Пока доступен один выбранный сервер: Germany · Frankfurt.");
-});
-document.getElementById("helpLink").addEventListener("click", event => {
-  event.preventDefault(); notify("Для запуска нужен WireGuard-профиль. Не отправляй никому свой приватный ключ.");
-});
-
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  window.addEventListener("load", async () => {
-    try {
-      const registration = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
-      registration.update().catch(error => console.warn("Service worker update check failed:", error));
-    } catch (error) { console.error("Service worker registration failed:", error); }
-  });
-}
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",async()=>{try{const registration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});registration.update().catch(console.warn)}catch(error){console.error("Service worker registration failed:",error)}});

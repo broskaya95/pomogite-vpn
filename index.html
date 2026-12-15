@@ -1,122 +1,70 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#030305" />
-  <meta name="description" content="POMOGITE VPN — личный защищённый доступ в интернет." />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="./assets/icon.svg" />
-  <link rel="stylesheet" href="./styles.css" />
-  <title>POMOGITE VPN</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050308"><meta name="description" content="POMOGITE VPN — Your Private Winter Network.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css"><title>POMOGITE VPN</title>
 </head>
 <body>
-  <div class="ambient ambient-a"></div>
-  <div class="ambient ambient-b"></div>
+<div class="aurora a1" aria-hidden="true"></div><div class="aurora a2" aria-hidden="true"></div>
+<canvas id="winterCanvas" class="winter-canvas" aria-hidden="true"></canvas>
+<main class="app-shell">
+<header class="topbar">
+  <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5v38M5 24h38M10.6 10.6l26.8 26.8M37.4 10.6 10.6 37.4"/><path d="m19 9 5-4 5 4M19 39l5 4 5-4M9 19l-4 5 4 5M39 19l4 5-4 5"/></g></svg></div>
+  <div class="brand-lockup"><div class="brand">POMOGITE <span>VPN</span></div><div class="tagline">YOUR PRIVATE WINTER NETWORK</div></div>
+  <div class="header-actions">
+    <button class="icon-btn" id="settingsBtn" aria-label="Настройки"><svg viewBox="0 0 24 24"><path d="M4 7h8m4 0h4M4 17h3m4 0h9M12 4v6M7 14v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="7" r="2" fill="#08070e" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="17" r="2" fill="#08070e" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <i class="online-indicator"></i>
+    <button class="icon-btn power-top" id="headerPowerBtn" aria-label="Включить праздничный режим"><svg viewBox="0 0 24 24"><path d="M12 2v10M6.3 5.7a8.2 8.2 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
 
-  <canvas class="winter-canvas" id="winterCanvas" aria-hidden="true"></canvas>
+<div class="garland" aria-hidden="true">
+  <svg class="garland-wire" viewBox="0 0 480 58" preserveAspectRatio="none"><path d="M2 7 C65 7 70 48 142 42 S214 6 275 18 S390 55 478 8"/><path class="wire-highlight" d="M2 6 C65 6 70 47 142 41 S214 5 275 17 S390 54 478 7"/></svg>
+  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
 
-  <main class="app-shell">
-    <header class="topbar">
-      <div class="brand-mark" aria-hidden="true">✳</div>
-      <div class="brand-lockup">
-        <div class="brand">POMOGITE <span>VPN</span></div>
-        <div class="tagline">YOUR PRIVATE WINTER NETWORK</div>
-      </div>
-      <button class="icon-btn" id="profileBtn" aria-label="Профиль">☻</button>
-    </header>
-
-    <div class="garland" aria-hidden="true">
-      <svg class="garland-wire" viewBox="0 0 480 48" preserveAspectRatio="none">
-        <path d="M2 5 C70 4 70 40 140 30 S210 1 275 16 S370 44 478 5"/>
-      </svg>
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<section class="hero" id="home">
+  <div class="status-pill" id="statusPill"><i class="status-dot"></i><span id="statusText">ГОТОВ К ПОДКЛЮЧЕНИЮ</span></div>
+  <div class="hero-scene" id="heroScene">
+    <div class="rail-layer rail-back" aria-hidden="true"><svg viewBox="0 0 420 110" preserveAspectRatio="none"><ellipse class="rail-bed" cx="210" cy="55" rx="190" ry="43"/><ellipse class="rail-sleepers" cx="210" cy="55" rx="185" ry="39"/><ellipse class="rail-metal" cx="210" cy="55" rx="190" ry="43"/><ellipse class="rail-metal inner" cx="210" cy="55" rx="178" ry="31"/></svg></div>
+    <img id="globeRender" class="globe-art" alt="" aria-hidden="true">
+    <div class="snowflake-aura" aria-hidden="true"></div>
+    <div class="globe-glints" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="pedestal" aria-label="Easy VPN">
+      <div class="pedestal-rim"></div>
+      <div class="pedestal-body"><span class="pedestal-snowflake">❄</span><span class="pedestal-name">Easy VPN</span><span class="pedestal-snowflake">❄</span></div>
+      <div class="pedestal-lower-rim"></div><div class="pedestal-reflection"></div>
     </div>
+    <div class="rail-layer rail-front" aria-hidden="true"><svg viewBox="0 0 420 110" preserveAspectRatio="none"><ellipse class="rail-bed" cx="210" cy="55" rx="190" ry="43"/><ellipse class="rail-sleepers" cx="210" cy="55" rx="185" ry="39"/><ellipse class="rail-metal" cx="210" cy="55" rx="190" ry="43"/><ellipse class="rail-metal inner" cx="210" cy="55" rx="178" ry="31"/></svg><div class="rail-snow"></div></div>
+    <img id="trainSprite" class="train-sprite" alt="" aria-hidden="true">
+  </div>
 
-    <section class="hero" id="home">
-      <div class="status-pill"><i class="status-dot"></i><span id="statusText">ГОТОВ К ПОДКЛЮЧЕНИЮ</span></div>
+  <button class="connect-button" id="connectBtn" type="button" aria-pressed="false">
+    <svg class="power-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6.3 5.7a8.2 8.2 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+    <span id="connectLabel">ПОДКЛЮЧИТЬСЯ</span>
+    <span class="icicles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+  <p class="hint">Твой маленький безопасный мир в сети <span>✦</span></p>
+</section>
 
-      <div class="globe-stage" id="globeStage">
-        <div class="globe-halo" aria-hidden="true"></div>
+<section class="server-card" aria-label="Выбранный сервер">
+  <div class="flag" aria-label="Германия"><i></i><i></i><i></i></div>
+  <div class="server-copy"><small>ТЕКУЩАЯ ЛОКАЦИЯ</small><strong>Germany · Frankfurt</strong><span>Private server · WireGuard</span></div>
+  <div class="availability"><i></i><span>SELECTED</span><b>›</b></div>
+</section>
 
-        <div class="globe" id="globe" role="img" aria-label="Стеклянный зимний шар с праздничной деревней">
-          <img id="globeRender" class="globe-render" alt="" aria-hidden="true" />
-          <div class="glass-shine" aria-hidden="true"></div>
-          <div class="micro-blizzard" aria-hidden="true">
-            <i class="wind w1"></i><i class="wind w2"></i><i class="wind w3"></i>
-            <b class="drift d1">✧</b><b class="drift d2">·</b><b class="drift d3">✦</b><b class="drift d4">·</b>
-          </div>
-          <div class="snowflake-aura" aria-hidden="true"></div>
-        </div>
-
-        <div class="globe-base" aria-hidden="true">
-          <div class="base-rim"></div>
-          <div class="base-front">
-            <span class="base-detail">✳</span>
-            <span class="base-light"></span>
-          </div>
-      </div>
-
-        <div class="train-orbit" id="trainOrbit" aria-hidden="true">
-          <svg class="train-track" viewBox="0 0 420 150" preserveAspectRatio="xMidYMid meet">
-            <defs>
-              <linearGradient id="railMetal" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#fff0cf"/>
-                <stop offset=".42" stop-color="#b58a62"/>
-                <stop offset=".72" stop-color="#4c3a3b"/>
-                <stop offset="1" stop-color="#f8dca9"/>
-              </linearGradient>
-              <filter id="railGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            </defs>
-            <ellipse class="rail-bed" cx="210" cy="75" rx="190" ry="54"/>
-            <ellipse class="rail-sleepers" cx="210" cy="75" rx="184" ry="48"/>
-            <ellipse class="rail-line" cx="210" cy="75" rx="190" ry="54"/>
-            <ellipse class="rail-line inner" cx="210" cy="75" rx="178" ry="42"/>
-          </svg>
-          <img id="trainSprite" class="holiday-train-img" alt="" />
-        </div>
-
-        <div class="cta-wrap" id="ctaWrap">
-          <button class="connect-button" id="connectBtn" type="button" aria-label="Подключиться">
-            <svg class="power-symbol" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2V12 M6.2 5.7A8.5 8.5 0 1 0 17.8 5.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <span id="connectLabel">ПОДКЛЮЧИТЬСЯ</span>
-          </button>
-        </div>
-      </div>
-
-      <p class="hint" id="hintText">Твой маленький безопасный мир в сети ✨</p>
-    </section>
-
-    <section class="server-card">
-      <div class="flag">🇩🇪</div>
-      <div class="server-copy"><small>ТЕКУЩАЯ ЛОКАЦИЯ</small><strong>Germany · Frankfurt</strong><span>Private server · WireGuard</span></div>
-      <div class="availability"><i></i>SELECTED</div>
-    </section>
-
-    <section class="features">
-      <article><span>◈</span><b>Private</b><small>Твой личный сервер</small></article>
-      <article><span>⚡</span><b>Fast</b><small>Без лишних узлов</small></article>
-      <article><span>❄</span><b>Secure</b><small>WireGuard tunnel</small></article>
-    </section>
-
-    <section class="setup-card">
-      <div class="setup-icon">ⓘ</div>
-      <div><strong>ПЕРВЫЙ ЗАПУСК</strong><p>Для настоящего VPN-подключения понадобится настроенный сервер и личный WireGuard-профиль. Кнопка пока запускает новогоднюю анимацию, а не имитирует подключённый VPN.</p></div>
-    </section>
-
-    <nav class="bottom-nav">
-      <a class="active" href="#home"><span>⌂</span>Главная</a>
-      <a href="#servers" id="serversLink"><span>◎</span>Серверы</a>
-      <a href="#help" id="helpLink"><span>✧</span>Помощь</a>
-      <a href="#profile" id="navProfile"><span>☻</span>Профиль</a>
-    </nav>
-    <footer>MADE WITH ❄ · POMOGITE VPN · PERSONAL NETWORK</footer>
-  </main>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./app.js"></script>
-</body>
-</html>
+<section class="features" aria-label="Преимущества">
+  <article><span class="feature-icon"><svg viewBox="0 0 32 32"><rect x="6" y="13" width="20" height="15" rx="3"/><path d="M10 13V9a6 6 0 0 1 12 0v4M16 19v4"/></svg></span><b>Private</b><small>Твой личный сервер</small></article>
+  <article><span class="feature-icon"><svg viewBox="0 0 32 32"><path d="m18 2-12 17h9l-1 11 12-18h-9z"/></svg></span><b>Fast</b><small>Без лишних узлов</small></article>
+  <article><span class="feature-icon"><svg viewBox="0 0 32 32"><path d="M16 2 27 6v9c0 7-4.5 11.5-11 15-6.5-3.5-11-8-11-15V6z"/><path d="m10.5 16 4 4 7-8"/></svg></span><b>Secure</b><small>WireGuard tunnel</small></article>
+</section>
+<p class="fineprint">Визуальный режим работает отдельно от VPN-туннеля. Для реального подключения нужен настроенный WireGuard-сервер.</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./app.js"></script>
+</body></html>
