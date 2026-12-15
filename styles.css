@@ -277,3 +277,8 @@ body.reduce-effects .globe-snow{opacity:.55}
 .billing-summary div{display:grid;gap:4px}.billing-summary small{color:#777185;font-family:var(--display);font-size:8px;letter-spacing:1px}.billing-summary strong{font-size:11px;color:#d4cedc}
 .mobile-nav{grid-template-columns:repeat(6,1fr)}
 @media(max-width:760px){.profile-billing{grid-column:auto}.mobile-nav{left:7px;right:7px;padding-left:3px;padding-right:3px}.mobile-nav button small{font-size:7px}}
+
+.network-active .garland i{animation-duration:1.65s;filter:brightness(1.14)}
+.network-active .garland i:nth-child(3n){box-shadow:inset 1px 1px 3px #fff,0 0 11px 4px var(--bulb),0 0 25px 9px color-mix(in srgb,var(--glow) 72%,transparent)}
+.network-active .globe-wrap{box-shadow:0 16px 38px rgba(0,0,0,.48),inset 0 0 28px rgba(210,220,255,.12),0 0 0 1px rgba(221,220,255,.38),0 0 28px rgba(255,61,174,.22)}
+.network-active .pedestal-lights i{background:#ffb3e4;box-shadow:0 0 10px 3px rgba(255,61,174,.7)}
