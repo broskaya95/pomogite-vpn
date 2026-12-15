@@ -282,3 +282,112 @@ body.reduce-effects .globe-snow{opacity:.55}
 .network-active .garland i:nth-child(3n){box-shadow:inset 1px 1px 3px #fff,0 0 11px 4px var(--bulb),0 0 25px 9px color-mix(in srgb,var(--glow) 72%,transparent)}
 .network-active .globe-wrap{box-shadow:0 16px 38px rgba(0,0,0,.48),inset 0 0 28px rgba(210,220,255,.12),0 0 0 1px rgba(221,220,255,.38),0 0 28px rgba(255,61,174,.22)}
 .network-active .pedestal-lights i{background:#ffb3e4;box-shadow:0 0 10px 3px rgba(255,61,174,.7)}
+
+
+
+/* POMOGITE VPN — winter studio redesign layer */
+:root{
+ --bg:#050507;--surface:#0b0b12;--surface-2:#10101a;--surface-3:#171025;
+ --line:rgba(193,179,224,.13);--line-strong:rgba(208,194,238,.22);
+ --text:#f8f7fc;--muted:#858397;--muted-2:#aaa6bb;
+ --pink:#ff3dae;--violet:#a855f7;--ice:#7dd3fc;--lav:#c4b5fd;
+ --green:#35e89a;--amber:#fbbf24;--red:#ff5c75;
+ --radius:22px;--font:'Manrope',system-ui,sans-serif;--display:'Space Grotesk','Manrope',sans-serif;
+ --shadow:0 24px 70px rgba(0,0,0,.42);
+}
+html{background:#050507}
+body{background:
+ radial-gradient(ellipse at 50% 24%,rgba(113,64,151,.15),transparent 38%),
+ radial-gradient(ellipse at 100% 70%,rgba(43,111,153,.08),transparent 32%),
+ radial-gradient(ellipse at 0% 85%,rgba(255,61,174,.055),transparent 30%),#050507}
+.app-frame{max-width:1760px;grid-template-columns:252px minmax(0,1fr)}
+.sidebar{padding:30px 19px 24px 23px;background:linear-gradient(180deg,rgba(8,8,13,.96),rgba(5,5,9,.94));border-right:1px solid rgba(202,180,236,.12)}
+.brand{padding:2px 6px 40px;gap:14px}
+.brand-mark{width:46px;height:46px;border-radius:16px;border-color:rgba(255,61,174,.4);background:linear-gradient(145deg,#241329,#0b0912);box-shadow:0 0 25px rgba(255,61,174,.12),inset 0 1px 5px #ffffff18}
+.sidebar-label{font-size:8px;letter-spacing:1.9px;padding-left:13px;color:#625c70}
+.nav-item{min-height:47px;border-radius:13px;font-size:12px}
+.nav-item.active{background:linear-gradient(100deg,rgba(255,61,174,.13),rgba(168,85,247,.075));box-shadow:inset 2px 0 #ff68be,0 8px 25px #0003}
+.nav-icon{font-size:18px}
+.sidebar-foot-card{padding:13px;border-radius:16px;background:linear-gradient(135deg,#171124,#100d18);border-color:#ffffff12}
+.main-content{padding:0 42px 28px}
+.topbar{min-height:78px;border-color:#ffffff12}
+.breadcrumb{font-size:8px;letter-spacing:1.8px}
+.view{padding-top:35px}
+.view-heading{margin-bottom:29px}
+.view-heading h1{font-size:clamp(29px,3.2vw,42px);letter-spacing:-1.9px}
+.subheading{font-size:13px;color:#9691a4}
+.panel,.metric-card,.toolbar,.stat-panel,.chart-panel,.settings-card,.plan-card,.profile-card,.account-security{
+ border-color:rgba(197,180,224,.13);background:linear-gradient(145deg,rgba(19,16,27,.91),rgba(10,9,15,.94));box-shadow:0 18px 50px #0003,inset 0 1px #ffffff08
+}
+.panel{border-radius:20px}
+.dashboard-grid{grid-template-columns:minmax(0,1.42fr) minmax(275px,.74fr);gap:27px}
+.hero-column{padding-top:2px}
+.connection-status{padding:8px 14px;letter-spacing:1.45px}
+.demo-note{font-size:8px;letter-spacing:1.25px}
+.snowglobe-stage{width:min(100%,560px);height:555px}
+.globe-wrap{width:min(75%,388px);top:2px;box-shadow:0 27px 70px #0009,inset 0 0 35px #d2dcff20,0 0 0 1px #d9e3ff70,0 0 28px #7dd3fc18}
+.globe-artwork{transform:scale(1.015)}
+.glass-overlay{box-shadow:inset 0 0 0 1px #ffffffa6,inset 0 0 0 8px #c7e2ff0d,inset 0 -22px 40px #0005,inset 0 15px 28px #ffffff24}
+.glass-reflection{filter:blur(.2px)}
+.stage-aura{width:88%;height:72%;top:9%;filter:blur(40px)}
+.center-crystal{width:54px;height:54px;filter:drop-shadow(0 0 15px #8bdcff9c)}
+.pedestal{top:321px;width:min(78%,390px);height:145px}
+.pedestal-body{border-radius:16px 16px 21px 21px}
+.connect-control{min-height:53px;letter-spacing:2px;font-size:11px;box-shadow:0 8px 22px #0006,inset 0 1px #ffffff20}
+.rail-system{top:382px;width:120%;height:160px}
+.train-sprite{width:148px;max-height:73px;filter:drop-shadow(0 6px 7px #000b)}
+.hero-caption{margin-top:-1px;font-size:11px;letter-spacing:.35px}
+.hero-disclaimer{margin-top:7px}
+.dashboard-side{gap:15px}
+.server-card{padding:21px}
+.privacy-card{min-height:238px;padding:21px}
+.privacy-card h2{font-size:25px;line-height:1.12}
+.quick-stats{gap:12px;margin:24px 0 32px}
+.metric-card{min-height:105px;padding:17px 16px;border-radius:17px}
+.metric-card strong{font-family:var(--display);font-size:19px}
+.metric-card small{letter-spacing:1.25px}
+.feature-row{padding:25px 0 10px;border-top:1px solid #ffffff10}
+.feature-row h2{font-size:22px}
+.toolbar{padding:12px 15px;border-radius:17px}
+.server-list{gap:10px}
+.server-row{border-radius:17px;background:linear-gradient(120deg,#171321,#0c0b12);border-color:#ffffff12}
+.server-row.selected{border-color:#ff66be66;box-shadow:0 0 0 1px #ff3dae18,0 12px 35px #0004}
+.filter-chip{border-radius:999px}
+.statistics-grid{gap:12px}
+.stat-panel{min-height:115px;padding:19px;border-radius:17px}
+.stat-panel>strong{font-size:25px}
+.chart-panel{padding:22px;border-radius:20px}
+.ping-hero{padding:28px;border-radius:22px}
+.ping-orb{box-shadow:inset 0 0 25px #a855f71c,0 0 45px #a855f726}
+.plan-card{border-radius:22px}
+.premium-plan{border-color:#c277ed52;background:radial-gradient(ellipse at 100% 0%,#a855f724,transparent 48%),linear-gradient(145deg,#1c1221,#0b0911)}
+.profile-cover{background:radial-gradient(ellipse at 70% 0%,#ff3dae3b,transparent 45%),radial-gradient(ellipse at 25% 80%,#7dd3fc26,transparent 55%),linear-gradient(125deg,#22152b,#0d0b13)}
+.settings-card{border-radius:20px;padding:21px}
+.main-footer{border-color:#ffffff12;color:#686477}
+.garland{margin-top:-12px;margin-bottom:4px;filter:saturate(.88)}
+.garland i{width:9px;height:13px}
+.mobile-topbar{background:rgba(6,5,10,.94)}
+.mobile-nav{background:rgba(8,7,13,.96);border-color:#ffffff22}
+.toast{border-color:#ff3dae55;background:rgba(15,10,20,.97)}
+.app-dialog{border-color:#c66ee755;background:linear-gradient(145deg,#171020,#09080e)}
+@media(max-width:1120px){.main-content{padding-right:28px;padding-left:28px}.dashboard-grid{grid-template-columns:minmax(0,1fr)}.snowglobe-stage{width:min(100%,560px)}}
+@media(max-width:760px){
+ .main-content{padding:0 17px 20px}
+ .view{padding-top:24px}
+ .view-heading h1{font-size:29px}
+ .snowglobe-stage{height:470px;width:min(100%,470px)}
+ .globe-wrap{width:min(76%,354px)}
+ .pedestal{top:280px;width:min(76%,354px);height:133px}
+ .rail-system{top:337px;height:138px;width:120%}
+ .train-sprite{width:128px;max-height:62px}
+ .dashboard-side{gap:11px}
+ .quick-stats{margin:17px 0 25px}
+}
+@media(max-width:390px){
+ .snowglobe-stage{height:433px}
+ .globe-wrap{width:min(78%,320px)}
+ .pedestal{top:260px;width:min(78%,320px);height:127px}
+ .rail-system{top:311px;height:126px}
+ .train-sprite{width:113px;max-height:55px}
+}
+@media(prefers-reduced-motion:reduce){.garland i{animation:none!important}}
