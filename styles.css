@@ -258,3 +258,62 @@ body{
 @media(prefers-reduced-motion:reduce){
   .globe-inner-snow i,.garland i{animation-duration:12s!important}
 }
+
+
+/* v16: true circular crop, better hero balance and icy button fringe */
+.hero-scene{
+  width:min(100%,440px);
+  height:clamp(420px,108vw,482px);
+  margin:0 auto 0;
+  overflow:visible;
+}
+.globe-art{
+  left:50%;top:0;
+  width:min(100%,390px);
+  height:min(88vw,390px);
+  max-height:390px;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  object-position:50% 50%;
+  border-radius:50%;
+  clip-path:circle(50% at 50% 50%);
+  transform:translateX(-50%);
+  filter:drop-shadow(0 12px 24px #000b) saturate(1.05);
+}
+.hero-snowflake{top:50%;width:clamp(98px,27vw,122px);color:#e7f7ff}
+.snowflake-aura{top:50%}
+.globe-inner-snow{top:8%;height:78%}
+.pedestal{top:67%;height:25%;width:78%}
+.rail-layer{top:72%;height:24%;left:-8%;width:116%}
+.train-sprite{
+  width:clamp(130px,36vw,164px);
+  max-height:82px;
+  transition:none!important;
+  will-change:left,top,transform;
+}
+.connect-button{
+  min-height:78px;
+  margin-top:5px;
+  overflow:visible;
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.62),inset 0 -12px 18px rgba(0,0,0,.62),0 0 7px #fff9,0 0 18px #ff5ed7bb,0 0 38px #dc36bb66;
+}
+.connect-button:after{bottom:-9px;height:16px}
+.ice-fringe{
+  position:absolute;z-index:2;left:4%;bottom:-37px;width:92%;height:48px;
+  overflow:visible;pointer-events:none;
+  filter:drop-shadow(0 2px 3px rgba(180,220,255,.56)) drop-shadow(0 4px 7px rgba(141,198,235,.35));
+}
+.ice-fringe g path{transform-box:fill-box;transform-origin:50% 0;animation:ice-glimmer 4.8s ease-in-out infinite alternate}
+.ice-fringe g path:nth-child(3n){animation-delay:-1.7s}
+.ice-fringe g path:nth-child(3n + 1){animation-delay:-3.1s}
+@keyframes ice-glimmer{0%{opacity:.68;filter:brightness(.88)}100%{opacity:1;filter:brightness(1.24)}}
+@media(max-width:390px){
+  .hero-scene{height:clamp(410px,112vw,455px)}
+  .globe-art{width:min(100%,350px);height:min(92vw,350px)}
+  .hero-snowflake{top:50%;width:clamp(92px,28vw,112px)}
+  .pedestal{top:67%;width:80%;height:24%}
+  .rail-layer{top:72%;height:24%;left:-10%;width:120%}
+  .train-sprite{width:clamp(126px,38vw,148px)}
+  .connect-button{min-height:72px;margin-top:3px}
+  .ice-fringe{bottom:-34px;height:42px}
+}
