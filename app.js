@@ -58,19 +58,64 @@ function updateDuration(){if(!state.started)return;const s=Math.floor((Date.now(
 function renderServers(){const query=$("#serverSearch").value.trim().toLowerCase(),sort=$("#serverSort").value;let list=servers.filter(s=>(s.country+" "+s.city+" "+s.code).toLowerCase().includes(query)&&(state.filter==="all"||state.filter==="favorites"&&state.favorites.has(s.id)||s.region===state.filter));if(sort==="ping")list.sort((a,b)=>a.ping-b.ping);if(sort==="country")list.sort((a,b)=>a.country.localeCompare(b.country));if(sort==="recommended")list.sort((a,b)=>(b.recommended?1:0)-(a.recommended?1:0));$("#serverList").innerHTML=list.length?list.map(s=>'<article class="server-row '+(s.id===state.selectedServer?"selected":"")+'" data-server="'+s.id+'"><span class="server-flag">'+s.flag+'</span><span class="server-main"><b>'+s.country+' · '+s.city+'</b><small>'+s.code+' · WireGuard · sample location</small></span><span class="server-meta"><b>'+s.ping+' ms</b><small>'+s.load+'% load</small></span><button class="favorite '+(state.favorites.has(s.id)?"active":"")+'" data-favorite="'+s.id+'" aria-label="Toggle favorite">'+(state.favorites.has(s.id)?"★":"☆")+'</button></article>').join(""):'<div class="section-panel">No matching locations. Try another search or filter.</div>'}
 function renderPing(){$("#pingResults").innerHTML=[...servers].sort((a,b)=>a.ping-b.ping).map(s=>'<button class="ping-result-row '+(s.id===state.selectedServer?"selected":"")+'" data-ping-server="'+s.id+'"><span class="server-flag">'+s.flag+'</span><span class="server-main"><b>'+s.city+'</b><small>'+s.country+' · sample measurement</small></span><b>'+s.ping+' ms</b></button>').join("")}
 function runPing(){if(state.pingRunning)return;state.pingRunning=true;const button=$("#runPingButton"),progress=$("#pingProgress"),bar=progress.querySelector("span");button.disabled=true;button.textContent="Testing routes...";progress.classList.add("active");bar.style.transition="none";bar.style.width="0";requestAnimationFrame(()=>{bar.style.transition="width 1.8s ease";bar.style.width="100%"});$("#pingTitle").textContent="Measuring sample routes...";$("#pingDescription").textContent="Visual simulation only. No live network probes are sent.";clearTimeout(state.pingTimer);state.pingTimer=setTimeout(()=>{const s=current();$("#pingResult").textContent=s.ping;$("#pingTitle").textContent="Route comparison ready.";$("#pingDescription").textContent="These are sample values. Connect a backend to run real diagnostics.";button.disabled=false;button.textContent="Run again";progress.classList.remove("active");state.pingRunning=false},1850)}
-function loadSettings(){for(const b of $$("[data-setting]"))b.setAttribute("aria-checked",String(!!state.settings[b.dataset.setting]));document.body.classList.toggle("reduce-effects",state.settings.reducedMotion)}
-function toggleSetting(button){const key=button.dataset.setting;state.settings[key]=!state.settings[key];button.setAttribute("aria-checked",String(state.settings[key]));try{localStorage.setItem("pomogite-settings",JSON.stringify(state.settings))}catch(e){console.warn("Settings could not be saved",e)}document.body.classList.toggle("reduce-effects",state.settings.reducedMotion);if(key==="reducedMotion"){if(state.settings.reducedMotion){snow.stop();sceneSnow.stop()}else{snow.start();sceneSnow.start()}}toast("Preference saved on this device.")}
+function loadSettings(){for(const b of $("[data-setting]"))b.setAttribute("aria-checked",String(!!state.settings[b.dataset.setting]));document.body.classList.toggle("reduce-effects",state.settings.reducedMotion);if(state.settings.reducedMotion)snow.stop()}
+function toggleSetting(button){const key=button.dataset.setting;state.settings[key]=!state.settings[key];button.setAttribute("aria-checked",String(state.settings[key]));try{localStorage.setItem("pomogite-settings",JSON.stringify(state.settings))}catch(e){console.warn("Settings could not be saved",e)}document.body.classList.toggle("reduce-effects",state.settings.reducedMotion);if(key==="reducedMotion"){if(state.settings.reducedMotion)snow.stop();else snow.start()}toast("Preference saved on this device.")}
 function createSnow(canvas,count){
-const ctx=canvas.getContext("2d",{alpha:true});let flakes=[],width=1,height=1,frame=0,last=0;
+const ctx=canvas.getContext("2d",{alpha:true,desynchronized:true});
+let flakes=[],width=1,height=1,frame=0,last=0;
 const rnd=(a,b)=>a+Math.random()*(b-a);
-function resize(){const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.65);width=rect.width||1;height=rect.height||1;canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);flakes=Array.from({length:count},()=>({x:rnd(0,width),y:rnd(0,height),r:rnd(1.1,3.8),v:rnd(.35,1.55),drift:rnd(-.32,.32),phase:rnd(0,6.28),rotation:rnd(0,6.28),spin:rnd(-.018,.018),alpha:rnd(.32,.88),depth:Math.random(),crystal:Math.random()>.42,blur:Math.random()>.9}))}
-function drawFlake(f){ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rotation);ctx.globalAlpha=f.alpha;ctx.strokeStyle=f.depth>.72?"rgba(244,252,255,.98)":"rgba(188,222,232,.88)";ctx.fillStyle="#effcff";ctx.lineWidth=Math.max(.65,f.r*.27);ctx.lineCap="round";ctx.lineJoin="round";ctx.shadowColor="#b8eaff";ctx.shadowBlur=f.depth>.7?9:4;if(f.blur){ctx.filter="blur(1.2px)";ctx.globalAlpha*=.55}if(f.crystal){for(let i=0;i<6;i++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,f.r*3.1);ctx.moveTo(0,f.r*1.65);ctx.lineTo(-f.r*.57,f.r*1.1);ctx.moveTo(0,f.r*1.65);ctx.lineTo(f.r*.57,f.r*1.1);ctx.stroke()}}else{ctx.beginPath();ctx.arc(0,0,f.r*.9,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(0,0,f.r*1.6,0,Math.PI*2);ctx.stroke()}ctx.restore()}
-function draw(t){if(document.hidden||state.settings.reducedMotion){frame=0;return}if(t-last<24){frame=requestAnimationFrame(draw);return}last=t;ctx.clearRect(0,0,width,height);const gust=Math.sin(t*.00019)*.8+Math.sin(t*.000075)*.48;const speed=state.connection==="connected"?1.5:1;for(const f of flakes){f.phase+=.01;f.rotation+=f.spin;f.x+=f.drift+gust*(.25+f.depth*.7)+Math.sin(f.phase)*.18;f.y+=f.v*(.7+f.depth*.65)*speed;if(f.y>height+14){f.y=-14;f.x=rnd(0,width)}if(f.x<-14)f.x=width+14;if(f.x>width+14)f.x=-14;drawFlake(f)}frame=requestAnimationFrame(draw)}
+function makeSprite(size,variant){
+ const sprite=document.createElement("canvas");sprite.width=size;sprite.height=size;
+ const s=sprite.getContext("2d");const mid=size/2,arm=size*.36;
+ s.strokeStyle=variant===0?"rgba(241,251,255,.98)":"rgba(188,220,232,.94)";
+ s.lineWidth=Math.max(1,size*.045);s.lineCap="round";s.lineJoin="round";
+ if(variant===1){s.beginPath();s.arc(mid,mid,size*.18,0,Math.PI*2);s.fillStyle="rgba(241,250,255,.88)";s.fill();return sprite}
+ for(let i=0;i<6;i++){
+  const a=i*Math.PI/3,dx=Math.cos(a),dy=Math.sin(a);
+  s.beginPath();s.moveTo(mid-dx*arm*.26,mid-dy*arm*.26);s.lineTo(mid+dx*arm,mid+dy*arm);
+  for(const t of [.45,.72]){
+   const bx=mid+dx*arm*t,by=mid+dy*arm*t,branch=size*.13;
+   for(const side of [-1,1]){
+    s.moveTo(bx,by);s.lineTo(bx+Math.cos(a+side*.78)*branch,by+Math.sin(a+side*.78)*branch);
+   }
+  }
+  s.stroke();
+ }
+ s.beginPath();s.arc(mid,mid,size*.055,0,Math.PI*2);s.fillStyle="#efffff";s.fill();
+ return sprite;
+}
+const sprites=[makeSprite(40,0),makeSprite(28,0),makeSprite(14,1)];
+function resize(){
+ const rect=canvas.getBoundingClientRect();
+ const dpr=Math.min(window.devicePixelRatio||1,1.05);
+ width=Math.max(1,rect.width);height=Math.max(1,rect.height);
+ canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ flakes=Array.from({length:count},()=>({x:rnd(0,width),y:rnd(0,height),size:rnd(5.5,13),speed:rnd(.35,1.25),drift:rnd(-.3,.3),phase:rnd(0,6.28),rotation:rnd(0,6.28),spin:rnd(-.008,.008),alpha:rnd(.26,.72),sprite:Math.random()>.72?2:(Math.random()>.5?0:1),depth:Math.random()}));
+}
+function draw(t){
+ if(document.hidden||state.settings.reducedMotion){frame=0;return}
+ if(t-last<33){frame=requestAnimationFrame(draw);return}
+ last=t;ctx.clearRect(0,0,width,height);
+ const gust=Math.sin(t*.00017)*.72+Math.sin(t*.00007)*.42;
+ const speed=state.connection==="connected"?1.22:1;
+ for(const f of flakes){
+  f.phase+=.012;f.rotation+=f.spin;
+  f.x+=f.drift+gust*(.22+f.depth*.6)+Math.sin(f.phase)*.11;
+  f.y+=f.speed*(.72+f.depth*.58)*speed;
+  if(f.y>height+16){f.y=-16;f.x=rnd(0,width)}
+  if(f.x<-16)f.x=width+16;if(f.x>width+16)f.x=-16;
+  const sprite=sprites[f.sprite],size=f.size*(.74+f.depth*.46);
+  ctx.save();ctx.globalAlpha=f.alpha;ctx.translate(f.x,f.y);ctx.rotate(f.rotation);
+  ctx.drawImage(sprite,-size/2,-size/2,size,size);ctx.restore();
+ }
+ frame=requestAnimationFrame(draw);
+}
 function start(){if(!frame&&!state.settings.reducedMotion)frame=requestAnimationFrame(draw)}
 function stop(){if(frame)cancelAnimationFrame(frame);frame=0}
-resize();start();return{start,stop,resize}}
-const snow=createSnow($("#globalSnow"),window.innerWidth<760?100:220);
-const sceneSnow=createSnow($("#sceneSnow"),window.innerWidth<760?28:48);
+resize();start();return{start,stop,resize};
+}
+const snow=createSnow($("#globalSnow"),window.innerWidth<760?30:58);
 $$("[data-nav]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();navigate(button.dataset.nav)}));
 $("#connectButton").addEventListener("click",toggleConnection);$("#openServers").addEventListener("click",()=>navigate("servers"));$("#notificationsButton").addEventListener("click",()=>showDialog("No new notifications","Connection and account notifications will appear here when the service is connected.","NOTIFICATIONS"));
 $("#serverSearch").addEventListener("input",renderServers);$("#serverSort").addEventListener("change",renderServers);$("#serverFilters").addEventListener("click",event=>{const b=event.target.closest("[data-filter]");if(!b)return;state.filter=b.dataset.filter;$$("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderServers()});
@@ -82,7 +127,7 @@ $$("[data-billing]").forEach(button=>button.addEventListener("click",()=>{const 
 $$("[data-plan]").forEach(button=>button.addEventListener("click",()=>showDialog("Subscription is not active yet","Payment processing and plan management will be connected after the account backend is ready.","SUBSCRIPTION")));
 $("#signInButton").addEventListener("click",()=>showDialog("Sign-in is coming soon","Authentication is not connected in this preview.","ACCOUNT"));$("#createAccountButton").addEventListener("click",()=>showDialog("Create an account","Account creation will be enabled once authentication and secure account storage are connected.","ACCOUNT"));
 $$("[data-setting]").forEach(button=>button.addEventListener("click",()=>toggleSetting(button)));$("#preferredServerButton").addEventListener("click",()=>navigate("servers"));$("#viewLogsButton").addEventListener("click",()=>showDialog("Local preview log","No real VPN diagnostics are collected. This preview only tracks local interface interactions.","DIAGNOSTICS"));$("#troubleshootingButton").addEventListener("click",()=>showDialog("Connection troubleshooting","The web preview does not create an operating-system VPN tunnel. A native client and server API are required for live diagnostics.","HELP"));
-document.addEventListener("visibilitychange",()=>{if(document.hidden){snow.stop();sceneSnow.stop()}else{snow.start();sceneSnow.start()}});window.addEventListener("resize",()=>{snow.resize();sceneSnow.resize()},{passive:true});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)snow.stop();else snow.start()});window.addEventListener("resize",()=>snow.resize(),{passive:true});
 loadState();loadSettings();updateServer();renderServers();renderPing();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(console.warn));
 })();
