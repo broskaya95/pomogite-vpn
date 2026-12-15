@@ -161,12 +161,11 @@
   }
 
   function paintTrain(angle) {
-    const stage = $("#snowglobeStage").getBoundingClientRect();
     const rail = $("#railSystem").getBoundingClientRect();
     const rx = rail.width * .475;
     const ry = rail.height * .39;
-    const cx = rail.left - stage.left + rail.width / 2;
-    const cy = rail.top - stage.top + rail.height / 2;
+    const cx = rail.width / 2;
+    const cy = rail.height / 2;
     const x = cx + Math.cos(angle) * rx;
     const y = cy + Math.sin(angle) * ry;
     const dx = -Math.sin(angle) * rx;
@@ -325,7 +324,7 @@
       return '<article class="server-row ' + (selected?"selected":"") + '" data-server-row="' + server.id + '">' +
         '<span class="server-row-flag">' + server.flag + '</span>' +
         '<span class="server-row-main"><strong>' + server.country + ' · ' + server.city + '</strong><small>' + server.code + ' · WireGuard</small></span>' +
-        '<span class="server-row-meta"><b class="server-ping">' + server.ping + ' ms</b><small class="server-presence"><i></i>Available</small></span>' +
+        '<span class="server-row-meta"><b class="server-ping">' + server.ping + ' ms</b><small class="server-presence sample-presence"><i></i>Sample</small></span>' +
         '<button class="favorite-button ' + (favorite?"active":"") + '" data-favorite="' + server.id + '" aria-label="' + (favorite?"Remove favorite":"Add favorite") + '">' + (favorite?"♥":"♡") + '</button>' +
       '</article>';
     }).join("");
