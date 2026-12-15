@@ -270,3 +270,10 @@ body.reduce-effects .global-snow{opacity:.35}
 body.reduce-effects .garland i{animation-duration:7s}
 body.reduce-effects .globe-snow{opacity:.55}
 @media(max-width:760px){.garland{height:44px;margin:-6px auto 0}.garland i{width:9px;height:13px}}
+
+.profile-billing{grid-column:1/-1;padding:19px}
+.profile-billing .panel-heading h2{margin:0;font-family:var(--display);font-size:16px}
+.billing-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:17px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.billing-summary div{display:grid;gap:4px}.billing-summary small{color:#777185;font-family:var(--display);font-size:8px;letter-spacing:1px}.billing-summary strong{font-size:11px;color:#d4cedc}
+.mobile-nav{grid-template-columns:repeat(6,1fr)}
+@media(max-width:760px){.profile-billing{grid-column:auto}.mobile-nav{left:7px;right:7px;padding-left:3px;padding-right:3px}.mobile-nav button small{font-size:7px}}
