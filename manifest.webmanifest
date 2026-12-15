@@ -1,12 +1,16 @@
 {
-  "name":"POMOGITE VPN",
-  "short_name":"POMOGITE",
-  "description":"Your private winter network",
-  "lang":"ru",
-  "start_url":"./",
-  "scope":"./",
-  "display":"standalone",
-  "background_color":"#050308",
-  "theme_color":"#050308",
-  "icons":[{"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "name": "POMOGITE VPN — Private Winter Network",
+  "short_name": "POMOGITE VPN",
+  "description": "A premium private network experience.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "categories": ["utilities", "security"],
+  "icons": [
+    {"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
 }
