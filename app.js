@@ -20,7 +20,9 @@ connectBtn.addEventListener("click", () => {
   ctaWrap.classList.toggle("train-active", festiveMode);
   globe.classList.toggle("is-awake", festiveMode);
 
-  if (festiveMode && typeof trainSvg.setCurrentTime === "function") {
+  if (festiveMode && trainMotion && typeof trainMotion.beginElement === "function") {
+    trainMotion.beginElement();
+  } else if (festiveMode && typeof trainSvg.setCurrentTime === "function") {
     trainSvg.setCurrentTime(0);
   }
   connectBtn.setAttribute("aria-label", "Подключиться");
