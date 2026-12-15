@@ -1,4 +1,4 @@
-const CACHE_NAME = "pomogite-vpn-v8";
+const CACHE_NAME = "pomogite-vpn-v9";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,6 +6,10 @@ const APP_SHELL = [
   "./app.js",
   "./manifest.webmanifest",
   "./assets/icon.svg",
+  "./assets/train-data/part-04.b64",
+  "./assets/train-data/part-03.b64",
+  "./assets/train-data/part-02.b64",
+  "./assets/train-data/part-01.b64",
   "./assets/globe-data/part-06.b64",
   "./assets/globe-data/part-05.b64",
   "./assets/globe-data/part-04.b64",
