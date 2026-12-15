@@ -80,14 +80,14 @@ body{min-width:320px;background:radial-gradient(ellipse at 50% -18%,rgba(119,52,
 .winter-garland{position:relative;z-index:3;width:100%;height:80px;margin:0 auto 1px;overflow:visible;pointer-events:none}
 .winter-garland svg{display:block;width:100%;height:100%;overflow:visible}
 .garland-wire{fill:none;stroke:#9b829d;stroke-width:2.3;stroke-linecap:round;filter:drop-shadow(0 1px 3px rgba(245,156,226,.25))}
-.bulb{transform-box:fill-box;transform-origin:center top;animation:garland-sway 5.5s ease-in-out infinite}
-.bulb:nth-child(2n){animation-delay:-2.1s}.bulb:nth-child(3n){animation-delay:-3.7s}
+.bulb{opacity:1}
+.bulb:nth-child(odd) .bulb-bloom{animation-delay:-.85s}
+.bulb:nth-child(3n) .bulb-bloom{animation-delay:-1.65s}
 .bulb-lead{fill:none;stroke:#b7a4bd;stroke-width:1.6;stroke-linecap:round}
 .bulb-cap{fill:#8c7c95;stroke:#d9cade;stroke-width:.7}
 .bulb-bloom{fill:var(--bulb);opacity:.28;filter:url(#bulbBloom);animation:bulb-breathe 2.6s ease-in-out infinite alternate}
 .bulb-shell{fill:url(#bulbGlass);stroke:rgba(255,255,255,.8);stroke-width:1;filter:drop-shadow(0 0 3px var(--bulb)) drop-shadow(0 0 9px var(--bulb))}
 .bulb-highlight{fill:#fff;opacity:.88;filter:drop-shadow(0 0 3px #fff)}
-@keyframes garland-sway{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
 @keyframes bulb-breathe{from{opacity:.18}to{opacity:.42}}
 .network-active .bulb-bloom{opacity:.55;animation-duration:1.4s}
 .network-active .bulb-shell{filter:drop-shadow(0 0 5px var(--bulb)) drop-shadow(0 0 13px var(--bulb))}

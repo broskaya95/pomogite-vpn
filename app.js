@@ -62,16 +62,20 @@ function measureTrain(){
  trainGeometry={
   cx:p.left-s.left+p.width*.5,
   cy:p.top-s.top+p.height*.67,
-  rx:p.width*.445,
-  ry:p.height*.245
+  rx:p.width*.46,
+  ry:p.height*.31
  };
 }
 function placeTrain(angle){
  const train=$("#trainWrap");if(!train)return;
  const g=trainGeometry,sn=Math.sin(angle),cs=Math.cos(angle);
- const x=g.cx+g.rx*cs,y=g.cy+g.ry*sn;
+ const pathX=g.cx+g.rx*cs,pathY=g.cy+g.ry*sn;
  const dx=-g.rx*sn,dy=g.ry*cs;
  const rotation=Math.atan2(dy,dx)*180/Math.PI;
+ const tangentLength=Math.hypot(dx,dy)||1;
+ const normalX=-dy/tangentLength,normalY=dx/tangentLength;
+ const wheelOffset=train.getBoundingClientRect().height*.22;
+ const x=pathX-normalX*wheelOffset,y=pathY-normalY*wheelOffset;
  const scale=.86+.12*((sn+1)/2);
  const layer=sn>0?12:2;
  train.style.left=x+"px";
