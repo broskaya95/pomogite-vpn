@@ -275,16 +275,22 @@
       last=now;
       ctx.clearRect(0,0,width,height);
       const gust = Math.sin(now*.00032)*.65 + Math.sin(now*.00011)*.4;
+      const globeActive = isGlobe && state.connection === "connected";
       for (const flake of flakes) {
         flake.phase += .012;
-        flake.rotation += flake.spin;
+        flake.rotation += flake.spin + (globeActive ? .008 : 0);
         flake.x += flake.drift + gust*(.2+flake.depth*.6) + Math.sin(flake.phase)*.15;
-        flake.y += flake.speed*(.75+flake.depth*.75);
+        flake.y += flake.speed*(.75+flake.depth*.75)*(globeActive ? 1.45 : 1);
+        if (globeActive) {
+          const dx=flake.x-width*.5, dy=flake.y-height*.5;
+          flake.x += -dy*.0042;
+          flake.y += dx*.0042;
+        }
         if (flake.y > height+8) { flake.y=-8; flake.x=random(0,width); }
         if (flake.x < -8) flake.x=width+8;
         if (flake.x > width+8) flake.x=-8;
         if (flake.crystal && flake.radius > (isGlobe?1.1:1.55)) {
-          drawCrystal(ctx,flake.x,flake.y,flake.radius*(flake.depth>.8?1.15:1),flake.rotation,flake.opacity*(flake.depth>.8?1:.56),flake.depth>.8?7:2.5,isGlobe?"rgba(232,248,255,.9)":"rgba(223,232,255,.88)");
+          drawCrystal(ctx,flake.x,flake.y,flake.radius*(flake.depth>.8?1.15:1),flake.rotation,flake.opacity*(flake.depth>.8?1:.56),flake.depth>.8?7:2.5,globeActive?"rgba(255,190,235,.98)":(isGlobe?"rgba(232,248,255,.9)":"rgba(223,232,255,.88)"));
         } else {
           ctx.save();
           ctx.globalAlpha=flake.opacity;
