@@ -1,158 +1,123 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050507"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="color-scheme" content="dark">
-<meta name="description" content="POMOGITE VPN — your private winter network.">
-<title>POMOGITE VPN — Winter Express</title>
-<link rel="preload" as="image" href="./assets/hero-realistic/globe.webp" fetchpriority="high"><link rel="preload" as="image" href="./assets/hero-realistic/pedestal.webp"><link rel="preload" as="image" href="./assets/hero-realistic/train.webp"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="./styles.css">
-</head><body>
-<canvas id="globalSnow" class="global-snow" aria-hidden="true"></canvas>
-<div class="app-shell">
-<aside class="sidebar">
-<a class="brand" href="#dashboard" data-nav="dashboard"><span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v38M5 24h38M10.6 10.6l26.8 26.8M37.4 10.6 10.6 37.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg></span><span><b>POMOGITE <em>VPN</em></b><small>PRIVATE NETWORK CONTROL</small></span></a>
-<div class="nav-caption">WORKSPACE</div><nav class="side-nav">
-<button class="nav-link active" data-nav="dashboard"><i>▦</i><span>Dashboard</span><kbd>01</kbd></button>
-<button class="nav-link" data-nav="servers"><i>◎</i><span>Servers</span><kbd>02</kbd></button>
-<button class="nav-link" data-nav="statistics"><i>▥</i><span>Statistics</span><kbd>03</kbd></button>
-<button class="nav-link" data-nav="ping"><i>⌁</i><span>Ping Test</span><kbd>04</kbd></button></nav>
-<div class="nav-caption nav-caption-gap">ACCOUNT</div><nav class="side-nav">
-<button class="nav-link" data-nav="plans"><i>◇</i><span>Subscription</span></button><button class="nav-link" data-nav="profile"><i>◉</i><span>Profile</span></button></nav>
-<div class="sidebar-spacer"></div><button class="nav-link" data-nav="settings"><i>⚙</i><span>Settings</span></button>
-<div class="sidebar-protocol"><span class="protocol-icon">⌁</span><span><b>WireGuard</b><small>Protocol module · preview</small></span><i></i></div><div class="sidebar-version">POMOGITE VPN <span>BUILD 0.2.0 / PREVIEW</span></div>
-</aside>
-<header class="mobile-header">
-<a class="mobile-brand" href="#dashboard" data-nav="dashboard" aria-label="POMOGITE VPN Dashboard">
- <span class="brand-mark small"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v38M5 24h38M10.6 10.6l26.8 26.8M37.4 10.6 10.6 37.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg></span>
- <span><b>POMOGITE <em>VPN</em></b><small>YOUR PRIVATE WINTER NETWORK</small></span>
-</a>
-<div class="mobile-actions">
- <button class="icon-button" id="mobileNotificationsButton" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
- <button class="icon-button" data-nav="settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8m4 0h4M4 17h3m4 0h9M12 4v6M7 14v6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="14" cy="7" r="2" stroke="currentColor" fill="none"/><circle cx="9" cy="17" r="2" stroke="currentColor" fill="none"/></svg></button>
- <button class="icon-button" data-nav="profile" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M4.5 20c.7-3.5 3.2-5.3 7.5-5.3s6.8 1.8 7.5 5.3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button>
-</div>
-</header><main class="main">
-<header class="topbar"><div class="breadcrumb"><span>NETWORK</span><b>/</b><strong id="pageCrumb">OVERVIEW</strong></div><div class="top-actions"><span class="environment-pill"><i></i> UI PREVIEW</span><button class="icon-button" id="notificationsButton" aria-label="Notifications">⌑</button><button class="account-trigger" data-nav="profile"><span class="avatar">V</span><span><b>Guest account</b><small>Free plan</small></span><i>⌄</i></button></div></header>
-<div class="views">
-<section class="view active" id="view-dashboard">
-<div class="winter-page">
-<div class="winter-garland" aria-hidden="true">
-<svg viewBox="0 0 1200 132" preserveAspectRatio="none">
- <defs>
-  <radialGradient id="bulbGlass" cx="30%" cy="24%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="#fff1ff"/><stop offset=".58" stop-color="var(--bulb)"/><stop offset="1" stop-color="#8f4c9f"/></radialGradient>
-  <filter id="bulbBloom" x="-180%" y="-180%" width="460%" height="460%"><feGaussianBlur stdDeviation="5"/></filter>
- </defs>
- <path class="garland-wire" d="M10 19 C112 94 204 108 300 65 S483 10 600 54 S803 110 900 61 S1088 2 1190 19"/>
- <g class="garland-bulbs">
-  <g class="bulb" style="--bulb:#ff69c9" transform="translate(24 27)"><path class="bulb-lead" d="M0 -15V-8"/><rect class="bulb-cap" x="-4" y="-10" width="8" height="5" rx="1"/><circle class="bulb-bloom" r="18"/><path class="bulb-shell" d="M-6 -5C-9 0-8 9-4 14Q0 19 4 14C8 9 9 0 6-5Q0-10-6-5Z"/><ellipse class="bulb-highlight" cx="-2.5" cy="1" rx="2" ry="5"/></g>
-  <g class="bulb" style="--bulb:#b88bff" transform="translate(142 89)"><path class="bulb-lead" d="M0 -15V-8"/><rect class="bulb-cap" x="-4" y="-10" width="8" height="5" rx="1"/><circle class="bulb-bloom" r="18"/><path class="bulb-shell" d="M-6 -5C-9 0-8 9-4 14Q0 19 4 14C8 9 9 0 6-5Q0-10-6-5Z"/><ellipse class="bulb-highlight" cx="-2.5" cy="1" rx="2" ry="5"/></g>
-  <g class="bulb" style="--bulb:#8adfff" transform="translate(264 91)"><path class="bulb-lead" d="M0 -15V-8"/><rect class="bulb-cap" x="-4" y="-10" width="8" height="5" rx="1"/><circle class="bulb-bloom" r="18"/><path class="bulb-shell" d="M-6 -5C-9 0-8 9-4 14Q0 19 4 14C8 9 9 0 6-5Q0-10-6-5Z"/><ellipse class="bulb-highlight" cx="-2.5" cy="1" rx="2" ry="5"/></g>
-  <g class="bulb" style="--bulb:#ff75d9" transform="translate(386 47)"><path class="bulb-lead" d="M0 -15V-8"/><rect class="bulb-cap" x="-4" y="-10" width="8" height="5" rx="1"/><circle class="bulb-bloom" r="18"/><path class="bulb-shell" d="M-6 -5C-9 0-8 9-4 14Q0 19 4 14C8 9 9 0 6-5Q0-10-6-5Z"/><ellipse class="bulb-highlight" cx="-2.5" cy="1" rx="2" ry="5"/></g>
-  <g class="bulb" style="--bulb:#ffd28a" transform="translate(508 21)"><path class="bulb-lead" d="M0 -15V-8"/><rect class="bulb-cap" x="-4" y="-10" width="8" height="5" rx="1"/><circle class="bulb-bloom" r="18"/><path class="bulb-shell" d="M-6 -5C-9 0-8 9-4 14Q0 19 4 14C8 9 9 0 6-5Q0-10-6-5Z"/><ellipse class="bulb-highlight" cx="-2.5" cy="1" rx="2" ry="5"/></g>
-  <g class="bulb" style="--bulb:#a78bfa" transform="translate(626 52)"><path class="bulb-lead" d="M0 -15V-8"/><rect class="bulb-cap" x="-4" y="-10" width="8" height="5" rx="1"/><circle class="bulb-bloom" r="18"/><path class="bulb-shell" d="M-6 -5C-9 0-8 9-4 14Q0 19 4 14C8 9 9 0 6-5Q0-10-6-5Z"/><ellipse class="bulb-highlight" cx="-2.5" cy="1" rx="2" ry="5"/></g>
-  <g class="bulb" style="--bulb:#82dfff" transform="translate(746 94)"><path class="bulb-lead" d="M0 -15V-8"/><rect class="bulb-cap" x="-4" y="-10" width="8" height="5" rx="1"/><circle class="bulb-bloom" r="18"/><path class="bulb-shell" d="M-6 -5C-9 0-8 9-4 14Q0 19 4 14C8 9 9 0 6-5Q0-10-6-5Z"/><ellipse class="bulb-highlight" cx="-2.5" cy="1" rx="2" ry="5"/></g>
-  <g class="bulb" style="--bulb:#ff76d8" transform="translate(866 89)"><path class="bulb-lead" d="M0 -15V-8"/><rect class="bulb-cap" x="-4" y="-10" width="8" height="5" rx="1"/><circle class="bulb-bloom" r="18"/><path class="bulb-shell" d="M-6 -5C-9 0-8 9-4 14Q0 19 4 14C8 9 9 0 6-5Q0-10-6-5Z"/><ellipse class="bulb-highlight" cx="-2.5" cy="1" rx="2" ry="5"/></g>
-  <g class="bulb" style="--bulb:#ffd28a" transform="translate(986 44)"><path class="bulb-lead" d="M0 -15V-8"/><rect class="bulb-cap" x="-4" y="-10" width="8" height="5" rx="1"/><circle class="bulb-bloom" r="18"/><path class="bulb-shell" d="M-6 -5C-9 0-8 9-4 14Q0 19 4 14C8 9 9 0 6-5Q0-10-6-5Z"/><ellipse class="bulb-highlight" cx="-2.5" cy="1" rx="2" ry="5"/></g>
-  <g class="bulb" style="--bulb:#a78bfa" transform="translate(1090 13)"><path class="bulb-lead" d="M0 -15V-8"/><rect class="bulb-cap" x="-4" y="-10" width="8" height="5" rx="1"/><circle class="bulb-bloom" r="18"/><path class="bulb-shell" d="M-6 -5C-9 0-8 9-4 14Q0 19 4 14C8 9 9 0 6-5Q0-10-6-5Z"/><ellipse class="bulb-highlight" cx="-2.5" cy="1" rx="2" ry="5"/></g>
-  <g class="bulb" style="--bulb:#ff69c9" transform="translate(1180 21)"><path class="bulb-lead" d="M0 -15V-8"/><rect class="bulb-cap" x="-4" y="-10" width="8" height="5" rx="1"/><circle class="bulb-bloom" r="18"/><path class="bulb-shell" d="M-6 -5C-9 0-8 9-4 14Q0 19 4 14C8 9 9 0 6-5Q0-10-6-5Z"/><ellipse class="bulb-highlight" cx="-2.5" cy="1" rx="2" ry="5"/></g>
- </g>
-</svg>
-</div>
-<div class="scene-ready" id="sceneReady"><i></i><span id="sceneReadyText">READY TO CONNECT</span></div>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="MRYT — private network control.">
+  <title>MRYT — Private Network</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="aurora aurora-one"></div><div class="aurora aurora-two"></div>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="overview"><span class="brand-symbol">M<span>·</span></span><span class="brand-name">MRYT<small>PRIVATE NETWORK</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-group">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">⌂</span><span>Overview</span><kbd>01</kbd></button>
+        <button class="nav-item" data-page="locations"><span class="nav-icon">◎</span><span>Locations</span><kbd>02</kbd></button>
+        <button class="nav-item" data-page="plans"><span class="nav-icon">◇</span><span>Plans & billing</span></button>
+      </nav>
+      <div class="side-label side-label-gap">ADVANCED</div>
+      <nav class="nav-group">
+        <button class="nav-item" data-page="routing"><span class="nav-icon">⌁</span><span>Proxy & routing</span></button>
+        <button class="nav-item" data-page="security"><span class="nav-icon">⛨</span><span>Security</span></button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="protocol-card"><span class="protocol-glyph">⌁</span><div><b>WireGuard</b><small>Protocol · preview</small></div><i class="live-dot"></i></div>
+        <div class="profile-mini"><span class="avatar">V</span><div><b>Viktoria</b><small>Free plan</small></div><button class="more-btn" aria-label="Profile menu">···</button></div>
+        <div class="build-label">MRYT / BUILD 0.3.0</div>
+      </div>
+    </aside>
 
-<div class="dashboard-grid winter-dashboard-grid">
-<section class="mascot-panel winter-hero-panel">
-<div class="sentinel-scene" id="sentinelScene"><div class="globe-stage" id="globeStage">
- <div class="globe-aura" aria-hidden="true"></div>
- <img class="globe-real" id="snowGlobe" src="./assets/hero-realistic/globe.webp" alt="Photoreal glass snow globe containing a snowy Christmas village, decorated fir trees, a glowing crystalline snowflake and falling snow" fetchpriority="high" decoding="async">
- <div class="globe-glass-reflection" aria-hidden="true"></div>
- <div class="globe-inner-drift" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
- <div class="globe-energy" aria-hidden="true"></div>
- <div class="pedestal-wrap" id="pedestalWrap">
-  <img class="pedestal-real" id="pedestalArt" src="./assets/hero-realistic/pedestal.webp" alt="Reflective metallic violet snow globe pedestal with an integrated circular railway" aria-hidden="true" decoding="async">
-  <div class="pedestal-engraving" aria-hidden="true"><span>✦</span><b>Easy VPN</b><span>✦</span></div>
-  <button class="connect-button winter-connect" id="connectButton" type="button" aria-pressed="false">
-   <span class="connect-icon" id="connectIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6.3 5.7a8.2 8.2 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-   <b id="connectButtonLabel">CONNECT</b>
-   <span class="button-icicles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-  </button>
-  <div class="pedestal-leds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
- </div>
- <div class="train-wrap" id="trainWrap">
-  <img class="miniature-train" id="trainSprite" src="./assets/hero-realistic/train.webp" alt="" aria-hidden="true" loading="eager" decoding="async">
-  <span class="train-steam" aria-hidden="true"><i></i><i></i><i></i></span>
- </div>
-</div>
-<p class="winter-tagline" id="sentinelMessage">YOUR PRIVATE WINTER NETWORK <span>✦</span></p></div>
-</section>
-<aside class="connection-column">
-<article class="connection-card winter-location-card">
- <div class="card-heading"><span class="eyebrow">SECURE TUNNEL</span><span class="demo-badge">PREVIEW</span></div>
- <div class="connection-status" data-state="disconnected"><i></i><div><b id="connectionStatusText">DISCONNECTED</b><small id="connectionHint">Tunnel is not active</small></div></div>
- <p class="connection-note" id="connectionNote">Start a private route through the selected location.</p>
- <div class="connection-divider"></div>
- <div class="active-route"><span class="route-flag">🇩🇪</span><span><small>CURRENT LOCATION</small><b id="currentServerName">Germany · Frankfurt</b><em id="currentServerProtocol">Private server · WireGuard</em></span><button id="openServers" aria-label="Choose location">›</button></div>
-</article>
-<article class="server-health-card"><div class="card-heading"><span class="eyebrow">ROUTE HEALTH</span><span class="sample-text">SAMPLE</span></div>
- <div class="health-grid"><div><small>LATENCY</small><b id="currentPing">24 <em>ms</em></b></div><div><small>SERVER LOAD</small><b id="currentLoad">32<em>%</em></b></div><div><small>PROTOCOL</small><b>WG <em>1.0</em></b></div></div>
- <div class="health-line"><span></span></div><p><i></i> Sample server telemetry · not live</p>
-</article>
-<article class="sentinel-note-card"><span class="sentinel-note-icon">❄</span><div><small>WINTER ATMOSPHERE</small><b>Season mode enabled.</b><p>Snowfall and lighting respond to your connection state.</p></div></article>
-</aside>
-</div>
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-symbol">M<span>·</span></span><b>MRYT</b></div>
+        <div class="crumb"><span>NETWORK</span><i>/</i><b id="crumbName">OVERVIEW</b></div>
+        <div class="topbar-actions"><span class="preview-pill"><i></i> INTERFACE PREVIEW</span><button class="round-icon" id="themeSnow" title="Snowfall">✳</button><button class="user-chip" data-page="settings"><span class="avatar">V</span><span><b>Viktoria</b><small>Personal account</small></span><i>⌄</i></button></div>
+      </header>
 
-<section class="feature-strip" aria-label="VPN features">
- <article class="feature-card"><span class="feature-icon lock-icon"><svg viewBox="0 0 48 48"><rect x="10" y="21" width="28" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 21v-7a8 8 0 0 1 16 0v7" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="31" r="3" fill="currentColor"/><path d="M24 34v4" stroke="currentColor" stroke-width="2"/></svg></span><b>Private</b><small>YOUR PRIVATE SERVER</small></article>
- <article class="feature-card"><span class="feature-icon bolt-icon"><svg viewBox="0 0 48 48"><path d="M27 3L10 27h12l-2 18 18-25H26z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></svg></span><b>Fast</b><small>NO EXTRA HOPS</small></article>
- <article class="feature-card"><span class="feature-icon snow-icon"><svg viewBox="0 0 48 48"><path d="M24 4v40M7 14l34 20M7 34l34-20M24 4l-5 6m5-6 5 6M24 44l-5-6m5 6 5-6M7 14l8 1m-8-1 3 8m30 12-8-1m8 1-3-8M7 34l8-1m-8 1 3-8m30-12-8 1m8-1-3 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><b>Secure</b><small>WIREGUARD TUNNEL</small></article>
-</section>
+      <section class="page active" id="page-overview">
+        <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> TUESDAY, DECEMBER 15</div><h1>Your internet.<br><em>Your rules.</em></h1><p class="subhead">A quieter, safer way to move around the internet.</p></div><div class="weather-note"><span class="weather-icon">✳</span><span><b>WINTER MODE</b><small>Snow is falling somewhere.</small></span></div></div>
 
-<div class="metric-strip">
-<article class="metric-card"><span class="metric-symbol">↓</span><div><small>DOWNLOAD</small><b>86.4 <em>Mbps</em></b><span>Sample value</span></div><svg viewBox="0 0 100 30"><path d="M1 22L12 18L23 20L34 11L45 16L56 8L67 14L78 6L99 3"/></svg></article>
-<article class="metric-card"><span class="metric-symbol upload">↑</span><div><small>UPLOAD</small><b>24.8 <em>Mbps</em></b><span>Sample value</span></div><svg viewBox="0 0 100 30"><path d="M1 24L12 19L23 21L34 16L45 19L56 11L67 15L78 8L99 5"/></svg></article>
-<article class="metric-card"><span class="metric-symbol time">◷</span><div><small>SESSION TIME</small><b id="sessionDuration">00:00:00</b><span id="sessionCaption">No active session</span></div></article>
-<article class="metric-card"><span class="metric-symbol shield">⬡</span><div><small>DATA PROTECTED</small><b>1.28 <em>GB</em></b><span>Illustrative usage</span></div></article></div>
+        <div class="dashboard-layout">
+          <section class="connect-panel">
+            <div class="panel-topline"><span class="section-kicker">PRIVATE CONNECTION</span><span class="secure-label"><i></i> ENCRYPTION READY</span></div>
+            <div class="connect-content">
+              <div class="orbit-wrap" id="orbitWrap"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core"><span class="core-lock">⌑</span><span class="core-spark"></span></div><span class="orbit-point point-one"></span><span class="orbit-point point-two"></span><span class="orbit-point point-three"></span></div>
+              <div class="connect-status"><span class="status-dot" id="statusDot"></span><span id="statusText">NOT CONNECTED</span></div>
+              <h2 id="connectTitle">Ready when<br>you are.</h2>
+              <p id="connectDescription">Your private route is one tap away.</p>
+              <button class="connect-cta" id="connectBtn"><span class="cta-icon">⏻</span><span id="connectLabel">Connect</span><span class="cta-arrow">↗</span></button>
+              <div class="connection-foot"><span><i></i> One-tap connection</span><span>WG / UDP</span></div>
+            </div>
+            <div class="panel-bottom-note"><span class="note-icon">✦</span><span>Built for your everyday internet.</span><span class="note-right">PRIVATE BY DESIGN</span></div>
+          </section>
 
-<div class="dashboard-lower">
-<section class="quick-routes"><div class="section-heading"><div><p class="eyebrow">QUICK ACCESS</p><h2>Recent locations</h2></div><button class="text-action" data-nav="servers">All locations →</button></div>
-<div class="quick-location-grid"><button class="quick-location" data-quick-server="de-frankfurt"><span>DE</span><b>Frankfurt</b><small>24 ms · sample</small></button><button class="quick-location" data-quick-server="nl-amsterdam"><span>NL</span><b>Amsterdam</b><small>28 ms · sample</small></button><button class="quick-location" data-quick-server="fi-helsinki"><span>FI</span><b>Helsinki</b><small>39 ms · sample</small></button></div></section>
-<section class="security-summary"><div class="section-heading"><div><p class="eyebrow">PROTOCOL</p><h2>Built for privacy.</h2></div><span class="protocol-stamp">WG</span></div><p>WireGuard integration is planned for the next stage. This interface is a frontend preview; no real tunnel is currently active.</p><span class="security-status"><i></i> BACKEND REQUIRED</span></section></div>
-</div>
-</section>
+          <div class="right-stack">
+            <section class="surface server-current">
+              <div class="surface-heading"><span class="section-kicker">CURRENT LOCATION</span><button class="text-action" data-page="locations">All locations <b>↗</b></button></div>
+              <button class="current-location" data-page="locations"><span class="flag">🇩🇪</span><span class="location-copy"><b id="currentCity">Frankfurt, Germany</b><small id="currentCode">DE · DE-01 · WireGuard</small></span><span class="location-ping"><b id="currentPing">24</b><small>MS</small></span><span class="chevron">›</span></button>
+              <div class="location-meta"><span><i class="green-dot"></i> Recommended route</span><span>Load <b id="currentLoad">32%</b></span></div>
+            </section>
+            <section class="surface metrics-surface">
+              <div class="surface-heading"><span class="section-kicker">SESSION SNAPSHOT</span><span class="muted-mini">LIVE PREVIEW</span></div>
+              <div class="metrics-grid">
+                <div class="metric"><span class="metric-icon">↕</span><small>DOWNLOAD</small><b id="downloadSpeed">—</b><em>Mbps</em></div>
+                <div class="metric"><span class="metric-icon">↥</span><small>UPLOAD</small><b id="uploadSpeed">—</b><em>Mbps</em></div>
+                <div class="metric"><span class="metric-icon">◷</span><small>SESSION</small><b id="sessionTime">00:00</b><em>TIME</em></div>
+                <div class="metric"><span class="metric-icon">⇄</span><small>DATA USED</small><b id="dataUsed">0.0</b><em>GB</em></div>
+              </div>
+              <div class="traffic-line"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="traffic-caption"><span>NETWORK ACTIVITY</span><span id="trafficState">AWAITING CONNECTION</span></div>
+            </section>
+            <section class="upgrade-card"><div class="upgrade-glow"></div><div class="upgrade-copy"><span class="section-kicker">GO A LITTLE FURTHER</span><b>More places.<br>More possibilities.</b><small>Explore MRYT Plus and unlock your next route.</small><button data-page="plans">Explore plans <span>↗</span></button></div><div class="upgrade-orb"><span>✳</span></div></section>
+          </div>
+        </div>
 
-<section class="view" id="view-servers"><div class="view-heading"><div><p class="eyebrow">NETWORK / LOCATIONS</p><h1>Choose a <span>route.</span></h1><p class="page-subtitle">Browse available locations in the interface preview.</p></div><span class="demo-badge">SAMPLE LOCATIONS</span></div>
-<div class="server-toolbar"><label class="search-box">⌕ <input id="serverSearch" type="search" placeholder="Search countries or cities..."></label><select id="serverSort"><option value="recommended">Recommended</option><option value="ping">Lowest latency</option><option value="country">Country</option></select></div>
-<div class="filter-row" id="serverFilters"><button class="filter-chip active" data-filter="all">All locations</button><button class="filter-chip" data-filter="europe">Europe</button><button class="filter-chip" data-filter="americas">Americas</button><button class="filter-chip" data-filter="favorites">Favorites</button></div><div class="server-grid" id="serverList"></div><p class="screen-footnote">All locations and latency figures are sample data and do not indicate live server availability.</p></section>
+        <div class="bottom-grid">
+          <section class="surface quick-panel"><div class="surface-heading"><span class="section-kicker">QUICK SETTINGS</span><button class="text-action" data-page="settings">Manage <b>↗</b></button></div><div class="quick-items"><button class="quick-item" data-page="security"><span class="quick-icon">⛨</span><span><b>Kill Switch</b><small>Block traffic if tunnel drops</small></span><span class="mini-toggle" data-toggle="killSwitch"></span></button><button class="quick-item" data-page="routing"><span class="quick-icon">⌁</span><span><b>Split tunneling</b><small>Choose what goes through VPN</small></span><span class="mini-toggle" data-toggle="splitTunnel"></span></button><button class="quick-item" data-page="security"><span class="quick-icon">◈</span><span><b>DNS protection</b><small>Private DNS resolver</small></span><span class="mini-toggle on" data-toggle="dnsProtection"></span></button></div></section>
+          <section class="surface activity-panel"><div class="surface-heading"><span class="section-kicker">RECENT ACTIVITY</span><span class="muted-mini">THIS DEVICE</span></div><div class="activity-empty"><span class="activity-symbol">✧</span><span><b>All quiet here.</b><small>Your connection activity will appear here.</small></span></div></section>
+        </div>
+        <div class="page-footer"><span>© 2026 MRYT NETWORK</span><span>MADE WITH CARE <i>✳</i></span></div>
+      </section>
 
-<section class="view" id="view-statistics"><div class="view-heading"><div><p class="eyebrow">NETWORK / TRAFFIC</p><h1>Traffic <span>overview.</span></h1><p class="page-subtitle">Sample metrics for the future network dashboard.</p></div><span class="demo-badge">DEMO DATA</span></div>
-<div class="stats-grid"><article class="stat-card"><small>PUBLIC IP</small><b>203.0.113.42</b><span>Example address · not live</span></article><article class="stat-card"><small>VIRTUAL IP</small><b>10.14.0.2</b><span>Sample WireGuard range</span></article><article class="stat-card"><small>DOWNLOAD</small><b>86.4 <em>Mbps</em></b><span>Illustrative value</span></article><article class="stat-card"><small>UPLOAD</small><b>24.8 <em>Mbps</em></b><span>Illustrative value</span></article><article class="stat-card"><small>DATA TRANSFERRED</small><b>1.28 <em>GB</em></b><span>Sample usage figure</span></article><article class="stat-card"><small>PACKET LOSS</small><b>0.0 <em>%</em></b><span>Illustrative metric</span></article><article class="stat-card"><small>CURRENT LATENCY</small><b id="statsPing">24 <em>ms</em></b><span>Sample route measurement</span></article><article class="stat-card"><small>PROTOCOL</small><b>WireGuard</b><span>Backend pending</span></article></div>
-<section class="section-panel"><div class="section-heading"><div><p class="eyebrow">ACTIVITY</p><h2>Network usage</h2></div><span class="sample-text">ILLUSTRATIVE</span></div><div class="activity-bars"><i style="--h:35%"></i><i style="--h:64%"></i><i style="--h:93%"></i><i style="--h:62%"></i><i style="--h:91%"></i><i style="--h:60%"></i><i style="--h:89%"></i><i style="--h:58%"></i><i style="--h:87%"></i><i style="--h:56%"></i><i style="--h:85%"></i><i style="--h:54%"></i><i style="--h:83%"></i><i style="--h:52%"></i><i style="--h:81%"></i><i style="--h:50%"></i><i style="--h:79%"></i><i style="--h:48%"></i><i style="--h:77%"></i><i style="--h:46%"></i></div><div class="chart-labels"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>NOW</span></div></section></section>
+      <section class="page" id="page-locations">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> NETWORK MAP</div><h1>Find your <em>way.</em></h1><p class="subhead">Choose a location that feels right for you.</p></div><div class="server-count"><b id="serverCount">08</b><small>LOCATIONS</small></div></div>
+        <section class="surface locations-panel"><div class="location-tools"><label class="search-box"><span>⌕</span><input id="serverSearch" placeholder="Search country or city..." autocomplete="off"></label><select id="serverSort" aria-label="Sort servers"><option value="recommended">Recommended</option><option value="ping">Lowest latency</option><option value="country">Country A–Z</option></select></div><div class="filter-row"><button class="filter-chip active" data-filter="all">All locations</button><button class="filter-chip" data-filter="europe">Europe</button><button class="filter-chip" data-filter="americas">Americas</button><button class="filter-chip" data-filter="favorites">★ Favorites</button></div><div class="server-list" id="serverList"></div><div class="list-foot"><span>Latency and load are sample values for UI preview.</span><span>WIREGUARD · UDP</span></div></section>
+      </section>
 
-<section class="view" id="view-ping"><div class="view-heading"><div><p class="eyebrow">NETWORK / DIAGNOSTICS</p><h1>Route <span>diagnostics.</span></h1><p class="page-subtitle">Compare sample latency before selecting a location.</p></div><span class="demo-badge">SIMULATED TEST</span></div>
-<div class="ping-panel"><div class="ping-gauge"><b id="pingResult">24</b><small>MS</small></div><div><p class="eyebrow">SELECTED ROUTE · <span id="pingSelectedCity">FRANKFURT</span></p><h2 id="pingTitle">Route looks clear.</h2><p id="pingDescription">Run a sample diagnostic to compare locations.</p><button class="primary-button" id="runPingButton">Run diagnostic ↗</button></div></div><div class="ping-progress" id="pingProgress"><span></span></div><div class="section-heading"><h2>Location comparison</h2><span class="sample-text">NOT LIVE</span></div><div class="ping-results" id="pingResults"></div></section>
+      <section class="page" id="page-plans">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> MEMBERSHIP</div><h1>Choose your <em>freedom.</em></h1><p class="subhead">Simple plans. No complicated promises.</p></div><span class="billing-pill">BILLING · PREVIEW</span></div>
+        <div class="plans-grid"><article class="plan-card"><div class="plan-top"><span class="plan-label">A GOOD START</span><span class="plan-symbol">○</span></div><h2>Free</h2><p>For a little more privacy in your everyday browsing.</p><div class="plan-price">€0 <small>/ forever</small></div><ul><li>1 location</li><li>1 device</li><li>Essential connection</li><li class="dim">Advanced routing</li></ul><button class="plan-button secondary" disabled>Current plan</button></article><article class="plan-card featured"><div class="popular-tag">MOST FLEXIBLE</div><div class="plan-top"><span class="plan-label">THE FULL EXPERIENCE</span><span class="plan-symbol">✳</span></div><h2>Plus</h2><p>More room to explore, work and stay connected.</p><div class="plan-price">€4.99 <small>/ month</small></div><ul><li>All available locations</li><li>Up to 5 devices</li><li>Advanced routing & proxy</li><li>Kill Switch & private DNS</li></ul><button class="plan-button primary" id="choosePlus">Explore Plus <span>↗</span></button></article><article class="plan-card"><div class="plan-top"><span class="plan-label">FOR YOUR WHOLE CREW</span><span class="plan-symbol">✧</span></div><h2>Team</h2><p>One secure space for all your devices and people.</p><div class="plan-price">€9.99 <small>/ month</small></div><ul><li>Up to 10 devices</li><li>All locations</li><li>Shared billing</li><li>Priority support</li></ul><button class="plan-button secondary" id="teamPlan">Coming soon</button></article></div>
+        <p class="fine-print">Prices are illustrative placeholders, not an offer. Payments and subscription management are not connected yet.</p>
+      </section>
 
-<section class="view" id="view-plans"><div class="view-heading"><div><p class="eyebrow">ACCOUNT / SUBSCRIPTION</p><h1>Plans & <span>billing.</span></h1><p class="page-subtitle">Subscription options for the future release.</p></div><span class="demo-badge">PAYMENTS DISABLED</span></div>
-<div class="billing-toggle"><button class="active" data-billing="monthly">Monthly</button><button data-billing="yearly">Yearly <small>Save 20%</small></button></div><div class="plans-grid">
-<article class="plan-card"><p class="eyebrow">STARTER</p><h2>Free</h2><p class="plan-price"><b>$0</b><small>/ forever</small></p><p>Core features for getting started.</p><ul><li>1 device</li><li>Basic location access</li><li>Standard support</li><li class="muted">Priority routing</li></ul><button class="secondary-button" data-plan="Free">Current preview plan</button></article>
-<article class="plan-card premium"><span class="plan-ribbon">POPULAR</span><p class="eyebrow">FULL ACCESS</p><h2>Premium</h2><p class="plan-price"><b id="premiumPrice">$4.99</b><small id="premiumPeriod">/ month</small></p><p>More flexibility across your devices.</p><ul><li>Up to 5 devices</li><li>All available locations</li><li>Priority routing</li><li>Advanced protection options</li></ul><button class="primary-button" data-plan="Premium">Explore premium</button></article></div><p class="screen-footnote">Prices are illustrative placeholders. No billing provider or payment flow is connected.</p></section>
+      <section class="page" id="page-routing">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ADVANCED NETWORK</div><h1>Shape your <em>route.</em></h1><p class="subhead">Fine-tune how your traffic moves.</p></div><span class="billing-pill">LOCAL PREVIEW</span></div>
+        <div class="settings-grid"><section class="surface settings-card"><div class="surface-heading"><span class="section-kicker">PROXY SETTINGS</span><span class="tag-preview">PREVIEW</span></div><div class="field-row"><label for="proxyType">Proxy protocol</label><select id="proxyType"><option>SOCKS5</option><option>HTTP</option><option>Shadowsocks</option></select></div><div class="field-row"><label for="proxyHost">Host / IP address</label><input id="proxyHost" placeholder="proxy.example.com"></div><div class="field-row"><label for="proxyPort">Port</label><input id="proxyPort" placeholder="1080" inputmode="numeric"></div><div class="field-row"><label for="proxyUser">Username <small>OPTIONAL</small></label><input id="proxyUser" placeholder="Username"></div><button class="save-button" id="saveProxy">Save proxy settings <span>↗</span></button><p class="helper-text">Credentials are not sent anywhere in this preview.</p></section><section class="surface settings-card"><div class="surface-heading"><span class="section-kicker">TRAFFIC ROUTING</span><span class="tag-preview">PREVIEW</span></div><div class="setting-row"><div><b>Split tunneling</b><small>Choose which apps or destinations use the tunnel.</small></div><button class="switch" role="switch" aria-checked="false" data-switch="splitTunnel"><i></i></button></div><div class="setting-row"><div><b>Bypass local network</b><small>Keep local devices reachable.</small></div><button class="switch" role="switch" aria-checked="true" data-switch="localBypass"><i></i></button></div><div class="field-row"><label for="allowIps">Allowed IP addresses</label><textarea id="allowIps" rows="4" placeholder="192.168.1.0/24&#10;10.0.0.0/8"></textarea></div><button class="save-button" id="saveRoutes">Save routing rules <span>↗</span></button></section></div>
+      </section>
 
-<section class="view" id="view-profile"><div class="view-heading"><div><p class="eyebrow">ACCOUNT / PROFILE</p><h1>Account <span>overview.</span></h1><p class="page-subtitle">Manage your profile and account preferences.</p></div><span class="demo-badge">GUEST PREVIEW</span></div>
-<div class="profile-grid"><article class="profile-card"><div class="profile-cover"></div><div class="profile-details"><span class="avatar large">V</span><div><h2>Guest account</h2><p>guest@example.com</p></div><span class="plan-badge">FREE PLAN</span></div><div class="profile-facts"><div><small>ACCOUNT ID</small><b>Not assigned</b></div><div><small>MEMBER SINCE</small><b>Preview mode</b></div><div><small>ACCOUNT STATUS</small><b>Not authenticated</b></div></div><div class="profile-actions"><button class="primary-button" id="signInButton">Sign in</button><button class="secondary-button" id="createAccountButton">Create account</button></div></article>
-<article class="section-panel"><p class="eyebrow">ACCOUNT SECURITY</p><h2>Security controls</h2><div class="setting-row"><div><b>Password & sign-in</b><small>Authentication is not connected.</small></div><span class="coming-soon">PLANNED</span></div><div class="setting-row"><div><b>Two-factor authentication</b><small>Additional account protection.</small></div><span class="coming-soon">PLANNED</span></div><div class="setting-row"><div><b>Active sessions</b><small>Session management will appear here.</small></div><span class="coming-soon">PLANNED</span></div></article>
-<article class="section-panel profile-billing"><div class="section-heading"><div><p class="eyebrow">SUBSCRIPTION</p><h2>Current plan</h2></div><span class="plan-badge">FREE PLAN</span></div><div class="profile-facts"><div><small>PLAN</small><b>Free preview</b></div><div><small>RENEWAL</small><b>Not scheduled</b></div><div><small>PAYMENTS</small><b>None</b></div></div><button class="text-action" data-nav="plans">Compare plans →</button></article></div></section>
+      <section class="page" id="page-security">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PRIVACY CONTROLS</div><h1>Stay in <em>control.</em></h1><p class="subhead">A few thoughtful layers between you and the noise.</p></div><span class="billing-pill">DEVICE SETTINGS</span></div>
+        <section class="surface security-list"><div class="security-row"><span class="security-icon">⛨</span><div><b>Kill Switch</b><small>Block internet access if the VPN tunnel unexpectedly disconnects.</small></div><button class="switch" role="switch" aria-checked="false" data-switch="killSwitch"><i></i></button></div><div class="security-row"><span class="security-icon">◈</span><div><b>Private DNS</b><small>Use a private DNS resolver while connected.</small></div><button class="switch" role="switch" aria-checked="true" data-switch="dnsProtection"><i></i></button></div><div class="security-row"><span class="security-icon">⌑</span><div><b>IPv6 leak protection</b><small>Prevent IPv6 traffic from bypassing the tunnel.</small></div><button class="switch" role="switch" aria-checked="true" data-switch="ipv6Protection"><i></i></button></div><div class="security-row"><span class="security-icon">⌁</span><div><b>Auto-connect on untrusted Wi-Fi</b><small>Automatically protect your connection on public networks.</small></div><button class="switch" role="switch" aria-checked="false" data-switch="autoConnect"><i></i></button></div></section><div class="security-disclaimer"><span>✦</span><p>These controls currently save as local interface preferences. They do not change operating-system network security until the native VPN client is integrated.</p></div>
+      </section>
 
-<section class="view" id="view-settings"><div class="view-heading"><div><p class="eyebrow">SYSTEM / PREFERENCES</p><h1>Application <span>settings.</span></h1><p class="page-subtitle">Tune the app experience and future connection controls.</p></div><span class="demo-badge">LOCAL PREVIEW</span></div>
-<div class="settings-grid">
-<article class="section-panel settings-card"><p class="eyebrow">GENERAL</p><h2>Interface</h2><div class="setting-row"><div><b>Language</b><small>Application interface language.</small></div><span class="setting-value">English</span></div><div class="setting-row"><div><b>Desktop notifications</b><small>Connection and app updates.</small></div><button class="switch" data-setting="notifications" role="switch" aria-checked="true"><i></i></button></div><div class="setting-row"><div><b>Sound effects</b><small>Subtle sounds for key interactions.</small></div><button class="switch" data-setting="sounds" role="switch" aria-checked="false"><i></i></button></div><div class="setting-row"><div><b>Reduced motion</b><small>Use calmer transitions and fewer particles.</small></div><button class="switch" data-setting="reducedMotion" role="switch" aria-checked="false"><i></i></button></div></article>
-<article class="section-panel settings-card"><p class="eyebrow">CONNECTION</p><h2>VPN controls</h2><div class="setting-row"><div><b>Preferred server</b><small>Choose the default location.</small></div><button class="text-action" id="preferredServerButton">Germany · Frankfurt →</button></div><div class="setting-row"><div><b>Protocol</b><small>Secure tunnelling technology.</small></div><span class="setting-value">WireGuard</span></div><div class="setting-row"><div><b>Auto-connect</b><small>Requires a native VPN client.</small></div><button class="switch disabled" role="switch" aria-checked="false" disabled><i></i></button></div><div class="setting-row"><div><b>Kill Switch</b><small>Requires an active system tunnel.</small></div><button class="switch disabled" role="switch" aria-checked="false" disabled><i></i></button></div></article>
-<article class="section-panel settings-card"><p class="eyebrow">SECURITY</p><h2>Privacy controls</h2><div class="setting-row"><div><b>DNS protection</b><small>Backend integration required.</small></div><span class="coming-soon">NOT ACTIVE</span></div><div class="setting-row"><div><b>Encryption</b><small>WireGuard standard cipher suite.</small></div><span class="setting-value">ChaCha20</span></div><div class="setting-row"><div><b>Ping Test</b><small>Local preview events only.</small></div><button class="text-action" id="viewLogsButton">View logs →</button></div></article>
-<article class="section-panel settings-card"><p class="eyebrow">ADVANCED</p><h2>Application</h2><div class="setting-row"><div><b>Version</b><small>POMOGITE VPN web preview.</small></div><span class="setting-value">0.2.0</span></div><div class="setting-row"><div><b>Platform</b><small>Progressive Web App.</small></div><span class="setting-value">PWA</span></div><div class="setting-row"><div><b>Troubleshooting</b><small>Guided diagnostics for future tunnels.</small></div><button class="text-action" id="troubleshootingButton">Open guide →</button></div></article>
-</div></section>
-</div>
-<footer class="main-footer"><span>© 2026 POMOGITE VPN</span><span>PRIVATE BY DESIGN <i></i> BUILT FOR EVERYDAY USE</span></footer>
-</main></div>
-<nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-nav="dashboard"><span>▦</span><small>Dashboard</small></button><button data-nav="servers"><span>◎</span><small>Servers</small></button><button data-nav="statistics"><span>▥</span><small>Statistics</small></button><button data-nav="ping"><span>⌁</span><small>Ping</small></button><button data-nav="plans"><span>◇</span><small>Plan</small></button><button data-nav="profile"><span>◉</span><small>Profile</small></button></nav>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<dialog class="app-dialog" id="appDialog"><form method="dialog"><button class="dialog-close" aria-label="Close dialog">×</button><span class="dialog-spark">⌁</span><p class="eyebrow" id="dialogEyebrow">POMOGITE VPN</p><h2 id="dialogTitle">A note from your network</h2><p id="dialogMessage">This area is part of the interface preview.</p><button class="primary-button dialog-confirm">Understood</button></form></dialog>
-<script src="./app.js"></script></body></html>
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR SPACE</div><h1>Make it <em>yours.</em></h1><p class="subhead">A few details to make MRYT feel like home.</p></div></div>
+        <div class="settings-grid"><section class="surface settings-card"><div class="surface-heading"><span class="section-kicker">PREFERENCES</span></div><div class="setting-row"><div><b>Snowfall effects</b><small>Seasonal atmosphere across the interface.</small></div><button class="switch" role="switch" aria-checked="true" data-switch="snow"><i></i></button></div><div class="setting-row"><div><b>Reduce motion</b><small>Keep transitions subtle and calm.</small></div><button class="switch" role="switch" aria-checked="false" data-switch="reducedMotion"><i></i></button></div><div class="setting-row"><div><b>Connection notifications</b><small>Show a message when connection state changes.</small></div><button class="switch" role="switch" aria-checked="true" data-switch="notifications"><i></i></button></div><div class="field-row"><label for="languageSelect">Interface language</label><select id="languageSelect"><option>English</option><option selected>Русский</option><option>Deutsch</option></select></div></section><section class="surface settings-card account-card"><div class="surface-heading"><span class="section-kicker">ACCOUNT</span><span class="tag-preview">GUEST MODE</span></div><div class="account-profile"><span class="avatar large">V</span><div><b>Viktoria</b><small>Personal account · Free</small></div></div><div class="account-detail"><span>Email</span><b>Not connected</b></div><div class="account-detail"><span>Devices</span><b>1 / 1</b></div><div class="account-detail"><span>Member since</span><b>Today</b></div><button class="save-button" id="accountAction">Account setup <span>↗</span></button></section></div>
+      </section>
+    </main>
+  </div>
+  <nav class="mobile-nav"><button class="active" data-page="overview"><span>⌂</span><small>Home</small></button><button data-page="locations"><span>◎</span><small>Places</small></button><button data-page="plans"><span>◇</span><small>Plans</small></button><button data-page="settings"><span>⚙</span><small>Settings</small></button></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
