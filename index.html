@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050507"><meta name="color-scheme" content="dark">
-<meta name="description" content="POMOGITE VPN — Your private winter network.">
-<title>POMOGITE VPN — Private Winter Network</title>
+<meta name="description" content="POMOGITE VPN — Find your quiet place in the storm.">
+<title>POMOGITE VPN — Aurora Gate</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,30 +22,115 @@
 <header class="mobile-header"><b>POMOGITE <em>VPN</em></b><button class="icon-btn" data-nav="profile">V</button></header>
 <div class="views">
 <section class="view active" id="view-dashboard">
-<div class="dashboard-heading"><div><p class="eyebrow">YOUR DIGITAL SAFE SPACE</p><h1>Welcome to your <span>winter network.</span></h1><p class="subtitle">A quieter, safer corner of the internet. Wherever you are.</p></div><div class="private-chip">✧ <span><b>PRIVATE BY DESIGN</b><small>Built for a calmer connection</small></span></div></div>
-<div class="garland" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 18 C130 20 130 82 250 64 S390 7 500 28 S690 87 790 55 S920 10 1000 20"/></svg>
-<i style="--x:1%;--y:18px;--c:#ff67c7;--d:0s"></i><i style="--x:10.8%;--y:31px;--c:#a78bfa;--d:-0.23s"></i><i style="--x:20.6%;--y:57px;--c:#7dd3fc;--d:-0.46s"></i><i style="--x:30.400000000000002%;--y:65px;--c:#ff83d8;--d:-0.6900000000000001s"></i><i style="--x:40.2%;--y:28px;--c:#f6d69a;--d:-0.92s"></i><i style="--x:50%;--y:22px;--c:#ff67c7;--d:-1.1500000000000001s"></i><i style="--x:59.800000000000004%;--y:46px;--c:#a78bfa;--d:-1.3800000000000001s"></i><i style="--x:69.60000000000001%;--y:64px;--c:#7dd3fc;--d:-1.61s"></i><i style="--x:79.4%;--y:57px;--c:#ff83d8;--d:-1.84s"></i><i style="--x:89.2%;--y:29px;--c:#f6d69a;--d:-2.0700000000000003s"></i><i style="--x:99%;--y:18px;--c:#ff67c7;--d:-2.3000000000000003s"></i></div>
-<div class="dashboard-layout"><section class="connection-stage">
-<div class="connection-state"><i id="stateIndicator"></i><b id="connectionStatusText">DISCONNECTED</b><small id="connectionHint">SIMULATED CONNECTION</small></div>
-<div class="globe-scene" id="globeScene"><div class="globe-halo"></div><div class="snow-globe" id="snowGlobe">
-<div class="globe-interior">
-<div class="globe-moon"></div><div class="mountains"></div>
-<div class="cabin"><div class="roof"></div><div class="chimney"></div><div class="smoke"></div><div class="window w1"></div><div class="window w2"></div><div class="door"></div></div>
-<div class="pine pine-left"><i></i><i></i><i></i></div><div class="pine pine-right"><i></i><i></i><i></i></div><div class="snow-ground"></div>
-<canvas id="globeSnow" class="globe-snow"></canvas><div class="glass-shine"></div><div class="glass-rim"></div>
-<div class="center-snowflake" id="centerSnowflake">❄</div>
-</div></div>
-<div class="globe-base"><div class="base-frost"></div><div class="base-top"></div><div class="base-body"><span class="base-emblem">✧ &nbsp; F R O S T L I N E &nbsp; ✧</span><button class="connect-button" id="connectButton" aria-pressed="false"><span id="connectIcon">⏻</span><b id="connectButtonLabel">CONNECT</b><span>↗</span></button><small id="baseCaption">YOUR PRIVATE ROUTE STARTS HERE</small></div><div class="base-foot"></div></div></div>
-<p class="connection-caption" id="heroCaption">Your winter route is waiting.</p><p class="demo-disclaimer">INTERFACE PREVIEW · NO VPN TUNNEL IS ACTIVE</p>
+<div class="dashboard-heading">
+  <div>
+    <p class="eyebrow">PRIVATE CONNECTION / WINTER EDITION 01</p>
+    <h1>Find your quiet place <span>in the storm.</span></h1>
+    <p class="subtitle">A private route through a brighter, calmer internet.</p>
+  </div>
+  <div class="season-chip"><span class="season-star">✧</span><span><b>THE AURORA GATE</b><small>YOUR PRIVATE WINTER NETWORK</small></span></div>
+</div>
+
+<div class="dashboard-layout">
+<section class="connection-stage">
+  <div class="stage-topline">
+    <div class="connection-state" data-state="disconnected"><i id="stateIndicator"></i><b id="connectionStatusText">DISCONNECTED</b><small id="connectionHint">PREVIEW MODE</small></div>
+    <span class="stage-coordinate">68° 57' N <i>✦</i> 33° 05' E</span>
+  </div>
+
+  <div class="aurora-stage" id="auroraScene">
+    <div class="aurora-haze haze-one"></div><div class="aurora-haze haze-two"></div>
+    <div class="aurora-ribbon ribbon-one"></div><div class="aurora-ribbon ribbon-two"></div><div class="aurora-ribbon ribbon-three"></div>
+    <svg class="portal-art" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A luminous winter portal opening into a snow-covered forest beneath the northern lights">
+      <defs>
+        <linearGradient id="portalSky" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#142d47"/><stop offset=".38" stop-color="#191329"/><stop offset=".72" stop-color="#0b101e"/><stop offset="1" stop-color="#06080f"/></linearGradient>
+        <linearGradient id="portalMetal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#10121b"/><stop offset=".13" stop-color="#626b80"/><stop offset=".24" stop-color="#161a27"/><stop offset=".48" stop-color="#3b4055"/><stop offset=".7" stop-color="#131622"/><stop offset=".87" stop-color="#8991a4"/><stop offset="1" stop-color="#10121b"/></linearGradient>
+        <linearGradient id="portalEdge" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#80e4ff"/><stop offset=".3" stop-color="#bb9dff"/><stop offset=".56" stop-color="#ff70d7"/><stop offset=".8" stop-color="#a1eaff"/><stop offset="1" stop-color="#7ee7ff"/></linearGradient>
+        <linearGradient id="portalFloor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#effaff"/><stop offset=".22" stop-color="#aebfd2"/><stop offset=".45" stop-color="#59657a"/><stop offset="1" stop-color="#151a28"/></linearGradient>
+        <linearGradient id="pineShade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b3641"/><stop offset=".5" stop-color="#0c1e2b"/><stop offset="1" stop-color="#07111a"/></linearGradient>
+        <linearGradient id="auroraFill" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#6ce8ed" stop-opacity="0"/><stop offset=".28" stop-color="#58dfd7" stop-opacity=".38"/><stop offset=".57" stop-color="#ca7fff" stop-opacity=".39"/><stop offset=".82" stop-color="#ff6ecb" stop-opacity=".24"/><stop offset="1" stop-color="#6ce8ed" stop-opacity="0"/></linearGradient>
+        <radialGradient id="portalGlow"><stop stop-color="#d9b8ff" stop-opacity=".48"/><stop offset=".4" stop-color="#6fcbf8" stop-opacity=".16"/><stop offset="1" stop-color="#0a0c17" stop-opacity="0"/></radialGradient>
+        <filter id="portalBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
+        <filter id="portalGlowFilter" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <clipPath id="portalOpening"><path d="M300 425V235A150 150 0 0 1 600 235V425Z"/></clipPath>
+      </defs>
+      <ellipse cx="450" cy="455" rx="340" ry="27" fill="#020309" opacity=".8"/>
+      <ellipse cx="450" cy="444" rx="302" ry="18" fill="none" stroke="#8acbe5" stroke-opacity=".22" stroke-width="2"/>
+      <ellipse cx="450" cy="444" rx="266" ry="10" fill="none" stroke="#ff73d7" stroke-opacity=".22" stroke-width="2"/>
+      <g clip-path="url(#portalOpening)">
+        <rect x="285" y="75" width="330" height="360" fill="url(#portalSky)"/>
+        <ellipse cx="450" cy="235" rx="210" ry="210" fill="url(#portalGlow)"/>
+        <path class="svg-aurora" d="M260 205C330 94 369 97 420 184S508 253 548 142 625 79 660 118" fill="none" stroke="url(#auroraFill)" stroke-width="67" filter="url(#portalBlur)"/>
+        <path class="svg-aurora thin" d="M278 196C348 93 375 123 427 190S511 220 551 142 616 92 643 122" fill="none" stroke="#9cecf1" stroke-opacity=".44" stroke-width="3" filter="url(#portalGlowFilter)"/>
+        <path d="M280 328L345 229 401 298 465 211 535 302 585 224 646 332V435H280Z" fill="#25364b" opacity=".88"/>
+        <path d="M284 346L366 257 422 326 488 245 546 321 603 251 642 345V435H284Z" fill="#111e2e"/>
+        <path d="M375 251l29 54-23-18-9 13-7-10-12 3z M465 211l23 34-16-13-11 8-10-10z M585 224l18 27-13-9-9 7-6-10z" fill="#e2eff7" opacity=".78"/>
+        <g fill="url(#pineShade)">
+          <path d="M318 417L346 336 332 348 360 291 347 303 375 248 404 305 390 296 416 353 400 344 425 417Z"/>
+          <path d="M555 418L578 348 565 357 592 302 579 311 602 262 630 316 617 307 642 361 628 352 650 418Z"/>
+          <path d="M407 420L426 370 415 378 438 333 426 340 449 299 472 344 460 338 482 381 468 374 488 420Z" opacity=".76"/>
+        </g>
+        <g fill="#e9f8ff" opacity=".68"><path d="M375 251l29 54-23-18-9 13-7-10-12 3z"/><path d="M602 265l28 52-22-17-10 12-8-10-10 3z"/><path d="M449 301l23 43-18-13-7 10-7-9-9 2z"/></g>
+        <path d="M286 405C348 383 381 397 425 392S526 381 616 407V445H286Z" fill="url(#portalFloor)"/>
+        <path d="M295 407C367 388 394 404 448 398S547 391 605 409" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="3"/>
+        <path d="M314 424C385 406 414 420 450 414S531 409 591 424" fill="none" stroke="#bce9ff" stroke-opacity=".3" stroke-width="2"/>
+        <g fill="#fff"><circle cx="348" cy="160" r="2"/><circle cx="387" cy="130" r="1.5"/><circle cx="520" cy="152" r="2"/><circle cx="561" cy="191" r="1.2"/><circle cx="430" cy="112" r="1.4"/><circle cx="474" cy="170" r="1.3"/><circle cx="330" cy="244" r="1.3"/><circle cx="578" cy="290" r="1.6"/></g>
+      </g>
+      <path d="M272 432V226A178 178 0 0 1 628 226V432" fill="none" stroke="#05070c" stroke-width="42" stroke-linecap="round"/>
+      <path d="M272 432V226A178 178 0 0 1 628 226V432" fill="none" stroke="url(#portalMetal)" stroke-width="34" stroke-linecap="round"/>
+      <path d="M272 432V226A178 178 0 0 1 628 226V432" fill="none" stroke="url(#portalEdge)" stroke-opacity=".84" stroke-width="3.3" stroke-linecap="round" filter="url(#portalGlowFilter)"/>
+      <path d="M286 427V228A164 164 0 0 1 614 228V427" fill="none" stroke="#d8f6ff" stroke-opacity=".52" stroke-width="1.5"/>
+      <path d="M256 431H644" stroke="#d2e8f4" stroke-opacity=".48" stroke-width="4"/>
+      <path d="M276 439H624" stroke="#ff7cdd" stroke-opacity=".46" stroke-width="2" filter="url(#portalGlowFilter)"/>
+      <g fill="none" stroke="#c7d7e8" stroke-opacity=".26" stroke-width="2"><path d="M256 331v50M644 331v50M268 171l16 -7M632 164l16 7"/></g>
+      <g fill="#e8f7ff" opacity=".88" filter="url(#portalGlowFilter)"><circle cx="272" cy="228" r="4"/><circle cx="628" cy="228" r="4"/><circle cx="450" cy="48" r="3"/></g>
+      <path d="M292 443Q450 468 608 443" fill="none" stroke="#eef8ff" stroke-opacity=".17" stroke-width="2"/>
+    </svg>
+    <canvas id="portalSnow" class="portal-snow" aria-hidden="true"></canvas>
+    <svg class="portal-crystal" id="portalCrystal" viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 5V95M5 50H95M18 18L82 82M82 18L18 82"/>
+        <path d="M50 5L43 14M50 5L57 14M50 95L43 86M50 95L57 86"/>
+        <path d="M5 50L14 43M5 50L14 57M95 50L86 43M95 50L86 57"/>
+        <path d="M18 18L30 20M18 18L20 30M82 82L70 80M82 82L80 70M82 18L70 20M82 18L80 30M18 82L30 80M18 82L20 70"/>
+      </g>
+    </svg>
+    <div class="portal-mark"><span>POLAR</span><i>✦</i><span>GATE / 01</span></div>
+    <div class="portal-ground-glow"></div>
+  </div>
+
+  <div class="connect-area">
+    <button class="connect-button" id="connectButton" type="button" aria-pressed="false">
+      <span class="connect-button-icon" id="connectIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6.3 5.7a8.2 8.2 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span class="connect-button-copy"><b id="connectButtonLabel">CONNECT</b><small id="connectButtonHint">OPEN YOUR PRIVATE ROUTE</small></span>
+      <span class="connect-button-arrow">↗</span>
+    </button>
+    <p class="connection-caption" id="heroCaption">Your winter route is waiting.</p>
+    <p class="demo-disclaimer">INTERFACE PREVIEW · NO VPN TUNNEL IS ACTIVE</p>
+  </div>
 </section>
 <aside class="dashboard-side">
-<article class="info-card location-card"><div class="card-topline"><span>CURRENT LOCATION</span><small class="sample-label">● SAMPLE DATA</small></div><button class="location-select" id="openServers"><span class="country-code" id="countryCode">DE</span><span><b id="currentServerName">Germany · Frankfurt</b><small id="currentServerProtocol">WireGuard · DE-01</small></span><i>↗</i></button><div class="location-metrics"><div><small>DEMO PING</small><b id="currentPing">24 <em>ms</em></b></div><div><small>SERVER LOAD</small><b id="currentLoad">32<em>%</em></b></div><div><small>PROTOCOL</small><b>WG <em>1.0</em></b></div></div><button class="text-link" data-nav="servers">Explore locations →</button></article>
-<article class="info-card privacy-card"><div class="privacy-orbit">✳</div><p class="eyebrow">YOUR PRIVACY, FIRST</p><h2>Invisible.<br><span>Not unreachable.</span></h2><p>A calmer corner of the internet, designed around your privacy.</p><div class="privacy-tags"><span>ENCRYPTED ROUTES</span><span>PREVIEW MODE</span></div></article>
-<article class="mini-session"><span>◷ &nbsp; SESSION DURATION</span><b id="sessionDuration">00:00:00</b><small id="sessionCaption">Not connected</small></article>
-</aside></div>
-<div class="dashboard-bottom"><div><p class="eyebrow">A LITTLE MORE PEACE OF MIND</p><h2>Winter outside. <span>Privacy inside.</span></h2></div><div class="feature-pills"><span>✧ Thoughtful design</span><span>❄ Live winter atmosphere</span><span>⌁ WireGuard ready</span></div></div>
-</section>
-<section class="view" id="view-servers"><div class="view-heading"><div><p class="eyebrow">YOUR GLOBAL ROUTES</p><h1>Find your <span>way through.</span></h1><p class="subtitle">Choose a location for your private route.</p></div><span class="demo-tag"><b id="serverCount">08</b> LOCATIONS</span></div>
+  <article class="info-card location-card">
+    <div class="card-topline"><span>CURRENT LOCATION</span><small class="sample-label">● SAMPLE DATA</small></div>
+    <button class="location-select" id="openServers"><span class="country-code" id="countryCode">DE</span><span><b id="currentServerName">Germany · Frankfurt</b><small id="currentServerProtocol">WireGuard · DE-01</small></span><i>↗</i></button>
+    <div class="location-metrics"><div><small>DEMO PING</small><b id="currentPing">24 <em>ms</em></b></div><div><small>SERVER LOAD</small><b id="currentLoad">32<em>%</em></b></div><div><small>PROTOCOL</small><b>WG <em>1.0</em></b></div></div>
+    <button class="text-link" data-nav="servers">Explore locations →</button>
+  </article>
+  <article class="info-card route-card">
+    <div class="route-card-icon">⌁</div><p class="eyebrow">A PRIVATE WAY THROUGH</p>
+    <h2>Less noise.<br><span>More freedom.</span></h2>
+    <p>Your route is designed to feel quiet, focused and yours.</p>
+    <div class="route-card-foot"><span>WIREGUARD READY</span><i></i><span>PREVIEW MODE</span></div>
+  </article>
+  <article class="mini-session"><span>◷ &nbsp; SESSION DURATION</span><b id="sessionDuration">00:00:00</b><small id="sessionCaption">Not connected</small></article>
+  <div class="side-weather"><span class="weather-icon">❄</span><span><b>WINTER ATMOSPHERE</b><small>Snowfall across your workspace</small></span><i>LIVE</i></div>
+</aside>
+</div>
+<div class="dashboard-bottom">
+  <div><p class="eyebrow">A LITTLE MORE PEACE OF MIND</p><h2>Winter outside. <span>Privacy inside.</span></h2></div>
+  <div class="feature-pills"><span>✧ Thoughtful design</span><span>❄ Live winter atmosphere</span><span>⌁ WireGuard ready</span></div>
+</div>
+</section><section class="view" id="view-servers"><div class="view-heading"><div><p class="eyebrow">YOUR GLOBAL ROUTES</p><h1>Find your <span>way through.</span></h1><p class="subtitle">Choose a location for your private route.</p></div><span class="demo-tag"><b id="serverCount">08</b> LOCATIONS</span></div>
 <div class="server-toolbar"><label class="search-box">⌕ <input id="serverSearch" type="search" placeholder="Search countries or cities..."></label><select id="serverSort"><option value="recommended">Recommended</option><option value="ping">Lowest ping</option><option value="country">Country</option></select></div>
 <div class="filter-row" id="serverFilters"><button class="filter-chip active" data-filter="all">All locations</button><button class="filter-chip" data-filter="europe">Europe</button><button class="filter-chip" data-filter="americas">Americas</button><button class="filter-chip" data-filter="favorites">Favorites ♡</button></div><div class="server-grid" id="serverList"></div><p class="screen-footnote">Sample locations and latency values. Availability is not connected to a live server network.</p></section>
 <section class="view" id="view-statistics"><div class="view-heading"><div><p class="eyebrow">YOUR NETWORK SNAPSHOT</p><h1>Numbers with <span>context.</span></h1><p class="subtitle">A clear view of your connection activity.</p></div><span class="demo-tag">DEMO DATA</span></div>
