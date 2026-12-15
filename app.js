@@ -57,14 +57,30 @@ if(next==="connecting"){
 let trainFrame=0,trainEpoch=0;
 function trainTick(now){
  if(state.connection!=="connected"||state.settings.reducedMotion){trainFrame=0;return}
- const angle=(now-trainEpoch)*.00019,rx=42,ry=8.5,cx=50,cy=84,sn=Math.sin(angle),cs=Math.cos(angle);
- const x=cx+rx*cs,y=cy+ry*sn,tangent=Math.atan2(ry*cs,-rx*sn)*180/Math.PI,rotate=Math.max(-27,Math.min(27,tangent)),scale=.68+.25*((sn+1)/2);
+ const angle=(now-trainEpoch)*.00014;
+ const rx=42.6,ry=7.4,cx=50,cy=77;
+ const sn=Math.sin(angle),cs=Math.cos(angle);
+ const x=cx+rx*cs,y=cy+ry*sn;
+ const tangent=Math.atan2(ry*cs,-rx*sn)*180/Math.PI;
+ const rotate=Math.max(-28,Math.min(28,tangent));
+ const scale=.76+.18*((sn+1)/2);
  const train=$("#trainSprite");
- if(train){train.style.left=x+"%";train.style.top=y+"%";train.style.transform="translate(-50%,-50%) rotate("+rotate+"deg) scale("+scale+")";train.style.zIndex=sn>0?"8":"1";train.style.opacity="1"}
+ if(train){
+  train.style.left=x+"%";
+  train.style.top=y+"%";
+  train.style.transform="translate(-50%,-50%) rotate("+rotate+"deg) scale("+scale+")";
+  train.style.zIndex=sn>0?"9":"3";
+  train.style.opacity="1";
+ }
  trainFrame=requestAnimationFrame(trainTick);
 }
 function startTrain(){if(trainFrame||state.settings.reducedMotion)return;trainEpoch=performance.now();trainFrame=requestAnimationFrame(trainTick)}
-function stopTrain(){if(trainFrame)cancelAnimationFrame(trainFrame);trainFrame=0;const train=$("#trainSprite");if(train){train.style.left="18%";train.style.top="86%";train.style.transform="translate(-50%,-50%) scale(.78)";train.style.zIndex="8"}}
+function stopTrain(){
+ if(trainFrame)cancelAnimationFrame(trainFrame);
+ trainFrame=0;
+ const train=$("#trainSprite");
+ if(train){train.style.left="18%";train.style.top="81%";train.style.transform="translate(-50%,-50%) scale(.78)";train.style.zIndex="9"}
+}
 function updateDuration(){if(!state.started)return;const s=Math.floor((Date.now()-state.started)/1000);$("#sessionDuration").textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,"0")).join(":")}
 function renderServers(){const query=$("#serverSearch").value.trim().toLowerCase(),sort=$("#serverSort").value;let list=servers.filter(s=>(s.country+" "+s.city+" "+s.code).toLowerCase().includes(query)&&(state.filter==="all"||state.filter==="favorites"&&state.favorites.has(s.id)||s.region===state.filter));if(sort==="ping")list.sort((a,b)=>a.ping-b.ping);if(sort==="country")list.sort((a,b)=>a.country.localeCompare(b.country));if(sort==="recommended")list.sort((a,b)=>(b.recommended?1:0)-(a.recommended?1:0));$("#serverList").innerHTML=list.length?list.map(s=>'<article class="server-row '+(s.id===state.selectedServer?"selected":"")+'" data-server="'+s.id+'"><span class="server-flag">'+s.flag+'</span><span class="server-main"><b>'+s.country+' · '+s.city+'</b><small>'+s.code+' · WireGuard · sample location</small></span><span class="server-meta"><b>'+s.ping+' ms</b><small>'+s.load+'% load</small></span><button class="favorite '+(state.favorites.has(s.id)?"active":"")+'" data-favorite="'+s.id+'" aria-label="Toggle favorite">'+(state.favorites.has(s.id)?"★":"☆")+'</button></article>').join(""):'<div class="section-panel">No matching locations. Try another search or filter.</div>'}
 function renderPing(){$("#pingResults").innerHTML=[...servers].sort((a,b)=>a.ping-b.ping).map(s=>'<button class="ping-result-row '+(s.id===state.selectedServer?"selected":"")+'" data-ping-server="'+s.id+'"><span class="server-flag">'+s.flag+'</span><span class="server-main"><b>'+s.city+'</b><small>'+s.country+' · sample measurement</small></span><b>'+s.ping+' ms</b></button>').join("")}
@@ -95,14 +111,14 @@ function makeSprite(size,variant){
  s.beginPath();s.arc(mid,mid,size*.055,0,Math.PI*2);s.fillStyle="#efffff";s.fill();
  return sprite;
 }
-const sprites=[makeSprite(40,0),makeSprite(28,0),makeSprite(14,1)];
+const sprites=[makeSprite(56,0),makeSprite(42,0),makeSprite(18,1)];
 function resize(){
  const rect=canvas.getBoundingClientRect();
  const dpr=Math.min(window.devicePixelRatio||1,1.05);
  width=Math.max(1,rect.width);height=Math.max(1,rect.height);
  canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));
  ctx.setTransform(dpr,0,0,dpr,0,0);
- flakes=Array.from({length:count},()=>({x:rnd(0,width),y:rnd(0,height),size:rnd(5.5,13),speed:rnd(.35,1.25),drift:rnd(-.3,.3),phase:rnd(0,6.28),rotation:rnd(0,6.28),spin:rnd(-.008,.008),alpha:rnd(.26,.72),sprite:Math.random()>.72?2:(Math.random()>.5?0:1),depth:Math.random()}));
+ flakes=Array.from({length:count},()=>({x:rnd(0,width),y:rnd(0,height),size:rnd(9,18),speed:rnd(.35,1.25),drift:rnd(-.3,.3),phase:rnd(0,6.28),rotation:rnd(0,6.28),spin:rnd(-.008,.008),alpha:rnd(.38,.86),sprite:Math.random()>.72?2:(Math.random()>.5?0:1),depth:Math.random()}));
 }
 function draw(t){
  if(document.hidden||state.settings.reducedMotion){frame=0;return}
@@ -126,7 +142,7 @@ function start(){if(!frame&&!state.settings.reducedMotion)frame=requestAnimation
 function stop(){if(frame)cancelAnimationFrame(frame);frame=0}
 resize();start();return{start,stop,resize};
 }
-const snow=createSnow($("#globalSnow"),window.innerWidth<760?30:58);
+const snow=createSnow($("#globalSnow"),window.innerWidth<760?40:76);
 $$("[data-nav]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();navigate(button.dataset.nav)}));
 $("#connectButton").addEventListener("click",toggleConnection);$("#openServers").addEventListener("click",()=>navigate("servers"));$("#notificationsButton").addEventListener("click",()=>showDialog("No new notifications","Connection and account notifications will appear here when the service is connected.","NOTIFICATIONS"));
 $("#serverSearch").addEventListener("input",renderServers);$("#serverSort").addEventListener("change",renderServers);$("#serverFilters").addEventListener("click",event=>{const b=event.target.closest("[data-filter]");if(!b)return;state.filter=b.dataset.filter;$$("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderServers()});
