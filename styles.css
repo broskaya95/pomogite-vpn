@@ -58,3 +58,5 @@ body.reduce-effects .global-snow{opacity:.3}body.reduce-effects .garland i{anima
 @media(max-width:390px){.globe-scene{height:455px}.snow-globe{width:76%}.globe-base{top:68.5%;width:91%}.train-railway{width:122%}}
 @media(prefers-reduced-motion:reduce){.center-snowflake,.connect-button,.globe-scene.connecting .snow-globe{animation:none!important;transition:none!important}}
 body.reduce-effects .center-snowflake{animation:none}
+
+.garland.connected i{animation-duration:1.35s;filter:brightness(1.7)}.garland.connected i:after{opacity:1;box-shadow:0 0 16px currentColor,0 0 30px currentColor}
