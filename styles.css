@@ -57,3 +57,24 @@
 .sentinel-scene:after{z-index:4;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 23%,transparent 75%,rgba(0,0,0,.28));box-shadow:inset 0 0 0 1px rgba(255,255,255,.025);pointer-events:none}
 @media(max-width:760px){.global-snow{opacity:.85}.scene-snow{opacity:.9}.sentinel-art{width:115%}}
 @media(prefers-reduced-motion:reduce){.sentinel-art,.sentinel-art .sentinel-eyes{animation:none!important}}
+
+/* Performance and visual pass: one low-DPI snow canvas, no giant blur filters */
+.global-snow{z-index:4;opacity:.76;mix-blend-mode:normal;contain:strict;will-change:contents}
+.ambient{display:none!important}
+.sentinel-scene{background:radial-gradient(ellipse at 50% 43%,rgba(54,111,126,.19),transparent 46%),linear-gradient(155deg,#101d28,#0b141d 62%,#091118)}
+.sentinel-scene:before{content:"";position:absolute;z-index:0;inset:0;background:radial-gradient(ellipse at 50% 32%,rgba(135,213,218,.08),transparent 44%);pointer-events:none}
+.sentinel-art{width:min(100%,650px);filter:none!important;transform-origin:50% 60%;animation:probe-float 7s ease-in-out infinite}
+@keyframes probe-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.probe-orbit{transform-origin:350px 232px;animation:probe-orbit 90s linear infinite}
+@keyframes probe-orbit{to{transform:rotate(360deg)}}
+.probe-core{transform-origin:350px 231px;animation:core-turn 36s linear infinite}
+@keyframes core-turn{to{transform:rotate(360deg)}}
+.probe-signal{transform-origin:350px 19px;animation:signal-pulse 3.4s ease-out infinite}
+@keyframes signal-pulse{0%{opacity:.68;transform:scale(.7)}75%,100%{opacity:0;transform:scale(1.7)}}
+.probe-beacons{animation:beacon-pulse 3.2s ease-in-out infinite alternate}
+@keyframes beacon-pulse{from{opacity:.36}to{opacity:1}}
+.sentinel-scene.sentinel-connected .probe-core{animation-duration:12s}
+.sentinel-scene.sentinel-connected .probe-beacons{animation-duration:1.2s;opacity:1}
+.sentinel-scene.sentinel-connected .probe-signal{stroke:#8cf0ca}
+.sentinel-scene:after{z-index:3;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.sentinel-art,.probe-orbit,.probe-core,.probe-signal,.probe-beacons{animation:none!important}}
