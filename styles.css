@@ -2,3 +2,38 @@
 @media(max-width:1100px){.main{padding:0 28px 70px}.dashboard-grid{grid-template-columns:minmax(0,1.4fr) minmax(250px,.9fr)}.connect-card{padding:22px}.location-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.app-shell{display:block}.mobile-brand{display:flex}.crumb{display:none}.sidebar{display:none}.main{padding:0 18px 110px}.topbar{height:72px}.crumb{font-size:11px}.system{display:none}.page{padding-top:34px}.hero{display:block;margin-bottom:25px}.hero h1{font-size:42px;letter-spacing:-2.5px;margin:15px 0 10px}.hero p{font-size:14px;line-height:1.5;max-width:340px}.protection-pill{display:inline-block;margin-top:20px}.dashboard-grid{display:flex;flex-direction:column}.connect-card{min-height:555px;padding:20px 17px;border-radius:21px}.card-topline{font-size:8px;letter-spacing:1.2px;gap:9px}.connect-stage{height:390px}.snow-orb{width:174px;height:174px}.power-button{width:106px;height:106px;border-radius:32px}.connect-copy{margin-top:32px}.connect-status{font-size:10px;letter-spacing:3px}.connect-copy p{font-size:13px}.connection-footer{padding-top:18px}.connection-footer strong{font-size:13px}.secondary-btn{padding:12px 11px;font-size:10px}.right-stack{display:grid;grid-template-columns:1fr}.route-card,.plan-card,.stats-card{padding:21px}.stats-card{min-height:100px}.page-heading{display:block;margin-bottom:24px}.page-heading h1{font-size:38px;letter-spacing:-2.5px}.page-heading p{font-size:13px;line-height:1.5}.network-badge{display:inline-block;margin-top:18px}.location-tools{display:block}.searchbox{min-width:0;width:100%;margin-bottom:12px}.filters{overflow:auto;flex-wrap:nowrap;padding-bottom:7px}.filter{white-space:nowrap}.location-grid{grid-template-columns:1fr}.location-card{padding:15px}.plans-grid,.settings-grid{grid-template-columns:1fr}.activity-row{grid-template-columns:1fr auto}.activity-row .duration{grid-column:1/-1}.mobile-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:30;bottom:0;left:0;right:0;padding:11px 8px calc(11px + env(safe-area-inset-bottom));background:rgba(5,7,13,.92);border-top:1px solid rgba(166,180,214,.16);backdrop-filter:blur(22px)}.mobile-nav button{display:grid;justify-items:center;gap:5px;border:0;background:none;color:#7d869d;font-size:10px;padding:3px}.mobile-nav button span{font-size:21px}.mobile-nav button.active{color:#d5c4ff}.top-actions{gap:8px}.avatar-top{width:38px;height:38px}.icon-btn{width:38px;height:38px}.toast{bottom:100px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* BRØS winter identity refresh */
+.snow-toggle{
+  color:#cbbaff!important;
+  border-color:rgba(193,174,255,.34)!important;
+  background:linear-gradient(145deg,rgba(38,39,65,.92),rgba(12,18,32,.96))!important;
+  box-shadow:inset 0 0 18px rgba(177,157,255,.12),0 0 22px rgba(151,126,230,.12)!important;
+}
+.snow-toggle svg{stroke:#d9ccff!important;filter:drop-shadow(0 0 7px rgba(194,176,255,.72))!important}
+.power-button{background:radial-gradient(circle at 34% 20%,rgba(244,248,255,.28),transparent 42%),linear-gradient(145deg,rgba(83,77,119,.96),rgba(12,19,35,.99))!important}
+.power-button .power-frost{font-size:20px;right:12px;top:9px;color:#eff8ff;text-shadow:0 0 12px #b8dfff,0 0 24px rgba(190,213,255,.65)}
+.power-burst{position:absolute;inset:0;pointer-events:none;opacity:0;border-radius:inherit;background:radial-gradient(circle,rgba(232,246,255,.42) 0 2%,transparent 3% 100%);transform:scale(.3)}
+.connect-card.powering-up .power-burst{animation:winter-burst .95s ease-out}
+.connect-card.powering-up .power-button{animation:power-wake .95s cubic-bezier(.2,.8,.2,1)}
+.connect-card.powering-up .snow-orb:before{animation:halo-surge 1.15s ease-out}
+.connect-card.connected .snow-orb:before{animation:connected-halo 5s ease-in-out infinite}
+.connect-card.connected .power-button{animation:connected-ice-glow 3.2s ease-in-out infinite}
+.connect-card.connected .power-frost{animation:frost-drift 2.4s ease-in-out infinite}
+@keyframes winter-burst{0%{opacity:0;transform:scale(.25)}22%{opacity:1}100%{opacity:0;transform:scale(2.4)}}
+@keyframes power-wake{0%{transform:scale(1)}35%{transform:scale(.94)}68%{transform:scale(1.075)}100%{transform:scale(1)}}
+@keyframes halo-surge{0%{transform:scale(.86);opacity:.2}45%{transform:scale(1.18);opacity:1}100%{transform:scale(1.03);opacity:.45}}
+@keyframes connected-halo{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.09);opacity:1}}
+@keyframes connected-ice-glow{0%,100%{box-shadow:0 0 0 7px rgba(175,147,244,.1),0 0 34px rgba(165,126,255,.24),0 0 65px rgba(128,205,231,.12),inset 0 1px rgba(255,255,255,.3)}50%{box-shadow:0 0 0 11px rgba(175,197,255,.13),0 0 55px rgba(165,181,255,.4),0 0 95px rgba(128,205,231,.2),inset 0 1px rgba(255,255,255,.4)}}
+@media(max-width:760px){
+  .mobile-brand{display:flex!important;align-items:baseline;gap:7px;min-width:0}
+  .crumb{display:none!important}
+  .mobile-brand-main{font-size:25px;letter-spacing:-2px}
+  .mobile-brand-vpn{font-size:10px;letter-spacing:2.5px}
+  .mobile-brand-mark{display:inline-block;font-size:14px;color:#d9ccff;margin-left:2px}
+  .mobile-brand-mark i{color:#8ce8ef}
+  .top-actions{margin-left:auto;gap:9px}
+  .snow-toggle{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 25%,rgba(190,174,255,.2),rgba(14,19,34,.96))!important}
+  .snow-toggle svg{width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){.connect-card.powering-up .power-button,.connect-card.powering-up .power-burst,.connect-card.connected .power-button,.connect-card.connected .snow-orb:before{animation:none!important}}
