@@ -37,3 +37,59 @@
   .snow-toggle svg{width:18px;height:18px}
 }
 @media(prefers-reduced-motion:reduce){.connect-card.powering-up .power-button,.connect-card.powering-up .power-burst,.connect-card.connected .power-button,.connect-card.connected .snow-orb:before{animation:none!important}}
+
+/* Premium connection console — editorial winter direction */
+:root{--violet:#b8a5ee;--cyan:#a7dce5;--green:#a8d7ce}
+.hero{align-items:center;margin-bottom:26px}
+.hero h1{font-size:clamp(34px,3.35vw,48px);line-height:1.04;letter-spacing:-2.2px;margin:13px 0 9px;font-weight:600}
+.hero p{font-size:14px;color:#929bad;letter-spacing:.01em}
+.protection-pill{padding:10px 14px;font-size:8px;letter-spacing:1.25px}
+.connect-card{min-height:0;padding:25px 27px 22px;background:linear-gradient(145deg,rgba(17,26,42,.94),rgba(8,12,23,.97));border-color:rgba(166,187,218,.17);box-shadow:0 22px 70px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.055)}
+.connect-card:before{background:radial-gradient(ellipse at 50% 48%,rgba(150,139,203,.09),transparent 45%);opacity:.8}
+.card-topline{font-size:8px;letter-spacing:1.55px;color:#8f9bb2}
+.secure-state{color:#c4b8ed}
+.secure-state i{background:#b8a5ee;box-shadow:0 0 9px rgba(184,165,238,.65)}
+.connect-stage{height:350px;gap:0}
+.snow-orb{width:218px;height:218px;background:radial-gradient(circle at 50% 50%,rgba(106,119,153,.12),rgba(10,16,29,.28) 58%,transparent 72%);border:1px solid rgba(173,190,224,.22);box-shadow:0 0 0 1px rgba(173,190,224,.06),0 0 0 17px rgba(173,190,224,.025),inset 0 0 38px rgba(159,178,215,.05)}
+.snow-orb:before{inset:-18px;border:1px solid rgba(178,165,224,.17);animation:premium-ring 7s ease-in-out infinite}
+.snow-orb:after{inset:-37px;border:1px solid rgba(150,196,211,.10);animation:premium-ring 9s ease-in-out infinite reverse}
+@keyframes premium-ring{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.035);opacity:1}}
+.orb-shine{inset:18px;background:radial-gradient(ellipse at 50% 12%,rgba(223,234,255,.09),transparent 56%)}
+.power-button{width:116px;height:116px;border-radius:50%;border:1px solid rgba(205,216,240,.42);background:radial-gradient(circle at 36% 24%,rgba(226,234,255,.19),transparent 44%),linear-gradient(145deg,rgba(43,53,75,.98),rgba(12,18,32,.99));box-shadow:0 0 0 8px rgba(170,181,220,.045),0 12px 35px rgba(0,0,0,.28),0 0 34px rgba(157,150,214,.12),inset 0 1px rgba(255,255,255,.2),inset 0 -12px 24px rgba(4,8,18,.24)}
+.power-button:before{border-radius:50%;border-color:rgba(221,232,255,.22)}
+.power-button:after{inset:-10px;border-radius:50%;border-color:rgba(183,196,224,.17);box-shadow:0 0 20px rgba(171,190,226,.08)}
+.power-button svg{width:43px;height:43px;stroke:#e6e9fa;stroke-width:2.4;filter:drop-shadow(0 0 7px rgba(209,222,255,.24))}
+.power-glint{width:4px;height:4px;left:28px;bottom:27px;box-shadow:0 0 8px 2px rgba(206,229,255,.42)}
+.power-frost,.orb-snowcap,.orb-spark{display:none!important}
+.connect-copy{margin-top:24px}
+.connect-status{font-size:10px;letter-spacing:2.8px;color:#d4d7e8;font-weight:600}
+.connect-copy p{font-size:13px;color:#8792a8;margin:9px 0 0}
+.connection-footer{padding-top:18px;border-color:rgba(166,181,213,.13)}
+.connection-footer strong{font-size:13px;font-weight:500;color:#e3e7f2}
+.secondary-btn{background:rgba(155,146,204,.07);border-color:rgba(182,174,223,.2);color:#c7c1e3}
+.connect-card.connected .snow-orb{border-color:rgba(166,215,220,.42);box-shadow:0 0 0 1px rgba(166,215,220,.08),0 0 0 17px rgba(166,215,220,.035),0 0 55px rgba(130,192,207,.12)}
+.connect-card.connected .power-button{border-color:rgba(177,220,224,.62);box-shadow:0 0 0 8px rgba(147,201,211,.07),0 0 42px rgba(137,197,208,.2),inset 0 1px rgba(255,255,255,.25)}
+.connect-card.connected .power-button svg{stroke:#d9f1f3}
+@media(min-width:761px){
+ .dashboard-grid{grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr);gap:16px}
+ .connect-card{min-height:540px}
+ .connect-stage{height:365px}
+}
+@media(max-width:760px){
+ .hero{margin-bottom:22px}
+ .hero h1{font-size:37px;line-height:1.07;letter-spacing:-1.9px;margin:13px 0 9px}
+ .hero p{font-size:13px;max-width:290px}
+ .connect-card{min-height:0;padding:19px 17px 18px;border-radius:20px}
+ .card-topline{gap:7px;font-size:7px;letter-spacing:1px}
+ .connect-stage{height:320px}
+ .snow-orb{width:184px;height:184px}
+ .snow-orb:before{inset:-14px}
+ .snow-orb:after{inset:-27px}
+ .power-button{width:100px;height:100px}
+ .power-button svg{width:39px;height:39px}
+ .connect-copy{margin-top:21px}
+ .connect-status{font-size:9px;letter-spacing:2.2px}
+ .connect-copy p{font-size:12px}
+ .connection-footer{padding-top:16px}
+ .connection-footer strong{font-size:12px}
+}
